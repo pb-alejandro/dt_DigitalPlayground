@@ -1,0 +1,15 @@
+{
+  "Key": {
+    "Key": "8b7e910a-2ffb-470e-8bee-b51bc3fee6a7",
+    "IsNull": false
+  },
+  "DefaultLicense": null,
+  "NativeSourcePaths": [
+    "XamlAnimatedGif.csproj",
+    "XamlAnimatedGif.dll",
+    "XamlAnimatedGif.xml",
+    "doc"
+  ],
+  "Created": "2022-02-03T04:33:35.6686334Z",
+  "Modified": "2026-11-14T11:20:54.3883904Z"
+}

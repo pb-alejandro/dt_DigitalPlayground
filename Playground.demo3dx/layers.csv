@@ -1,0 +1,12 @@
+Name,Visible,Color,Presets
+AMR,True,#A55252,{}
+AMRController,True,#FF0000,{}
+AMRConveyor,True,#A50000,{}
+Controllers,True,#00FF00,{}
+Functional Elements,True,#FF00FF,{}
+Load Creators,True,#808080,{}
+Loads,True,#FF0000,{}
+SmartPEs,True,#00FF00,{}
+Track,True,#7F0000,{}
+Vehicles,True,#00FF00,{}
+VisualElements,True,#FFFFFF,{}

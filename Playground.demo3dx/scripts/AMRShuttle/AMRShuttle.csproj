@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>AMRShuttle</AssemblyName>
+    <RootNamespace>Demo3D.Components</RootNamespace>
+    <DefaultItemExcludes>$(DefaultItemExcludes);.archive\**</DefaultItemExcludes>
+    <ProjectGuid>{3ECF4E58-4A3F-4DC5-B5B2-0B53206D78F7}</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="..\Demo3D.targets" />
+</Project>

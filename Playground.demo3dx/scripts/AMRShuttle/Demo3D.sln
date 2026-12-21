@@ -1,0 +1,17 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2015
+Project("{3ECF4E58-4A3F-4DC5-B5B2-0B53206D78F7}") = "AMRShuttle", "AMRShuttle.csproj", "{3ECF4E58-4A3F-4DC5-B5B2-0B53206D78F7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3ECF4E58-4A3F-4DC5-B5B2-0B53206D78F7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3ECF4E58-4A3F-4DC5-B5B2-0B53206D78F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

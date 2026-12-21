@@ -1,0 +1,14 @@
+{
+  "Key": {
+    "Key": "0ce3668e-107e-4773-b18a-514baae87ecf",
+    "IsNull": false
+  },
+  "DefaultLicense": null,
+  "NativeSourcePaths": [
+    "ShowGuiAspect.cs",
+    "ShowGuiAspect.csproj",
+    "doc"
+  ],
+  "Created": "2021-11-25T15:12:27.1781629Z",
+  "Modified": "2026-11-14T11:20:54.4129078Z"
+}

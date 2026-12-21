@@ -1,0 +1,27 @@
+{
+  "Key": {
+    "Key": "636c41bb-b8d1-44ed-9b3f-d0a051caa72e",
+    "IsNull": false
+  },
+  "DefaultLicense": null,
+  "Aliases": [
+    {
+      "Name": "VehicleFramework",
+      "Script": "VehicleFramework",
+      "Key": "5e32eb00-a6b6-4adb-a77e-949ceaa98d47"
+    },
+    {
+      "Name": "FlowControlFramework",
+      "Script": "FlowControlFramework",
+      "Key": "6ff6f69d-ef3a-4dcc-b6e7-554f43943715"
+    }
+  ],
+  "NativeSourcePaths": [
+    "AMRFramework.csproj",
+    "AMRFramework.dll",
+    "AMRFramework.xml",
+    "doc"
+  ],
+  "Created": "2022-04-28T11:44:37.3021737Z",
+  "Modified": "2026-11-14T11:20:53.4053041Z"
+}

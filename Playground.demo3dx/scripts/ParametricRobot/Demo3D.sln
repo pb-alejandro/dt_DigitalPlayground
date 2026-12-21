@@ -1,0 +1,17 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2015
+Project("{1545A8E1-7106-4AC0-904C-3E0D4F8B5869}") = "ParametricRobot", "ParametricRobot.csproj", "{1545A8E1-7106-4AC0-904C-3E0D4F8B5869}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1545A8E1-7106-4AC0-904C-3E0D4F8B5869}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1545A8E1-7106-4AC0-904C-3E0D4F8B5869}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

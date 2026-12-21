@@ -1,0 +1,17 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2015
+Project("{8B7E910A-2FFB-470E-8BEE-B51BC3FEE6A7}") = "XamlAnimatedGif", "XamlAnimatedGif.csproj", "{8B7E910A-2FFB-470E-8BEE-B51BC3FEE6A7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8B7E910A-2FFB-470E-8BEE-B51BC3FEE6A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B7E910A-2FFB-470E-8BEE-B51BC3FEE6A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

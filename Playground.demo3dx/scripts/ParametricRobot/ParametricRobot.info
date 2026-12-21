@@ -1,0 +1,14 @@
+{
+  "Key": {
+    "Key": "1545a8e1-7106-4ac0-904c-3e0d4f8b5869",
+    "IsNull": false
+  },
+  "DefaultLicense": null,
+  "NativeSourcePaths": [
+    "ParametricRobot.csproj",
+    "ParametricRobot.dll",
+    "ParametricRobot.xml"
+  ],
+  "Created": "2025-01-14T14:30:34.956827Z",
+  "Modified": "2026-11-14T11:20:54.6578313Z"
+}

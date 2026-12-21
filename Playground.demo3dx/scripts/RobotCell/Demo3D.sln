@@ -1,0 +1,17 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2015
+Project("{F538752D-8E4D-4922-873D-AE279671D829}") = "RobotCell", "RobotCell.csproj", "{F538752D-8E4D-4922-873D-AE279671D829}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F538752D-8E4D-4922-873D-AE279671D829}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F538752D-8E4D-4922-873D-AE279671D829}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

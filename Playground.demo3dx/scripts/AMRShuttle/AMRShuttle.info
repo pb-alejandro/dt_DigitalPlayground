@@ -1,0 +1,13 @@
+{
+  "Key": {
+    "Key": "3ecf4e58-4a3f-4dc5-b5b2-0b53206d78f7",
+    "IsNull": false
+  },
+  "DefaultLicense": null,
+  "NativeSourcePaths": [
+    "AMRShuttle.cs",
+    "AMRShuttle.csproj"
+  ],
+  "Created": "2026-11-13T17:47:37.5076319Z",
+  "Modified": "2026-11-14T11:20:54.8694033Z"
+}

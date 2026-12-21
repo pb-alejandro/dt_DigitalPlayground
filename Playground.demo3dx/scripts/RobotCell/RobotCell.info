@@ -1,0 +1,13 @@
+{
+  "Key": {
+    "Key": "f538752d-8e4d-4922-873d-ae279671d829",
+    "IsNull": false
+  },
+  "DefaultLicense": null,
+  "NativeSourcePaths": [
+    "RobotCell.cs",
+    "RobotCell.csproj"
+  ],
+  "Created": "2026-11-13T16:57:45.3299768Z",
+  "Modified": "2026-11-14T11:20:55.2686215Z"
+}

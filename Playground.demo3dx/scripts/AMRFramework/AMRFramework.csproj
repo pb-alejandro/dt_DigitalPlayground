@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>AMRFramework</AssemblyName>
+    <RootNamespace>Demo3D.AMRFramework</RootNamespace>
+    <ProjectGuid>{636C41BB-B8D1-44ED-9B3F-D0A051CAA72E}</ProjectGuid>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <DefaultItemExcludes>$(DefaultItemExcludes);.archive\**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Demo3D.Shared">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Demo3D.Shared">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Demo3D.Shared">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Demo3D.Shared">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Demo3D.Shared">
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FlowControlFramework\FlowControlFramework.csproj" />
+    <ProjectReference Include="..\VehicleFramework\VehicleFramework.csproj">
+      <Project>{d10a70fb-c904-480d-b869-1be0e201ff78}</Project>
+      <Name>VehicleFramework</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AMRFramework.dll" />
+    <Content Include="AMRFramework.xml" />
+    <Content Include="doc\images\Thumbnail.png" />
+    <Content Include="doc\Thumbnail.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="doc\index.md" />
+  </ItemGroup>
+  <Import Project="..\Demo3D.targets" />
+  <PropertyGroup />
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Copy SourceFiles="$(ProjectDir)AMRFramework.dll" DestinationFiles="$(TargetPath)" />
+    <Copy SourceFiles="$(ProjectDir)AMRFramework.xml" DestinationFiles="$(TargetDir)$(TargetName).xml" Condition="Exists('$(ProjectDir)AMRFramework.xml')" />
+  </Target>
+</Project>

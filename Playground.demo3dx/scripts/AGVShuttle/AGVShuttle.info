@@ -1,0 +1,13 @@
+{
+  "Key": {
+    "Key": "dfeb1476-146b-41aa-92c0-3bd31d9c418f",
+    "IsNull": false
+  },
+  "DefaultLicense": null,
+  "NativeSourcePaths": [
+    "AGVShuttle.cs",
+    "AGVShuttle.csproj"
+  ],
+  "Created": "2026-11-13T13:36:05.8591073Z",
+  "Modified": "2026-11-14T10:48:42.2058736Z"
+}

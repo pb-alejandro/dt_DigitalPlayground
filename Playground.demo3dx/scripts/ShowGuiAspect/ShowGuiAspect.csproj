@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ShowGuiAspect</AssemblyName>
+    <RootNamespace>Demo3D.Components</RootNamespace>
+    <ProjectGuid>{0CE3668E-107E-4773-B18A-514BAAE87ECF}</ProjectGuid>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ShowGuiAspect.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Demo3D.Shared">
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="doc\images\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="doc\index.md" />
+  </ItemGroup>
+  <Import Project="..\Demo3D.targets" />
+</Project>

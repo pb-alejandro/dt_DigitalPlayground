@@ -1,0 +1,17 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2015
+Project("{636C41BB-B8D1-44ED-9B3F-D0A051CAA72E}") = "AMRFramework", "AMRFramework.csproj", "{636C41BB-B8D1-44ED-9B3F-D0A051CAA72E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{636C41BB-B8D1-44ED-9B3F-D0A051CAA72E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{636C41BB-B8D1-44ED-9B3F-D0A051CAA72E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

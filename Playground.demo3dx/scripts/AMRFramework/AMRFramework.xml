@@ -1,0 +1,1180 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AMRFramework</name>
+    </assembly>
+    <members>
+        <member name="M:Demo3D.AMRFramework.ACRCompanionController.SubPatch(Demo3D.Visuals.Visual,System.Version)">
+            <summary>
+            Code in here is run once per script update. This is possible by tracking, checking, and updating the script version as a custom property.
+            </summary>
+            <param name="sender"></param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRController.GetACRLiftTargetRotation(Demo3D.AMRFramework.Direction)">
+            <summary>
+            Find the ACRLift Y-axis rotation (in degrees) for a given tile space direction. This should be either -90 or 90 degrees.
+            </summary>
+            <param name="ACRLiftTargetDirection">The target direction in the tile space that the ACRLift should face.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRLoader.CallElevator">
+            <summary>
+            Transfer loads from the elevator to the loader levels.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRLoader.Dispatch">
+            <summary>
+            Main method for initiating transfers from the infeed to the loader.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRUnloader.Dispatch">
+            <summary>
+            Main method for initiating transfers from unloader to the outfeed.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRWidgetProvider.#ctor">
+            <summary>
+            Zero argument constructor so that we can instantiate this class without yet knowing the GridManager visual. 
+            The intent is that the GridManager will be set later. 
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRWidgetProvider.ACRLiftToSelfRackTransfer(Demo3D.AMRFramework.ACRController,Demo3D.AMRFramework.RackLocation)">
+            <summary>
+            Stow from ACR lift to self rack.
+            </summary>
+            <param name="controller"></param>
+            <param name="rackLocation"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRWidgetProvider.SelfRackToACRLiftTransfer(Demo3D.AMRFramework.ACRController,Demo3D.AMRFramework.RackLocation)">
+            <summary>
+            Pick from self rack to ACR lift.
+            </summary>
+            <param name="controller"></param>
+            <param name="rackLocation"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRWidgetProvider.ACRLiftToFromSelfRackTransfer(Demo3D.AMRFramework.OperationType,Demo3D.AMRFramework.ACRController,Demo3D.AMRFramework.RackLocation)">
+            <summary>
+            Transfer between ACR lift and a self rack.
+            </summary>
+            <param name="operationType"></param>
+            <param name="controller"></param>
+            <param name="rackLocation"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRWidgetProvider.ACRLiftToConveyorTransfer(Demo3D.AMRFramework.ACRController,Demo3D.Visuals.Visual,Demo3D.AMRFramework.Direction)">
+            <summary>
+            Stow from ACR lift to conveyor.
+            </summary>
+            <param name="controller"></param>
+            <param name="conveyorTarget"></param>
+            <param name="liftTargetDirection"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRWidgetProvider.ConveyorToACRLiftTransfer(Demo3D.AMRFramework.ACRController,Demo3D.Visuals.Visual,Demo3D.AMRFramework.Direction)">
+            <summary>
+            Pick from conveyor to ACR lift.
+            </summary>
+            <param name="controller"></param>
+            <param name="conveyorTarget"></param>
+            <param name="liftTargetDirection"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRWidgetProvider.ACRLiftToFromConveyorTransfer(Demo3D.AMRFramework.OperationType,Demo3D.AMRFramework.ACRController,Demo3D.Visuals.Visual,Demo3D.AMRFramework.Direction)">
+            <summary>
+            Transfer between ACR lift and an external conveyor.
+            </summary>
+            <param name="operationType"></param>
+            <param name="controller"></param>
+            <param name="conveyorTarget"></param>
+            <param name="liftTargetDirection"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRWidgetProvider.ConveyorToSelfRackTransfer(Demo3D.AMRFramework.ACRController,Demo3D.Visuals.Visual,Demo3D.AMRFramework.RackLocation)">
+            <summary>
+            Stow from conveyor to self rack.
+            </summary>
+            <param name="controller"></param>
+            <param name="conveyorVisual"></param>
+            <param name="rackLocation"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRWidgetProvider.SelfRackToConveyorTransfer(Demo3D.AMRFramework.ACRController,Demo3D.Visuals.Visual,Demo3D.AMRFramework.RackLocation)">
+            <summary>
+            Pick from self rack to conveyor.
+            </summary>
+            <param name="controller"></param>
+            <param name="conveyorTarget"></param>
+            <param name="rackLocation"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.ACRWidgetProvider.ConveyorToFromSelfRackTransfer(Demo3D.AMRFramework.OperationType,Demo3D.AMRFramework.ACRController,Demo3D.Visuals.Visual,Demo3D.AMRFramework.RackLocation)">
+            <summary>
+            Transfer directly from self rack to a conveyor. Conveyor must have an AMRFramework gripper to facilitate the transfer.
+            </summary>
+            <param name="operationType"></param>
+            <param name="controller"></param>
+            <param name="conveyorTarget"></param>
+            <param name="rackLocation"></param>
+            <returns></returns>
+        </member>
+        <member name="F:Demo3D.AMRFramework.ConveyorGripper.Visual">
+            <summary>
+            The owning visual.
+            </summary>
+        </member>
+        <member name="F:Demo3D.AMRFramework.ConveyorGripper.OriginalPosition">
+            <summary>
+            Original position relative to parent.
+            </summary>
+        </member>
+        <member name="F:Demo3D.AMRFramework.AMRController.OnChargeUpdated">
+            <summary>
+            Fires whenever bot Charge Level changes. Args: {Visual amrControllerVisual} {double chargeLevel} {bool chargeRequired}
+            </summary>
+        </member>
+        <member name="F:Demo3D.AMRFramework.AMRController.OnChargeRequiredUpdated">
+            <summary>
+            Fires once when bot Charge Level drops below the Charge Required Threshold. Args: {Visual amrControllerVisual}
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.AMRController.AMRGridManager">
+            <summary>
+            The <see cref="T:Demo3D.AMRFramework.AMRGridManager"/> is responsible for storing a reference to itself on any <see cref="T:Demo3D.AMRFramework.AMRController"/>s that it manages, 
+            so that <see cref="T:Demo3D.AMRFramework.AMRController"/>s can access information from the <see cref="T:Demo3D.AMRFramework.AMRGridManager"/> if needed.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.AMRController.PathState">
+            <summary>
+            The current AMR path state. 
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.MainPatch(Demo3D.Visuals.Visual)">
+            <summary>
+            Code in here is run once per script update. This is possible by tracking, checking, and updating the script version as a custom property.
+            </summary>
+            <param name="sender"></param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.Reset(Demo3D.AMRFramework.AMRGridManager,Demo3D.AMRFramework.AMRTile)">
+            <summary>
+            To maintain correct order function calls, this Reset function for controllers should be called by the AMR Grid Manager.
+            </summary>
+            <param name="sender"></param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.ClaimAdditional(Demo3D.AMRFramework.AMRTile)">
+            <summary>
+            Claim additional tiles based on the size of the bot.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.SetLiftAndConveyor">
+            <summary>
+            Sets the Lift and Conveyor visual references for the current controller.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.SetInitialDirection">
+            <summary>
+            Set the initial direction of the bot/controller relative to the root tile. This should be called by the grid manager.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.GetDirection(Demo3D.AMRFramework.AMRTile,Demo3D.AMRFramework.AMRTile)">
+            <summary>
+            Find the relative direction from currentTile to nextTile.
+            </summary>
+            <param name="currentTile">The current tile.</param>
+            <param name="nextTile">The next tile.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.GetDirection(Demo3D.Visuals.Visual,Demo3D.Visuals.Visual)">
+            <summary>
+            Find the relative direction from currentTile to nextTile.
+            </summary>
+            <param name="currentTile">The current tile.</param>
+            <param name="nextTile">The next tile.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.GetDirection(Demo3D.Visuals.Visual,Microsoft.DirectX.Vector3)">
+            <summary>
+            Find the relative direction from currentTile to nextTile.
+            </summary> 
+            <param name="tile">Any tile in the system.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.GetDistance(Demo3D.AMRFramework.AMRTile,Demo3D.AMRFramework.AMRTile,System.Double,System.Boolean)">
+            <summary>
+            Find the Manhattan distance from currentTile to targetTile.
+            </summary>
+            <param name="currentTile">The current tile.</param>
+            <param name="targetTile">The target tile.</param>
+            <param name="multiplier">The GBFS multiplier.</param>
+            <param name="log"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.RotateBot(Demo3D.AMRFramework.Direction,Demo3D.AMRFramework.Direction)">
+            <summary>
+            Rotate bot to face a new direction.
+            </summary>
+            <param name="startDirection">The start direction.</param>
+            <param name="endDirection">The end direction.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.GetNextTileChain(Demo3D.AMRFramework.AMRTile,Demo3D.AMRFramework.Direction,Demo3D.AMRFramework.AMRController.ClaimDistanceData,System.Collections.Generic.List{Demo3D.AMRFramework.AMRTile},Demo3D.AMRFramework.AMRTile)">
+            <summary>
+            Return a list of connected tiles along a given direction, using the <see cref="T:Demo3D.AMRFramework.AMRController.ClaimDistanceData"/>. 
+            </summary>
+            <param name="startingTile">The starting tile.</param>
+            <param name="currentDirection">The chain direction.</param>
+            <param name="claimDistanceData">Contains data used to calculate how long the chain should be.</param>
+            <param name="additionalTiles">Collection of tiles that are part of the chain but not part of the path.</param>
+            <param name="terminateTile">An optional tile at which the chain should terminate even if the requested chain length has not been achieved. Does not apply to additional tiles.</param>
+            <returns></returns>
+        </member>
+        <member name="T:Demo3D.AMRFramework.AMRController.ClaimDistanceData">
+            <summary>
+            Contains data used to calculate how long a tile chain should be.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.GetClaimDistance(Demo3D.AMRFramework.AMRTile,Demo3D.AMRFramework.DriveSpeedState)">
+            <summary>
+            Generate <see cref="T:Demo3D.AMRFramework.AMRController.ClaimDistanceData"/> by taking into account current vehicle speeds and offsets.
+            </summary>
+            <param name="startingTile">The starting tile.</param>
+            <param name="driveSpeedState">The drive speed state (Accelerating, Cruising, or Decelerating).</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.CheckForCurvedTurn(Demo3D.AMRFramework.AMRTile)">
+            <summary>
+            Check for upcoming curved turns for the current path. This should be run BEFORE a collision check.
+            </summary>
+            <param name="startingTile"></param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.AddAdditionalCurvedTurnTiles(System.Collections.Generic.List{Demo3D.AMRFramework.AMRTile})">
+            <summary>
+            Add additional tiles (to claim) due curved turns for the current path. This should be run AFTER a collision check.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.DriveToTarget(Demo3D.Visuals.Visual,System.Boolean)">
+            <summary>
+            Drive to a target visual. This is typically a tile control point.
+            </summary>
+            <param name="target">The target visual.</param>
+            <param name="dueToRetry">If <see cref="!:true"/>, this method was called from within another <see cref="M:Demo3D.AMRFramework.AMRController.DriveToTarget(Demo3D.Visuals.Visual,System.Boolean)"/> method because the drive had to be retried.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.ClaimTile(Demo3D.AMRFramework.AMRTile)">
+            <summary>
+            Claim the specified tile by assigning our bot to it.
+            </summary>
+            <param name="tile">The tile to claim.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.UnclaimTile(Demo3D.AMRFramework.AMRTile)">
+            <summary>
+            Unclaim the specified tile by unassigning our bot from it.
+            </summary>
+            <param name="tile">The tile to unclaim.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.UnclaimAdditionalTiles">
+            <summary>
+            Unclaim additional tiles by unassigning our bot from them.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.OnTileChanged(Demo3D.AMRFramework.AMRTile,Demo3D.AMRFramework.AMRTile,Demo3D.AMRFramework.MoveState,System.Boolean)">
+            <summary>
+            Method executed when the bot's current tile changes.
+            </summary>
+            <param name="previousTile">The previous tile.</param>
+            <param name="newTile">The new tile.</param>
+            <param name="moveState">The move state.</param>
+            <param name="canTerminate">Whether to check for new collisions.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.ClaimTiles(Demo3D.AMRFramework.AMRTile,System.Collections.Generic.List{Demo3D.AMRFramework.AMRTile},System.Collections.Generic.List{Demo3D.AMRFramework.AMRTile})">
+            <summary>
+            Claims a series of tiles at once.
+            </summary>
+            <param name="tile">The first tile.</param>
+            <param name="nextTileChain">Subsequent tiles that make up the tile chain.</param>
+            <param name="additionalTiles">Additional tiles that are not part of the tile chain.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.IsTileFree(Demo3D.AMRFramework.AMRTile)">
+            <summary>
+            Returns false if the tile should trigger a termination action for the specified bot. 
+            </summary>
+            <param name="bot">The bot that is checking if the tile is free.</param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.CollisionCheck(Demo3D.AMRFramework.AMRTile,System.Collections.Generic.List{Demo3D.AMRFramework.AMRTile},Demo3D.AMRFramework.MoveState,Demo3D.AMRFramework.DriveSpeedState,System.Boolean)">
+            <summary>
+            Check upcoming tiles for collisions, and terminate drive at the appropriate control point if required.
+            </summary>
+            <param name="startingTile">The starting tile.</param>
+            <param name="nextTileChain">The chain of next tiles to check.</param>
+            <param name="moveState">The move state.</param>
+            <param name="terminateDriveSpeedState">The drive speed state if a collision were to occur (Deceleration if already in motion, Acceleration if starting from Idle).</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.CleanUpVisualizerTile(Demo3D.AMRFramework.AMRTile)">
+            <summary>
+            Remove all visualizer tiles from the specified tile.
+            </summary>
+            <param name="tile">The tile to clean.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.ToVehicle(Demo3D.Visuals.Visual)">
+            <summary>
+            Convert visual to <see cref="T:Demo3D.VehicleFramework.IVehicle"/>.
+            </summary>
+            <param name="v">The visual to convert.</param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.ToChargeSystem(Demo3D.Visuals.Visual)">
+            <summary>
+            Convert visual to <see cref="T:Demo3D.VehicleFramework.IChargeSystem"/>.
+            </summary>
+            <param name="v">The visual to convert.</param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.ToDriveTarget(System.Object)">
+            <summary>
+            Attempt to cast target object to a <see cref="T:Demo3D.VehicleFramework.DriveTarget"/>.
+            </summary>
+            <param name="target">Target object.</param>
+            <returns>Target as a <see cref="T:Demo3D.VehicleFramework.DriveTarget"/>.</returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.GetCurrentTile">
+            <summary>
+            Return the tile that the Bot is currently on. 
+            </summary>
+            <returns>The tile that the Bot is currently on.</returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.ExecuteRackTransfer(Demo3D.AMRFramework.OperationType,Demo3D.Visuals.Visual)">
+            <summary>
+            Executes a transfer sequence to move loads between the conveyor of the current bot and an AMRRackShelf. 
+            </summary>
+            <param name="operationType">The operation type, which determines the transfer direction.<br/>Pick = AMRRackShelf -> Conveyor.<br/>Stow = Conveyor -> AMRRackShelf.</param>
+            <param name="shelfTarget">The shelf target.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRController.ExecuteRackTransfer(Demo3D.AMRFramework.OperationType,Demo3D.Visuals.Visual,Demo3D.Visuals.Visual)">
+            <summary>
+            Executes a transfer sequence to move loads between a conveyor visual and an AMRRackShelf. 
+            </summary>
+            <param name="operationType">The operation type, which determines the transfer direction.<br/>Pick = AMRRackShelf -> Conveyor.<br/>Stow = Conveyor -> AMRRackShelf.</param>
+            <param name="shelfTarget">The shelf target.</param>
+            <param name="conveyorTarget">The conveyor target.</param>
+            <returns></returns>
+        </member>
+        <member name="P:Demo3D.AMRFramework.PathState.TargetAsTile">
+            <summary>
+            Current target cast to <see cref="T:Demo3D.AMRFramework.AMRTile"/>.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.PathState.PathTargets">
+            <summary>
+            Stores raw path target data.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.PathState.TargetReachable">
+            <summary>
+            Is the current target reachable.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.PathState.Path">
+            <summary>
+            Returns <see cref="P:Demo3D.AMRFramework.PathTargets.Targets"/>.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.PathState.SimplifiedPath">
+            <summary>
+            Returns <see cref="P:Demo3D.AMRFramework.PathTargets.SimplifiedTargets"/>.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.PathState.SimplifiedPathReversed">
+            <summary>
+            A simplified list of tiles representing the path from the current tile to the target tile. Only includes tiles at turning points and the final target tile itself.<br/>
+            Tiles are ordered starting from the <b>first turning point tile</b>. The current tile is not included.<br/>
+            WARNING: This list is set at the discretion of the framework to ensure that we only reverse if we need to. Therefore it may sometimes be null even if PathTargets is not.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.PathState.SegmentStartTile">
+            <summary>
+            The start tile for the current straight line segment.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.PathState.SegmentEndTile">
+            <summary>
+            The end tile for the current straight line segment.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.PathTargets.Targets">
+            <summary>
+            A list of tiles representing the path from the current tile to the target tile.<br/>
+            Tiles are ordered starting from the <b>target tile</b>. The current tile is not included.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.PathTargets.SimplifiedTargets">
+            <summary>
+            A simplified list of tiles representing the path from the current tile to the target tile. Only includes tiles at turning points and the final target tile itself.<br/>
+            Tiles are ordered starting from the <b>target tile</b>. The current tile is not included.
+            </summary>
+        </member>
+        <member name="F:Demo3D.AMRFramework.AMRControllerWidgetProvider.AMRController">
+            <summary>
+            The current <see cref="T:Demo3D.AMRFramework.AMRController"/>. Always store this field as a variable at the start of an IEnumerable method, since the original field may be modified before the method completes.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRControllerWidgetProvider.MoveLift(System.Double)">
+            <summary>
+            Move the lift by an amount equal to the specified distance, at a speed given by the lift visual's LiftSpeed property.
+            </summary>
+            <param name="distance">The distance to move.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRControllerWidgetProvider.MoveLift(Demo3D.AMRFramework.AMRController,System.Double)">
+            <summary>
+            Move the lift by an amount equal to the specified distance, at a speed given by the lift visual's LiftSpeed property.
+            </summary>
+            <param name="controller">The controller that manages the bot.</param>
+            <param name="distance">The distance to move.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRControllerWidgetProvider.MoveLiftAtSpeed(System.Double,Demo3D.Visuals.SpeedProfile)">
+            <summary>
+            Move the lift by an amount equal to the specified distance, at the specified speed.
+            </summary>
+            <param name="distance">The distance to move.</param>
+            <param name="speed">The speed to move at.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRControllerWidgetProvider.MoveLiftAtSpeed(Demo3D.AMRFramework.AMRController,System.Double,Demo3D.Visuals.SpeedProfile)">
+            <summary>
+            Move the lift by an amount equal to the specified distance, at the specified speed.
+            </summary>
+            <param name="controller">The controller that manages the bot.</param>
+            <param name="distance">The distance to move.</param>
+            <param name="speed">The speed to move at.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRControllerWidgetProvider.MoveLiftToHeight(System.Double)">
+            <summary>
+            Move the lift until the conveyor height is equal to the specified height, at a speed given by the lift visual's LiftSpeed property.
+            </summary>
+            <param name="targetWorldLocationY">The target height.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRControllerWidgetProvider.MoveLiftToHeight(Demo3D.AMRFramework.AMRController,System.Double)">
+            <summary>
+            Move the lift until the conveyor height is equal to the specified height, at a speed given by the lift visual's LiftSpeed property.
+            </summary>
+            <param name="controller">The controller that manages the bot.</param>
+            <param name="targetWorldLocationY">The target height.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRControllerWidgetProvider.MoveLiftToHeightAtSpeed(System.Double,Demo3D.Visuals.SpeedProfile)">
+            <summary>
+            Move the lift until the conveyor height is equal to the specified height, at the specified speed.
+            </summary>
+            <param name="targetWorldLocationY">The target height.</param>
+            <param name="speed">The speed to move at.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRControllerWidgetProvider.MoveLiftToHeightAtSpeed(Demo3D.AMRFramework.AMRController,System.Double,Demo3D.Visuals.SpeedProfile)">
+            <summary>
+            Move the lift until the conveyor height is equal to the specified height, at the specified speed.
+            </summary>
+            <param name="controller">The controller that manages the bot.</param>
+            <param name="targetWorldLocationY">The target height.</param>
+            <param name="speed">The speed to move at.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRControllerWidgetProvider.TurnBotToDirection(Demo3D.AMRFramework.Direction)">
+            <summary>
+            Turn the bot on the current tile so that it faces the given direction.
+            </summary>
+            <param name="direction">The direction to turn to.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRControllerWidgetProvider.TurnBotToDirection(Demo3D.AMRFramework.AMRController,Demo3D.AMRFramework.Direction)">
+            <summary>
+            Turn the bot managed by the specified controller so that it faces the given direction.
+            </summary>
+            <param name="controller">The controller that manages the bot.</param>
+            <param name="direction">The direction to turn to.</param>
+            <returns></returns>
+        </member>
+        <member name="T:Demo3D.AMRFramework.IAMRGridManager">
+            <summary>
+            WARNING: IAMRGridManager interface is currently incomplete and should not be used. Use base AMRGridManager class instead.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.IAMRGridManager.AMRs">
+            <summary>
+            A collection of all the AMRs in the grid.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.IAMRGridManager.Tiles">
+            <summary>
+            <inheritdoc cref="P:Demo3D.AMRFramework.AMRGridManager.Tiles"/>
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.IAMRGridManager.GetTile(System.String)">
+            <summary>
+            Return an <see cref="T:Demo3D.AMRFramework.AMRTile"/> with the given name in the grid system managed by the <see cref="T:Demo3D.AMRFramework.IAMRGridManager"/>. Return <see cref="!:null"/> if not found.
+            </summary>
+            <param name="tileName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.IAMRGridManager.AsyncScanGrid(System.Boolean)">
+            <summary>
+            Scan all tiles in the grid system using an A* search algorithm, and populate the <see cref="P:Demo3D.AMRFramework.IAMRGridManager.AMRs"/>, <see cref="P:Demo3D.AMRFramework.IAMRGridManager.Tiles"/>, and <see cref="!:PodTiles"/> collections.
+            </summary>
+            <param name="recalculateConnections">If True, recalculate the connections for tiles as they are found. This is slow so avoid if possible.</param>
+            <returns></returns>
+        </member>
+        <member name="P:Demo3D.AMRFramework.AMRGridManager.BotToControllerMap">
+            <summary>
+            A cache for mapping an AMR (Visual) to its <see cref="T:Demo3D.AMRFramework.AMRController"/> (Going via the cache is more performant than searching the hierarchy for children with the name "AMRController" and then casting).
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.AMRGridManager.AMRs">
+            <summary>
+            A collection of all the AMRs in the grid, Key = Bot.Visual.Name, Value = <see cref="T:Demo3D.AMRFramework.AMRController"/>.
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.AMRGridManager.Tiles">
+            <summary>
+            A collection of all the tiles in the grid.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManager.MainPatch(Demo3D.Visuals.Visual)">
+            <summary>
+            Code in here is run once per script update. This is possible by tracking, checking, and updating the script version as a custom property.
+            </summary>
+            <param name="sender"></param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManager.JobDispatcher">
+            <summary>
+            Run this method once on initialize to begin dispatching jobs.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManager.AddJobToPool(Demo3D.AMRFramework.AMRJob)">
+            <summary>
+            Add the specified job to the job pool.
+            </summary>
+            <param name="job">The job to add to the pool.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManager.AddMissionToPool(Demo3D.AMRFramework.AMRMission)">
+            <summary>
+            Create a mission and add the first job of the mission to the job pool.
+            </summary>
+            <param name="job">The mission to add to the pool.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRScissorLift.MoveLiftToHeightAtSpeed(System.Double,Demo3D.Visuals.SpeedProfile)">
+            <summary>
+            Move the lift at the specified speed until the scissor lift height is equal to the specified height.
+            </summary>
+            <param name="height">The target height.</param>
+            <param name="speed">The speed to move at.</param>
+            <returns></returns>
+        </member>
+        <member name="P:Demo3D.AMRFramework.CarouselCarrier.CarouselPort">
+            <summary>
+            Finds the Carousel Port from the hierarchy and casts its NativeObject. Port -> Track -> Carrier.
+            </summary>
+        </member>
+        <member name="F:Demo3D.AMRFramework.CarouselPort.CarrierState">
+            <summary>
+            Maps CarrierVisual to its ControlPointVisual.
+            </summary>
+        </member>
+        <member name="F:Demo3D.AMRFramework.CarouselPort.SystemState">
+            <summary>
+            Maps ControlPointVisual to its ControlPointState (<see cref="T:Demo3D.AMRFramework.ControlPointState"/> includes information about Carriers).
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.CSController.UnclaimAdditionalTiles">
+            <summary>
+            Unclaim additional tiles by unassigning our bot from them.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.CSController.ClaimAdditional(Demo3D.AMRFramework.AMRTile)">
+            <summary>
+            Claim additional tiles based on the size of the bot.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.CSGridManagerWidgetProvider.CreateNewCSJob">
+            <summary>
+            Create a new cube storage job object.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.CSGridManagerWidgetProvider.CreateNewCSJob(Demo3D.AMRFramework.CSBotType)">
+            <summary>
+            Create a new cube storage job object.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.CSGridManagerWidgetProvider.SetJobCellPickLocation(System.Object,Demo3D.AMRFramework.CellLocation)">
+            <summary>
+            Set the cell pick location for the specified cube storage job.
+            </summary>
+            <param name="csJob">The cube storage job.</param>
+            <param name="cellLocation">The cell pick location.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.CSGridManagerWidgetProvider.SetJobAfterCellPickLocation(System.Object,Demo3D.Visuals.VisualList)">
+            <summary>
+            Set the after cell pick location(s) for the specified cube storage job.
+            </summary>
+            <param name="csJob">The cube storage job.</param>
+            <param name="targets">The after cell pick location(s).</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.CSGridManagerWidgetProvider.SetJobCellStowLocation(System.Object,Demo3D.AMRFramework.CellLocation)">
+            <summary>
+            Set the cell stow location for the specified cube storage job.
+            </summary>
+            <param name="csJob">The cube storage job.</param>
+            <param name="cellLocation">The cell stow location.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.CSGridManagerWidgetProvider.SetJobAfterCellStowLocation(System.Object,Demo3D.Visuals.VisualList)">
+            <summary>
+            Set the after cell stow location(s) for the specified cube storage job.
+            </summary>
+            <param name="csJob">The cube storage job.</param>
+            <param name="targets">The after vell stow location(s).</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.CSGridManagerWidgetProvider.CreateCellStowLocation(System.Object,System.Object)">
+            <summary>
+            Create a cell location object with args approriate for a stow job. The index of a stow job is always <see cref="T:Demo3D.AMRFramework.CellPlacement.Top"/>.
+            </summary>
+            <param name="coord">The cell coordinate.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.CSGridManagerWidgetProvider.CreateCellPickLocation(System.Object,System.Object)">
+            <summary>
+            Create a cell location object with args approriate for a pick job.
+            </summary>
+            <param name="coord">The cell coordinate.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.CSGridManagerWidgetProvider.CreateCellLocation(System.Object,System.Object)">
+            <summary>
+            Create a cell location object.
+            </summary>
+            <param name="coord">The cell coordinate.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.CSGridManagerWidgetProvider.CreateNewTotePreparationJob(System.Object,System.Int32)">
+            <summary>
+            Prepare a tote in the specified cell by moving it to the top of the stack.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Demo3D.AMRFramework.VersaCarrier.VersaPort">
+            <summary>
+            Finds the Versa Port from the hierarchy and casts its NativeObject. Port -> Track -> Carrier.
+            </summary>
+        </member>
+        <member name="F:Demo3D.AMRFramework.VersaPort.CarrierState">
+            <summary>
+            Maps CarrierVisual to its ControlPointVisual.
+            </summary>
+        </member>
+        <member name="F:Demo3D.AMRFramework.VersaPort.SystemState">
+            <summary>
+            Maps ControlPointVisual to its ControlPointState (<see cref="T:Demo3D.AMRFramework.ControlPointState"/> includes information about Carriers).
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRRack.MainPatch(Demo3D.Visuals.Visual)">
+            <summary>
+            Code in here is run once per script update. This is possible by tracking, checking, and updating the script version as a custom property.
+            </summary>
+            <param name="sender"></param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRRack.ConstructFrames">
+            <summary>
+            This method creates and positions the frames that represent each bay of the rack. The number of bays is calculated by taking the Bay count and BinsWide values.
+            The Bay count value will be corrected if it is too high relative to the BinsWide value. This method adds or updates a Bay property on every rack tile.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRRack.GenerateRack(System.Boolean)">
+            <summary>
+            This method updates the rack according to the current properties. It is designed to be weakly enforcing, and does not attempt to modify existing bay structures.
+            This method is also responsible for creating and/or positioning shelves.
+            </summary>
+        </member>
+        <member name="T:Demo3D.AMRFramework.AutoResetCounter">
+            <summary>
+            Helper class for loop counting (3,2,1, 3,2,1, ...)
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AutoResetCounter.Decrement">
+            <summary>
+            Decrement the current count by one.
+            </summary>
+            <returns>Returns true if the loop count has been incremented.</returns>
+        </member>
+        <member name="F:Demo3D.AMRFramework.AMRTile.OnAMRArrived">
+            <summary>
+            Fires when an AMR arrives at this tile. Args: {Visual tileVisual} {Visual amrControllerVisual} {bool isJobTarget}
+            </summary>
+        </member>
+        <member name="F:Demo3D.AMRFramework.AMRTile.OnAMRDeparted">
+            <summary>
+            Fires when an AMR departs from this tile. Args: {Visual tileVisual} {Visual amrControllerVisual} {bool isStartingTile}
+            </summary>
+        </member>
+        <member name="F:Demo3D.AMRFramework.AMRTile.OnPodCreated">
+            <summary>
+            Fires when a Pod is created on this tile (at runtime). Args: {Visual tileVisual} {Visual pod}
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.AMRTile.PathLinks">
+            <summary>
+            When a bot is assigned a path, the flow of the path is stored as a series of <see cref="T:Demo3D.AMRFramework.AMRTile.TileLink"/>s for each tile in the path.<br/>
+            <see cref="T:Demo3D.AMRFramework.AMRTile.TileLink"/>s can be retrieved via the <see cref="P:Demo3D.AMRFramework.AMRTile.PathLinks"/> dictionary by using a valid <see cref="P:Demo3D.AMRFramework.AMRController.BotId"/> as a key.<br/>
+            Note that the last tile in a path will <b>not</b> have a corresponding <see cref="T:Demo3D.AMRFramework.AMRTile.TileLink"/>, so make sure to always check for key existence first.<br/> 
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.AMRTile.ActivePathLinks">
+            <summary>
+            <inheritdoc cref="P:Demo3D.AMRFramework.AMRTile.PathLinks"/>
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.AMRTile.ActiveDirectionalLinks">
+            <summary>
+            When a track has an inbalanced directional priority, the inbalance is represented by a link between tiles. 
+            </summary>
+        </member>
+        <member name="P:Demo3D.AMRFramework.AMRTile.AMRGridManager">
+            <summary>
+            The <see cref="T:Demo3D.AMRFramework.AMRGridManager"/> is responsible for storing a reference to itself on any <see cref="T:Demo3D.AMRFramework.AMRTile"/>s that it manages, 
+            so that <see cref="T:Demo3D.AMRFramework.AMRTile"/>s can access information from the <see cref="T:Demo3D.AMRFramework.AMRGridManager"/> if needed.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTile.MainPatch(Demo3D.Visuals.Visual)">
+            <summary>
+            Code in here is run once per script update. This is possible by tracking, checking, and updating the script version as a custom property.
+            </summary>
+            <param name="sender"></param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTile.Reset(Demo3D.Visuals.Visual)">
+            <summary>
+            To maintain correct order function calls, this Reset function for a tile should be called by the AMR Grid Manager.
+            </summary>
+            <param name="sender"></param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTile.IsFree(Demo3D.Visuals.Visual)">
+            <summary>
+            Returns true if the tile is neither claimed nor locked by a bot other than the one that is specified. 
+            </summary>
+            <param name="bot">The bot that is checking if the tile is free.</param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTile.ClaimAdditional">
+            <summary>
+            Claim additional tiles based on the size of the bot.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTile.ConfigureConnectors(Demo3D.Visuals.Visual)">
+            <summary>
+            Configure NESW connectors.
+            </summary>
+            <param name="sender"></param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTile.CacheConnectors(Demo3D.Visuals.Visual)">
+            <summary>
+            Cache connectors.
+            </summary>
+            <param name="sender"></param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTile.FindCreateArrows">
+            <summary>
+            Create and/or reposition the cosmetic directional arrows of the tile.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTile.FindCreateEdges">
+            <summary>
+            Create and/or reposition the cosmetic edges of the tile.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTile.Connect">
+            <summary>
+            Look at each adjacent tile and connect tracks as appropriate.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTile.GetStrictlyConnectedTiles">
+            <summary>
+            Get a list of strictly connected tiles. A strictly connected tile is one that is connected via tracks, and is also orientated in a way that traffic can travel from the current tile to the connected tile.
+            </summary>
+            <returns>A list of strictly connected tiles.</returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTile.GetTrackConnectedTiles">
+            <summary>
+            Get a list of connected tiles. A connected tile is one that is connected via tracks.
+            </summary>
+            <returns>A list of track connected tiles.</returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTile.GetAdjacentTiles">
+            <summary>
+            Get a list of adjacent tiles. An adjacent tile is one that is connected to a NESW connector.
+            </summary>
+            <returns>A list of adjacent tiles.</returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.AddJobToPool(System.Object)">
+            <summary>
+            Add the specified job to the job pool. Jobs can be created via <see cref="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreateNewJob"/>.
+            </summary>
+            <param name="job">The job to add to the pool.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.AddMissionToPool(System.Object)">
+            <summary>
+            Create a mission and add the first job of the mission to the job pool. Missions can be created via <see cref="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreateNewMission"/>.
+            </summary>
+            <param name="mission">The mission to add to the pool.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.AddJobToMission(System.Object,System.Object)">
+            <summary>
+            Add the specified job to the mission.
+            </summary>
+            <param name="job">The job.</param>
+            <param name="mission">The mission.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreateNewJob">
+            <summary>
+            Create a new job object.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreateNewMission">
+            <summary>
+            Create a new mission object.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreateNewRackJob">
+            <summary>
+            Create a new rack job object.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreateNewRackJob(Demo3D.AMRFramework.RackBotType)">
+            <summary>
+            Create a new rack job object.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.AddTargetToVisualList(Demo3D.Visuals.VisualList,Demo3D.Visuals.Visual)">
+            <summary>
+            Add a target to the given visual list.
+            </summary>
+            <param name="visualList">The visual list.</param>
+            <param name="target">The visual target.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreateTargetList(Demo3D.Visuals.Visual)">
+            <summary>
+            A visual list with 1 argument.
+            </summary>
+            <param name="tile1">First (tile) visual.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreateTargetList(Demo3D.Visuals.Visual,Demo3D.Visuals.Visual)">
+            <summary>
+            A visual list with 2 arguments.
+            </summary>
+            <param name="tile1">First (tile) visual.</param>
+            <param name="tile2">Second (tile) visual.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreateTargetList(Demo3D.Visuals.Visual,Demo3D.Visuals.Visual,Demo3D.Visuals.Visual)">
+            <summary>
+            A visual list with 3 arguments.
+            </summary>
+            <param name="tile1">First (tile) visual.</param>
+            <param name="tile2">Second (tile) visual.</param>
+            <param name="tile3">Third (tile) visual.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreateTargetList(Demo3D.Visuals.Visual,Demo3D.Visuals.Visual,Demo3D.Visuals.Visual,Demo3D.Visuals.Visual)">
+            <summary>
+            A visual list with 4 arguments.
+            </summary>
+            <param name="tile1">First (tile) visual.</param>
+            <param name="tile2">Second (tile) visual.</param>
+            <param name="tile3">Third (tile) visual.</param>
+            <param name="tile4">Fourth (tile) visual.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.SetJobTargets(System.Object,System.Object)">
+            <summary>
+            Set the targets for the specified job.
+            </summary>
+            <param name="job">The job.</param>
+            <param name="targets">The target tiles.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.SetJobOrder(System.Object,System.Object)">
+            <summary>
+            Set the order for the specified job. Orders can be created via <see cref="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreateNewOrder"/>.
+            </summary>
+            <param name="job">The job.</param>
+            <param name="order">The order.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.SetJobBot(System.Object,System.Object)">
+            <summary>
+            Set the bot for the specified job.
+            </summary>
+            <param name="job">The job.</param>
+            <param name="bot">The name of the bot.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.SetJobPriority(System.Object,System.Double)">
+            <summary>
+            Set the priority for the specified job.
+            </summary>
+            <param name="job">The job.</param>
+            <param name="priority">The priority. The lower the priority value the sooner a job is executed.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.SetJobRackPickLocation(System.Object,Demo3D.AMRFramework.RackLocation)">
+            <summary>
+            Set the rack pick location for the specified rack job.
+            </summary>
+            <param name="rackJob">The rack job.</param>
+            <param name="rackLocation">The rack pick location.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.SetJobAfterRackPickLocation(System.Object,Demo3D.Visuals.VisualList)">
+            <summary>
+            Set the after rack pick location(s) for the specified rack job.
+            </summary>
+            <param name="rackJob">The rack job.</param>
+            <param name="targets">The after rack pick location(s).</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.SetJobRackStowLocation(System.Object,Demo3D.AMRFramework.RackLocation)">
+            <summary>
+            Set the rack stow location for the specified rack job.
+            </summary>
+            <param name="rackJob">The rack job.</param>
+            <param name="rackLocation">The rack stow location.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.SetJobAfterRackStowLocation(System.Object,Demo3D.Visuals.VisualList)">
+            <summary>
+            Set the after rack stow location(s) for the specified rack job.
+            </summary>
+            <param name="rackJob">The rack job.</param>
+            <param name="targets">The after rack stow location(s).</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.GetPodTileForSKU(System.String)">
+            <summary>
+            Return a tile visual that has a pod with the given SKU type in its stock.
+            </summary>
+            <param name="sku">The SKU.</param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.GetPodTileForSKUAndQuantity(System.String,System.Int32)">
+            <summary>
+            Return a tile visual that has a pod with the given SKU type in its stock, with sufficient quantity.
+            </summary>
+            <param name="sku">The SKU.</param>
+            <param name="quantity">The quantity.</param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.GetRandomPodTile">
+            <summary>
+            Return a random tile visual that has a pod.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreateNewOrder">
+            <summary>
+            Create a new order object.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.AddToOrder(System.String,System.Int32,System.Object)">
+            <summary>
+            Add SKU and quantity information to the specified order object.
+            </summary>
+            <param name="sku">The SKU</param>
+            <param name="quantity">The quantity.</param>
+            <param name="order">The order.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreatePod(Demo3D.Visuals.Visual)">
+            <summary>
+            Create a new pod as a load on the specified tile, with zero position offset.
+            Sets the NativeTypeName of the pod to Demo3D.AMRFramework.AMRPodBase upon creation.
+            </summary>
+            <param name="tileVisual">The tile.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreatePod(Demo3D.Visuals.Visual,System.Boolean)">
+            <summary>
+            Create a new pod as a load on the specified tile, with zero position offset.
+            </summary>
+            <param name="tileVisual">The tile.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreatePod(Demo3D.Visuals.Visual,Microsoft.DirectX.Vector3)">
+            <summary>
+            Create a new pod as a load on the specified tile, with the specified position offset.         
+            Sets the NativeTypeName of the pod to Demo3D.AMRFramework.AMRPodBase upon creation.
+            </summary>
+            <param name="tileVisual">The tile.</param>
+            <param name="offset">The offset.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.CreatePod(Demo3D.Visuals.Visual,System.Boolean,Microsoft.DirectX.Vector3)">
+            <summary>
+            Create a new pod as a load on the specified tile, with the specified position offset.
+            </summary>
+            <param name="tileVisual">The tile.</param>
+            <param name="setNativeTypeName">If true, set the NativeTypeName of the pod to Demo3D.AMRFramework.AMRPodBase upon creation.</param>
+            <param name="offset">The offset.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.DeletePod(Demo3D.Visuals.Visual)">
+            <summary>
+            Delete the pod on the specified tile.
+            </summary>
+            <param name="tileVisual">The tile.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.FindAndReserveRandomChargeTile">
+            <summary>
+            Return a random charge tile visual and reserve it (increases tile ReserveCapacity by one). Returns null if none available.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.FindAndReserveNearestChargeTile(Demo3D.Visuals.Visual)">
+            <summary>
+            Return the nearest avilable charge tile from the source visual and reserve it (increases tile ReserveCapacity by one). Returns null if none available.
+            </summary>
+            <param name="source">The source visual.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRGridManagerWidgetProvider.TransferLoadFromTo(Demo3D.Visuals.Visual,Demo3D.Visuals.Visual,Demo3D.Visuals.Visual)">
+            <summary>
+            Transfers the load from <paramref name="tx"/> to <paramref name="rx"/>.
+            </summary>
+            <param name="load">The load to transfer.</param>
+            <param name="tx">The visual to transfer the load from.</param>
+            <param name="rx">The visual to transfer the load to.</param>
+            <returns>An <see cref="T:System.Collections.IEnumerable"/> that completes enumeration when the load has been transferred from <paramref name="tx"/> to <paramref name="rx"/>.</returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTileWidgetProvider.FulfillOrder">
+            <summary>
+            If the job carried out by the bot at this tile has an order, generate loads according to the order.
+            </summary>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTileWidgetProvider.FulfillOrderFromCollection(System.Collections.Generic.IList{Demo3D.Visuals.VisualReference})">
+            <summary>
+            If the job carried out by the bot at this tile has an order, dispatch loads from the given collection according to the order.
+            </summary>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTileWidgetProvider.CreateSKU(System.String,System.Int32)">
+            <summary>
+            Create a sku (load) on the tile. For quantities greater than one, a new sku will only be created when the previous sku has been dispatched via the transfer protocol. 
+            </summary>
+            <param name="sku">The sku to create.</param>
+            <param name="quantity">The number of skus to create.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTileWidgetProvider.TransferPod">
+            <summary>
+            Add the pod on the current tile to the tile's Transer State Processed list, and then initiate a new transfer.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTileWidgetProvider.ClearPod">
+            <summary>
+            Set the tile's pod to null.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTileWidgetProvider.SetChargeToLevel(System.Double)">
+            <summary>
+            Instantly set the charge level of the bot to the specified level.
+            </summary>
+            <param name="level"></param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTileWidgetProvider.ChargeUntilLevel(System.Double,System.Double)">
+            <summary>
+            Charge the bot until the specified charge level is reached.
+            </summary>
+            <param name="level">The target charge level.</param>
+            <param name="crate">The charge rate.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.AMRTileWidgetProvider.AttachPodToBot">
+            <summary>
+            Rparent the pod on the tile to the bot on the tile, and clear the pod reference from the tile.
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "T:Demo3D.AMRFramework.TrackADirection" -->
+        <!-- Badly formed XML comment ignored for member "T:Demo3D.AMRFramework.TrackBDirection" -->
+        <member name="M:Demo3D.AMRFramework.GeneralHelper.Transform(Microsoft.DirectX.Vector3,Microsoft.DirectX.Quaternion)">
+            <summary>
+            Transforms a vector by the given Quaternion rotation value.
+            </summary>
+            <param name="value">The source vector to be rotated.</param>
+            <param name="rotation">The rotation to apply.</param>
+            <returns>The transformed vector.</returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.GeneralHelper.EstimateXZLength(Demo3D.Visuals.Visual,Demo3D.Visuals.Visual)">
+            <summary>
+            Return the distance between two visuals in the XZ plane.
+            </summary>
+            <param name="v1">The first visual.</param>
+            <param name="v2">The second visual.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Demo3D.AMRFramework.RackLocation.FindShelf(Demo3D.Visuals.Visual@,Demo3D.Visuals.Visual@)">
+            <summary>
+            Find a shelf using the current rack location parameters.
+            </summary>
+            <param name="shelfTarget">The shelf target visual.</param>
+            <param name="shelfBaseTile">The shelf base tile visual.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.RackLocation.FindLocation(Demo3D.AMRFramework.OperationType,System.Boolean)">
+            <summary>
+            Find a location using the current rack location parameters. All parameters with the 'Any' value will have a discrete value assigned once this method resolves.
+            </summary>
+            <param name="operationType">The operation type.</param>
+            <param name="includeReservedButNull">If true, shelves that have a 'ReservedBy' property will still be considered as viable locations as long as the visual value of the property is Null.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.RackLocation.FindLocation(Demo3D.AMRFramework.AMRController,Demo3D.AMRFramework.OperationType,System.Boolean)">
+            <summary>
+            Find a location using the current rack location parameters. All parameters with the 'Any' value will have a discrete value assigned once this method resolves.
+            </summary>
+            <param name="controller">The controller that is using this rack location object.</param>
+            <param name="operationType">The operation type.</param>
+            <param name="includeReservedButNull">If true, shelves that have a 'ReservedBy' property will still be considered as viable locations as long as the visual value of the property is Null.</param>
+        </member>
+        <member name="M:Demo3D.AMRFramework.RackLocation.ClaimShelf">
+            <summary>
+            Add a ReservedBy custom property to the shelf at the current rack location to suggest that the shelf will be claimed in the immediate or late future. 
+            However this method does NOT allow a bot to be specified. The (bot) value of the ReservedBy custom property will only be set once a job is dispatched.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.RackLocation.ClaimShelf(Demo3D.Visuals.Visual)">
+            <summary>
+            Add a ReservedBy custom property to the shelf at the current rack location to suggest that the shelf will be claimed in the immediate future by the specified bot.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.RackLocation.UnclaimShelf(Demo3D.Visuals.Visual)">
+            <summary>
+            Remove the ReservedBy property from the shelfTarget visual.
+            </summary>
+        </member>
+        <member name="M:Demo3D.AMRFramework.RackLocation.Clone">
+            <summary>
+            Create a deep copy of the RackLocation that can be modified without affecting the original object.
+            </summary>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

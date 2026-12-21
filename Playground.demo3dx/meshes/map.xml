@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-16"?>
+<MeshMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Version>1</Version>
+  <Meshes>
+    <Mesh VertexBuffer="0" IndexBuffers="0" Sections="0" Id="c1f678d3-a040-46fa-8fa8-a026c4c5b276" />
+    <Mesh VertexBuffer="1" IndexBuffers="1" Sections="1" Id="ecf401f1-c4dd-4b84-974e-6522299b9227" />
+    <Mesh VertexBuffer="2" IndexBuffers="2" Sections="2" Id="6a523f88-9be6-4b29-ab40-0e369e2ce7be" />
+    <Mesh VertexBuffer="3" IndexBuffers="3" Sections="3" Id="6c1b393f-a043-46ab-90d2-13c183848098" />
+    <Mesh VertexBuffer="4" IndexBuffers="4" Sections="4" Id="e5be064a-4894-4322-80e2-fc2ad4fbdf66" />
+    <Mesh VertexBuffer="5" IndexBuffers="5" Sections="5" Id="cad128f1-06ec-4cc5-9489-e7434f0fc542" />
+    <Mesh VertexBuffer="6" IndexBuffers="6" Sections="4" Id="5f814fcc-3316-497f-bd16-62a34c153be3" />
+    <Mesh VertexBuffer="7" IndexBuffers="7" Sections="6" Id="e6d2d7be-5cdc-42a7-9508-80e4dca47ac7" />
+    <Mesh VertexBuffer="8" IndexBuffers="3" Sections="3" Id="71892933-c815-46fc-9f5b-d024800c3f4d" />
+    <Mesh VertexBuffer="9" IndexBuffers="8" Sections="7" Id="d3c1c05b-7736-4a01-b2bb-769c98483cf0" />
+    <Mesh VertexBuffer="10" IndexBuffers="9" Sections="8" Id="39ca63b9-0015-40d4-9ca2-25e05963fea2" />
+    <Mesh VertexBuffer="11" IndexBuffers="10" Sections="9" Id="bb53ae10-b116-4bf1-9707-426c7e121400" />
+    <Mesh VertexBuffer="12" IndexBuffers="11" Sections="10" Id="6cfbc989-7093-4277-bb9f-9b74678bfea0" />
+    <Mesh VertexBuffer="13" IndexBuffers="12" Sections="11" Id="b7b357f2-3890-461e-912c-3413d49cce38" />
+    <Mesh VertexBuffer="14" IndexBuffers="13" Sections="11" Id="4c432190-48d2-4308-bed4-5f3bdd510f77" />
+    <Mesh VertexBuffer="15" IndexBuffers="14" Sections="12" Id="6f348812-7292-473f-bc67-208a84ae82f1" />
+    <Mesh VertexBuffer="16" IndexBuffers="15" Sections="11" Id="115b429a-2170-4de1-b1ba-33703af288da" />
+    <Mesh VertexBuffer="17" IndexBuffers="16" Sections="4" Id="22336290-108e-4ca6-8484-c8c0621b4f56" />
+    <Mesh VertexBuffer="18" IndexBuffers="17" Sections="11" Id="529a45ed-fe56-4129-b93e-e6e954474df2" />
+    <Mesh VertexBuffer="19" IndexBuffers="18" Sections="11" Id="14203c3f-5b82-4fa6-829b-47c56b0c9b07" />
+    <Mesh VertexBuffer="20" IndexBuffers="19" Sections="13" Id="248b7224-571f-4ee8-8e2e-9c6e959a5ffc" />
+    <Mesh VertexBuffer="21" IndexBuffers="20" Sections="14" Id="2c17cdff-9900-4b7f-84f7-6024aed799ae" />
+    <Mesh VertexBuffer="22" IndexBuffers="21" Sections="15" Id="dc9225af-3e66-4041-9cda-d1019de7f247" />
+  </Meshes>
+  <Vertices>
+    <VertexBuffer Path="v0.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+    <VertexBuffer Path="v1.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+    </VertexBuffer>
+    <VertexBuffer Path="v2.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+    </VertexBuffer>
+    <VertexBuffer Path="v3.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+    <VertexBuffer Path="v4.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+    </VertexBuffer>
+    <VertexBuffer Path="v5.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+    <VertexBuffer Path="v6.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+    </VertexBuffer>
+    <VertexBuffer Path="v7.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+    </VertexBuffer>
+    <VertexBuffer Path="v8.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+    <VertexBuffer Path="v9.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+    <VertexBuffer Path="v10.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+    <VertexBuffer Path="v11.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+    <VertexBuffer Path="v12.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+    </VertexBuffer>
+    <VertexBuffer Path="v13.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+    </VertexBuffer>
+    <VertexBuffer Path="v14.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+    </VertexBuffer>
+    <VertexBuffer Path="v15.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+    <VertexBuffer Path="v16.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+    </VertexBuffer>
+    <VertexBuffer Path="v17.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+    </VertexBuffer>
+    <VertexBuffer Path="v18.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+    </VertexBuffer>
+    <VertexBuffer Path="v19.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+    </VertexBuffer>
+    <VertexBuffer Path="v20.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+    <VertexBuffer Path="v21.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+    <VertexBuffer Path="v22.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+  </Vertices>
+  <Indices>
+    <IndexBuffer Path="i0.dat" />
+    <IndexBuffer Path="i1.dat" />
+    <IndexBuffer Path="i2.dat" />
+    <IndexBuffer Path="i3.dat" />
+    <IndexBuffer Path="i4.dat" />
+    <IndexBuffer Path="i5.dat" />
+    <IndexBuffer Path="i6.dat" />
+    <IndexBuffer Path="i7.dat" />
+    <IndexBuffer Path="i8.dat" />
+    <IndexBuffer Path="i9.dat" Format="Int32" />
+    <IndexBuffer Path="i10.dat" />
+    <IndexBuffer Path="i11.dat" />
+    <IndexBuffer Path="i12.dat" />
+    <IndexBuffer Path="i13.dat" />
+    <IndexBuffer Path="i14.dat" />
+    <IndexBuffer Path="i15.dat" />
+    <IndexBuffer Path="i16.dat" />
+    <IndexBuffer Path="i17.dat" />
+    <IndexBuffer Path="i18.dat" />
+    <IndexBuffer Path="i19.dat" />
+    <IndexBuffer Path="i20.dat" />
+    <IndexBuffer Path="i21.dat" />
+  </Indices>
+  <Subsets>
+    <int>0</int>
+    <int>1</int>
+    <int>2</int>
+    <int>3</int>
+    <int>4</int>
+    <int>5</int>
+    <int>6</int>
+    <int>7</int>
+    <int>8</int>
+    <int>9</int>
+    <int>10</int>
+    <int>11</int>
+    <int>12</int>
+    <int>13</int>
+    <int>14</int>
+    <int>15</int>
+  </Subsets>
+  <EncryptedMeshes />
+</MeshMap>

@@ -1,0 +1,15 @@
+# Emulate3D script build output (rebuilt when the model opens)
+Playground.demo3dx/scripts/**/.build/
+Playground.demo3dx/scripts/**/obj/
+Playground.demo3dx/scripts/**/bin/
+Playground.demo3dx/scripts/.build/
+Playground.demo3dx/scripts/obj/
+
+# Emulate3D temporary save files
+**/tmp*.demo3dx
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Local reference files
+*.chm

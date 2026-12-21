@@ -1,0 +1,17 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2015
+Project("{DFEB1476-146B-41AA-92C0-3BD31D9C418F}") = "AGVShuttle", "AGVShuttle.csproj", "{DFEB1476-146B-41AA-92C0-3BD31D9C418F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DFEB1476-146B-41AA-92C0-3BD31D9C418F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DFEB1476-146B-41AA-92C0-3BD31D9C418F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

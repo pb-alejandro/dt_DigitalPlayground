@@ -1,0 +1,30 @@
+{
+  "Key": {
+    "Key": "b39f4ec3-db6c-4151-9a95-334f69930f6d",
+    "IsNull": false
+  },
+  "DefaultLicense": null,
+  "Aliases": [
+    {
+      "Name": "XamlAnimatedGif",
+      "Script": "XamlAnimatedGif",
+      "Key": "8b7e910a-2ffb-470e-8bee-b51bc3fee6a7"
+    },
+    {
+      "Name": "ShowGuiAspect",
+      "Script": "ShowGuiAspect",
+      "Key": "0ce3668e-107e-4773-b18a-514baae87ecf"
+    }
+  ],
+  "NativeSourcePaths": [
+    "RobotFramework.csproj",
+    "RobotFramework.dll",
+    "RobotFramework.xml",
+    "doc",
+    "Images",
+    "Resources",
+    "RobotController"
+  ],
+  "Created": "2021-10-11T17:20:29.842483Z",
+  "Modified": "2026-11-14T11:20:54.3603555Z"
+}
