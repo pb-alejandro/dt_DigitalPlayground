@@ -1,0 +1,17 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2015
+Project("{9DBC25A4-E8C2-4A9C-BF2D-B02AFDD664BA}") = "CraneController", "CraneController.csproj", "{9DBC25A4-E8C2-4A9C-BF2D-B02AFDD664BA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9DBC25A4-E8C2-4A9C-BF2D-B02AFDD664BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9DBC25A4-E8C2-4A9C-BF2D-B02AFDD664BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

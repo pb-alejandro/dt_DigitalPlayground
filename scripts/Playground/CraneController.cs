@@ -15,23 +15,26 @@ using Microsoft.DirectX;
 
 namespace Demo3D.Components {
     /// <summary>
-    /// Drives the E3D ASRS Crane model (used only for its 3D model) in one aisle and stores
-    /// boxes from the infeed conveyor in the rack.
+    /// Drives the E3D ASRS Crane model (used only for its 3D model) in one aisle. It stores
+    /// boxes from the infeed conveyor in the rack and retrieves them onto the outfeed
+    /// conveyor, which carries them to the machine.
     ///
     ///   seen from above (x to the right here, z up):
     ///
     ///        z
     ///        ▲          StorageRack (x 0.5 .. 1.1)
-    ///   4.2  │   aisle  ┌──────┐  bay 4  z = 3.9
+    ///   4.2  │   aisle  ┌──────┐  bay 5  z = 3.9
     ///        │   x = 0  │      │  ...
-    ///   1.2  │          └──────┘  bay 0  z = 1.5
-    ///     0  │ Infeed ▶ [P&D]  crane home (pickup point)
+    ///   1.2  │          └──────┘  bay 1  z = 1.5
+    ///     1  │ ◀ Outfeed [drop]   crane drop point (to the machine)
+    ///     0  │ Infeed ▶ [pick]    crane home (pickup point)
     ///        └─────────────────────────▶ x
     ///
-    /// Cycle: wait for a box at the infeed end, put the forks under it (-X), lift it,
-    /// pull it in, drive to the bay while lifting to the level, reach into the rack (+X),
-    /// set the box down, pull the forks back and return to the pickup point.
-    /// Fill order: bottom level first, nearest bay first.
+    /// Store: forks under the waiting infeed box (-X), lift, pull in, drive to the first
+    /// free cell (bottom level first, nearest bay first), reach in (+X), set down.
+    /// Retrieve: take the oldest stored box (first in, first out), drive to the outfeed,
+    /// reach out (-X) and set it on the belt.
+    /// When both are possible the crane alternates; otherwise it does whichever it can.
     /// </summary>
     [Auto] public class CraneController {
         [Auto] IBuilder app;
@@ -62,18 +65,30 @@ namespace Demo3D.Components {
         [DefaultValue(0), Category("Crane"), Description("Boxes stored in the rack since reset")]
         [Auto] SimplePropertyValue<int> LoadsStored;
 
+        [DefaultValue(0), Category("Crane"), Description("Boxes taken out of the rack and put on the outfeed since reset")]
+        [Auto] SimplePropertyValue<int> LoadsRetrieved;
+
+        [DefaultValue(0), Category("Crane"), Description("Boxes in the rack now")]
+        [Auto] SimplePropertyValue<int> InStock;
+
         [DefaultValue(""), Category("Crane"), Description("What the crane is doing")]
         [Auto] SimplePropertyValue<string> Status;
 
-        // ---- Layout (world metres). Change these if the conveyor or rack moves. ----
+        // ---- Layout (world metres). Change these if the conveyors or rack move. ----
         static readonly Vector3 CraneHome = new Vector3(0f, 0.045f, 0f);   // pickup point, aisle centre
         const float CraneYaw = 90f;
         const float LiftHomeLocalY = 0.745f;   // lift height above the crane origin at home
         const float ForkTopOffset = 0.051f;    // fork top above the lift origin
 
-        const float ConveyorTopY = 0.83f;
+        const float ConveyorTopY = 0.83f;      // infeed and outfeed belts are at the same height
         static readonly Vector3 PickupZoneMin = new Vector3(-1.30f, 0.85f, -0.35f);
         static readonly Vector3 PickupZoneMax = new Vector3(-0.55f, 1.60f,  0.35f);
+        const float PickupMinCentreX = -1.05f; // front box centre must be past this (it rests at about -0.94)
+
+        const float OutfeedZ = 1.0f;           // outfeed centre line; the crane drives here to drop
+        const float DropX = -0.95f;            // where a retrieved box is set on the outfeed
+        static readonly Vector3 DropZoneMin = new Vector3(-1.45f, 0.85f, 0.65f);
+        static readonly Vector3 DropZoneMax = new Vector3(-0.50f, 1.60f, 1.35f);
 
         const float CellX = 0.8f;              // centre of the rack depth
         const float FirstBayZ = 1.5f;
@@ -90,8 +105,13 @@ namespace Demo3D.Components {
         Visual Lift(Visual crane)  { return crane == null ? null : crane.FindChild("Lift"); }
         Visual Forks(Visual crane) { return crane == null ? null : crane.FindChild("Extend"); }
 
+        static float CellZ(int cell)        { return FirstBayZ + (cell % Bays) * BayPitch; }
+        static float CellShelfTop(int cell) { return ShelfTopY[cell / Bays]; }
+
         [Auto] void OnReset(Visual sender) {
             LoadsStored.Value = 0;
+            LoadsRetrieved.Value = 0;
+            InStock.Value = 0;
             Status.Value = "Reset";
             var crane = Crane();
             if (crane == null) return;
@@ -122,63 +142,127 @@ namespace Demo3D.Components {
             conveyor.SetProperty("ReleaseEnabled", false);
 
             int capacity = Bays * ShelfTopY.Length;
-            int cell = 0;
+            var cells = new Visual[capacity];      // box in each cell, null = free
+            var stored = new Queue<int>();         // cells in the order they were filled (oldest first)
+            bool lastWasStore = false;
 
             // Forks ready just below a box on the conveyor.
             foreach (var w in LiftForkTopTo(crane, lift, ConveyorTopY - Clearance)) yield return w;
 
             while (true) {
-                if (cell >= capacity) { Status.Value = "Rack full (" + capacity + " boxes)"; yield break; }
+                Visual box = BoxAtPickup();
+                int freeCell = Array.IndexOf(cells, null);
+                bool canStore = box != null && freeCell >= 0;
+                bool canRetrieve = stored.Count > 0 && DropZoneClear();
 
-                // --- Pick from the conveyor ---
-                Visual box = null;
-                while ((box = BoxAtPickup()) == null) {
-                    Status.Value = "Waiting for a box";
+                if (!canStore && !canRetrieve) {
+                    if (Math.Abs(crane.WorldLocation.Z - CraneHome.Z) > 0.0005f) {
+                        Status.Value = "Returning to pickup";
+                        foreach (var w in TravelTo(crane, lift, CraneHome.Z, ConveyorTopY - Clearance)) yield return w;
+                        continue;
+                    }
+                    if (freeCell < 0) Status.Value = "Rack full (" + capacity + " boxes), waiting for outfeed space";
+                    else if (stored.Count > 0) Status.Value = "Waiting for a box or outfeed space";
+                    else Status.Value = "Waiting for a box";
                     yield return Wait.ForSeconds(0.25);
+                    continue;
                 }
-                Status.Value = "Picking " + box.Name;
-                box.PhysicsEnabled = false;
-                foreach (var w in ForksTo(lift, forks, box.WorldLocation.X)) yield return w;
-                foreach (var w in LiftForkTopTo(crane, lift, ConveyorTopY)) yield return w;
-                box.Reparent(forks);
-                foreach (var w in LiftForkTopTo(crane, lift, ConveyorTopY + LiftUp)) yield return w;
-                foreach (var w in ForksTo(lift, forks, CraneHome.X)) yield return w;
 
-                // --- Drive and lift to the cell at the same time ---
-                int bay = cell % Bays;
-                int level = cell / Bays;
-                float cellZ = FirstBayZ + bay * BayPitch;
-                float shelfTop = ShelfTopY[level];
-                Status.Value = "Storing " + box.Name + " in bay " + (bay + 1) + ", level " + (level + 1);
-                double tTravel = crane.MoveTo(new Vector3(CraneHome.X, CraneHome.Y, cellZ), TravelSpeed.Value, TravelAcceleration.Value, TravelAcceleration.Value);
-                double tLift = StartLift(crane, lift, shelfTop + LiftUp);
-                yield return Wait.ForSeconds(Math.Max(Math.Max(tTravel, tLift), 0.01));
+                bool doStore = canStore && (!canRetrieve || !lastWasStore);
+                lastWasStore = doStore;
 
-                // --- Put the box in the rack ---
-                foreach (var w in ForksTo(lift, forks, CellX)) yield return w;
-                box.Reparent(rack);
-                double tBox = box.MoveTo(new Vector3(CellX, shelfTop + BoxHalfHeight, cellZ), 0.2);
-                foreach (var w in LiftForkTopTo(crane, lift, shelfTop - Clearance)) yield return w;
-                yield return Wait.ForSeconds(0.01);
-                foreach (var w in ForksTo(lift, forks, CraneHome.X)) yield return w;
-                LoadsStored.Value = LoadsStored.Value + 1;
-                cell++;
+                if (doStore) {
+                    // --- Pick from the infeed ---
+                    Status.Value = "Picking " + box.Name;
+                    foreach (var w in TravelTo(crane, lift, CraneHome.Z, ConveyorTopY - Clearance)) yield return w;
+                    box.PhysicsEnabled = false;
+                    foreach (var w in ForksTo(lift, forks, box.WorldLocation.X)) yield return w;
+                    foreach (var w in LiftForkTopTo(crane, lift, ConveyorTopY)) yield return w;
+                    box.Reparent(forks);
+                    foreach (var w in LiftForkTopTo(crane, lift, ConveyorTopY + LiftUp)) yield return w;
+                    foreach (var w in ForksTo(lift, forks, CraneHome.X)) yield return w;
 
-                // --- Back to the pickup point, forks ready below conveyor level ---
-                Status.Value = "Returning to pickup";
-                tTravel = crane.MoveTo(CraneHome, TravelSpeed.Value, TravelAcceleration.Value, TravelAcceleration.Value);
-                tLift = StartLift(crane, lift, ConveyorTopY - Clearance);
-                yield return Wait.ForSeconds(Math.Max(Math.Max(tTravel, tLift), 0.01));
+                    // --- Drive and lift to the cell, put the box in the rack ---
+                    int cell = freeCell;
+                    float cellZ = CellZ(cell);
+                    float shelfTop = CellShelfTop(cell);
+                    Status.Value = "Storing " + box.Name + " in bay " + (cell % Bays + 1) + ", level " + (cell / Bays + 1);
+                    foreach (var w in TravelTo(crane, lift, cellZ, shelfTop + LiftUp)) yield return w;
+                    foreach (var w in ForksTo(lift, forks, CellX)) yield return w;
+                    box.Reparent(rack);
+                    box.MoveTo(new Vector3(CellX, shelfTop + BoxHalfHeight, cellZ), 0.2);
+                    foreach (var w in LiftForkTopTo(crane, lift, shelfTop - Clearance)) yield return w;
+                    yield return Wait.ForSeconds(0.01);
+                    foreach (var w in ForksTo(lift, forks, CraneHome.X)) yield return w;
+
+                    cells[cell] = box;
+                    stored.Enqueue(cell);
+                    LoadsStored.Value = LoadsStored.Value + 1;
+                    InStock.Value = stored.Count;
+                } else {
+                    // --- Take the oldest box out of the rack ---
+                    int cell = stored.Dequeue();
+                    box = cells[cell];
+                    cells[cell] = null;
+                    InStock.Value = stored.Count;
+                    if (box == null || box.IsDeleted()) continue;
+
+                    float cellZ = CellZ(cell);
+                    float shelfTop = CellShelfTop(cell);
+                    Status.Value = "Retrieving " + box.Name + " from bay " + (cell % Bays + 1) + ", level " + (cell / Bays + 1);
+                    foreach (var w in TravelTo(crane, lift, cellZ, shelfTop - Clearance)) yield return w;
+                    foreach (var w in ForksTo(lift, forks, CellX)) yield return w;
+                    foreach (var w in LiftForkTopTo(crane, lift, shelfTop)) yield return w;
+                    box.Reparent(forks);
+                    foreach (var w in LiftForkTopTo(crane, lift, shelfTop + LiftUp)) yield return w;
+                    foreach (var w in ForksTo(lift, forks, CraneHome.X)) yield return w;
+
+                    // --- Drive to the outfeed and set the box on the belt ---
+                    Status.Value = "Putting " + box.Name + " on the outfeed";
+                    foreach (var w in TravelTo(crane, lift, OutfeedZ, ConveyorTopY + LiftUp)) yield return w;
+                    foreach (var w in ForksTo(lift, forks, DropX)) yield return w;
+                    box.Reparent(document.Scene);
+                    double tBox = box.MoveTo(new Vector3(DropX, ConveyorTopY + BoxHalfHeight, OutfeedZ), 0.2);
+                    double tForks = StartLift(crane, lift, ConveyorTopY - Clearance);
+                    yield return Wait.ForSeconds(Math.Max(Math.Max(tBox, tForks), 0.01));
+                    box.PhysicsEnabled = true;     // the belt takes it to the machine
+                    foreach (var w in ForksTo(lift, forks, CraneHome.X)) yield return w;
+
+                    LoadsRetrieved.Value = LoadsRetrieved.Value + 1;
+                }
             }
         }
 
-        // The first box waiting at the end of the infeed, or null.
+        // The front box resting at the infeed stop blade, or null. The zone also touches the
+        // next box in the queue, so take the one furthest along (+X) and only when it is
+        // close to the blade (centre about x -0.94).
         Visual BoxAtPickup() {
             var zone = BBox.FromPoints(new[] { PickupZoneMin, PickupZoneMax });
+            Visual front = null;
             foreach (Visual load in document.FindLoads(zone)) {
-                if (load != null && load.PhysicsEnabled) return load;
+                if (load == null || !load.PhysicsEnabled) continue;
+                if (front == null || load.WorldLocation.X > front.WorldLocation.X) front = load;
             }
-            return null;
+            if (front != null && front.WorldLocation.X < PickupMinCentreX) return null;
+            return front;
+        }
+
+        // True when no box is at the start of the outfeed, so the crane can drop one there.
+        bool DropZoneClear() {
+            var zone = BBox.FromPoints(new[] { DropZoneMin, DropZoneMax });
+            foreach (Visual load in document.FindLoads(zone)) {
+                if (load != null) return false;
+            }
+            return true;
+        }
+
+        // Drive along the aisle to z and move the lift so the fork top ends at forkTopY, at the same time.
+        IEnumerable TravelTo(Visual crane, Visual lift, float z, float forkTopY) {
+            double tTravel = 0;
+            if (Math.Abs(crane.WorldLocation.Z - z) > 0.0005f)
+                tTravel = crane.MoveTo(new Vector3(CraneHome.X, CraneHome.Y, z), TravelSpeed.Value, TravelAcceleration.Value, TravelAcceleration.Value);
+            double tLift = StartLift(crane, lift, forkTopY);
+            yield return Wait.ForSeconds(Math.Max(Math.Max(tTravel, tLift), 0.01));
         }
 
         // Start moving the lift so the fork top ends at forkTopY (world). Returns the move time.

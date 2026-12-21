@@ -90,6 +90,30 @@ being reopened (the connection drops on every reopen).
 - Repeated visuals (holders, slots, stations) stay identical, with identical child names,
   so the asset manager can propagate them. Change one, let the user propagate.
 
+### 5b. Script host visuals (standard)
+Every C# controller script that isn't part of a catalog item sits on a **script host**
+that looks like a FlowControl block, so logic is easy to spot and click on the floor:
+- **Host:** `_e3d_Basics / BoxVisual` named `<Purpose>Logic` (e.g. `CraneLogic`), on the
+  floor away from the process, `Visible = false`, `PhysicsEnabled = false`. It carries the
+  script and its simple properties. A hidden parent still shows its children.
+- **Children** (all `Selectable = false`, `SelectParentWhenPicked = true`,
+  `PhysicsEnabled = false`, `CastsShadow = false`), in host-local metres:
+  - `Plate`: BoxTubeVisual 1.35 × 0.01 × 0.35, centre (0, 0, 0), all four sides visible,
+    `Thickness` 0.015, every `Corner*` `{"Style":"Radius","Radius":0.175,"Visible":true}`,
+    `EndYmax` `{"Visible":true,"Material":<fill>}`, `OuterMaterial` = darker rim.
+    Default fill orange (255, 140, 0), rim (140, 60, 0).
+  - `Icon`: BoxTubeVisual 0.22 × 0.006 × 0.22 at (−0.45, 0.005, 0), corners radius 0.04,
+    white top cap, dark rim (60, 60, 60). Placeholder until a real icon image is added
+    (the MCP cannot import images).
+  - `Label`: Text visual at (+0.13, 0.009, 0), rotation (90, 180, 180), black,
+    `LineHeight` 0.11, Bold, text = what the script does ("Crane Controller").
+- **Layer:** host and every child on `_E3D_Scripts`.
+- **How (MCP):** `_e3d_Basics` has no BoxTube. Copy an existing script host (or any
+  BoxTubeVisual) with `copy_visual` and set **every** `Corner*` as an object, because
+  the source's own corner settings carry over and `CornerStyle` alone doesn't change them.
+  Keep the label ≥ 3 mm above the plate top or it z-fights. Check the look with
+  `get_snapshot`.
+
 ### 6. Tests
 - Group tests in areas with `Run<Area>` simple bool switches on a selector box; run only
   what a change touches, everything at the end. Put the user's switch values back.
