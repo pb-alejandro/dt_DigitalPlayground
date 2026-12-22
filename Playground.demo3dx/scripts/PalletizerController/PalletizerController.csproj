@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>PalletizerController</AssemblyName>
+    <RootNamespace>Demo3D.Components</RootNamespace>
+    <DefaultItemExcludes>$(DefaultItemExcludes);.archive\**</DefaultItemExcludes>
+    <ProjectGuid>{EDD3BCE8-EC70-4CD8-B327-CA3FE347FC92}</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="..\Demo3D.targets" />
+</Project>

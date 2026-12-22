@@ -1,0 +1,13 @@
+{
+  "Key": {
+    "Key": "edd3bce8-ec70-4cd8-b327-ca3fe347fc92",
+    "IsNull": false
+  },
+  "DefaultLicense": null,
+  "NativeSourcePaths": [
+    "PalletizerController.cs",
+    "PalletizerController.csproj"
+  ],
+  "Created": "2026-12-22T12:00:17.525829Z",
+  "Modified": "2026-12-22T12:10:06.8836396Z"
+}

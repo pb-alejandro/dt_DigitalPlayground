@@ -6,12 +6,30 @@
   </e3d:Header>
   <Resources>
     <MeshLibrary>
+      <Mesh Key="115b429a-2170-4de1-b1ba-33703af288da" />
+      <Mesh Key="14203c3f-5b82-4fa6-829b-47c56b0c9b07" />
+      <Mesh Key="22336290-108e-4ca6-8484-c8c0621b4f56" />
+      <Mesh Key="248b7224-571f-4ee8-8e2e-9c6e959a5ffc" />
+      <Mesh Key="39ca63b9-0015-40d4-9ca2-25e05963fea2" />
+      <Mesh Key="4c432190-48d2-4308-bed4-5f3bdd510f77" />
+      <Mesh Key="529a45ed-fe56-4129-b93e-e6e954474df2" />
+      <Mesh Key="5f814fcc-3316-497f-bd16-62a34c153be3" />
+      <Mesh Key="6a523f88-9be6-4b29-ab40-0e369e2ce7be" />
       <Mesh Key="6c1b393f-a043-46ab-90d2-13c183848098" />
+      <Mesh Key="6cfbc989-7093-4277-bb9f-9b74678bfea0" />
+      <Mesh Key="6f348812-7292-473f-bc67-208a84ae82f1" />
       <Mesh Key="7de6ca28-4e06-4ca4-a42d-324299b6d81e" />
       <Mesh Key="94304c81-81ad-4d1b-a585-346c68f8e5fb" />
+      <Mesh Key="b7b357f2-3890-461e-912c-3413d49cce38" />
+      <Mesh Key="bb53ae10-b116-4bf1-9707-426c7e121400" />
+      <Mesh Key="d3c1c05b-7736-4a01-b2bb-769c98483cf0" />
+      <Mesh Key="e5be064a-4894-4322-80e2-fc2ad4fbdf66" />
+      <Mesh Key="e6d2d7be-5cdc-42a7-9508-80e4dca47ac7" />
+      <Mesh Key="ecf401f1-c4dd-4b84-974e-6522299b9227" />
       <Mesh Key="ed15a842-1bdb-40ef-88f6-0ce3716888cb" />
     </MeshLibrary>
     <TextureLibrary>
+      <Texture Key="0eb3200b-c018-4c8f-b198-b208618a19c7" Name="tmpc3x2x4" />
       <Texture Key="1c0375aa-b38a-4b09-acf9-7a35e2c0b07a" Name="tmpjrypvo" />
       <Texture Key="58de2801-b69a-4d49-ade2-bfed7e7887d0" Name="tmpnumgsp" />
       <Texture Key="a01ccddf-5a1c-4d6d-8463-30b835864c1f" Name="tmppkjpic" />
@@ -32,6 +50,7 @@
         <Script Key="6b3965ea-ac40-40ca-9d61-3abc34ce7963" Info="scripts\ForkliftController\ForkliftController.info" />
         <Script Key="62c7ce02-990e-4d2d-ad8e-2b6b063e0bf5" Info="scripts\LoadCreatorsDeleters\LoadCreatorsDeleters.info" />
         <Script Key="48e29792-ddfc-4b4f-b3e3-cf916b32ebdf" Info="scripts\MachineController\MachineController.info" />
+        <Script Key="edd3bce8-ec70-4cd8-b327-ca3fe347fc92" Info="scripts\PalletizerController\PalletizerController.info" />
         <Script Key="1545a8e1-7106-4ac0-904c-3e0d4f8b5869" PackageConfig="scripts\ParametricRobot.e3dpackageconfig" Info="scripts\ParametricRobot\ParametricRobot.info" />
         <Script Key="b3109e41-12b4-457b-9c1e-d3d24439eaa4" PackageConfig="scripts\ProtocolFramework.e3dpackageconfig" Info="scripts\ProtocolFramework\ProtocolFramework.info" />
         <Script Key="b39f4ec3-db6c-4151-9a95-334f69930f6d" PackageConfig="scripts\RobotFramework.e3dpackageconfig" Info="scripts\RobotFramework\RobotFramework.info" />
@@ -67,133 +86,6 @@
         <TopColor>-10254120</TopColor>
       </P>
       <IgnoreFrictionConfiguration>1</IgnoreFrictionConfiguration>
-    </V>
-    <V Name="CardboardBox9" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
-      <LR>-7.3047857|1.0309997|-5.400002|9.562821E-06|1.5706279|-7.5441053E-06</LR>
-      <ILR>-8.3|1.0299997|-5.4||1.570796|</ILR>
-      <Id>028875a2-b695-4504-a15c-26534375f2d0</Id>
-      <P xsi:type="e3d:ImportedMeshProperties">
-        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
-        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
-        <DeleteWhenFloorHit>1</DeleteWhenFloorHit>
-        <FrictionMaterial>
-          <Name>Corrugated</Name>
-        </FrictionMaterial>
-        <InitialPositionOnReset>1</InitialPositionOnReset>
-        <Layer>Loads</Layer>
-        <MaintainAspectRatio>0</MaintainAspectRatio>
-        <Materials>
-          <MeshMaterials>
-            <e xsi:type="e3d:MeshMaterial">
-              <Diffuse>-1</Diffuse>
-              <Texture>
-                <Id>58de2801-b69a-4d49-ade2-bfed7e7887d0</Id>
-              </Texture>
-            </e>
-          </MeshMaterials>
-        </Materials>
-        <Mesh>
-          <Id>6c1b393f-a043-46ab-90d2-13c183848098</Id>
-        </Mesh>
-        <NewNameExpr>
-          <E>"CardboardBox"+ID</E>
-        </NewNameExpr>
-        <Scale>0.6666667|0.6666667|0.6666676</Scale>
-        <SendMessagesAutomaticallyEnabled>0</SendMessagesAutomaticallyEnabled>
-        <ShowControlPoints>0</ShowControlPoints>
-        <SimpleProperties>
-          <Aliases>
-            <e xsi:type="e3d:Alias">
-              <Alias>Name</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Name</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualLocation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Depth</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Depth</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Height</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Height</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Width</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Width</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Materials</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Materials</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Parent</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Parent</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Friction Material</Alias>
-              <Path>
-                <e xsi:type="xsd:string">FrictionMaterial</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Mass</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Mass</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Draggable</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Draggable</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeLocation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Type</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Type</e>
-              </Path>
-            </e>
-          </Aliases>
-        </SimpleProperties>
-        <Tracking>
-          <Offset>|0.1999997|</Offset>
-        </Tracking>
-        <Type>Cardboard Box</Type>
-      </P>
     </V>
     <V Name="Floor_Hall" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
       <LR>-10|0.001|6|||</LR>
@@ -264,39 +156,81 @@
         <Width>26.2</Width>
       </P>
     </V>
-    <V Name="CardboardBox2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
-      <LR>-16.000011|1.0309997|11.071802|9.664687E-06|3.141227|-7.5531884E-06</LR>
-      <ILR>-8.3|1.0299997|-5.4||1.570796|</ILR>
-      <Id>1c0ea7cc-35f5-4a2f-8945-7f50716b660c</Id>
-      <P xsi:type="e3d:ImportedMeshProperties">
-        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
-        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
-        <DeleteWhenFloorHit>1</DeleteWhenFloorHit>
-        <FrictionMaterial>
-          <Name>Corrugated</Name>
-        </FrictionMaterial>
-        <InitialPositionOnReset>1</InitialPositionOnReset>
-        <Layer>Loads</Layer>
-        <MaintainAspectRatio>0</MaintainAspectRatio>
-        <Materials>
-          <MeshMaterials>
-            <e xsi:type="e3d:MeshMaterial">
-              <Diffuse>-13721533</Diffuse>
-              <Texture>
-                <Id>58de2801-b69a-4d49-ade2-bfed7e7887d0</Id>
-              </Texture>
+    <V Name="Palletizer1" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:Visual">
+      <LR>-4||13.6||1.5707964|</LR>
+      <ILR>-0.012147929||0.22041416||1.5707964|</ILR>
+      <Id>146ff8f6-edf3-45a1-a4e6-ee3c13479cce</Id>
+      <AS valtype="e3d:Guid">
+        <E>eb2ec5b4-8f72-45d4-998d-202cb89a0acb</E>
+        <E>4ab39cc9-ff0c-4bf7-bf84-0947f471e83d</E>
+        <E>84efbcca-3c1b-4af6-85cf-9060582b9775</E>
+        <E>235a0127-e95e-4c0a-9e91-7e20a28e2d8a</E>
+        <E>e08accc1-4d6d-4f41-b066-b3aea8dd6396</E>
+        <E>87d6be24-f163-4fdf-b7ac-dfec23d4ca3c</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>BaseHeight</Name>
+              <CS>
+                <Id>146ff8f6-edf3-45a1-a4e6-ee3c13479cce</Id>
+              </CS>
+              <Category>Dimensions</Category>
+              <Type>e3d:DistanceProperty</Type>
+              <Value xsi:type="e3d:DistanceProperty">0.8000000715255737</Value>
             </e>
-          </MeshMaterials>
-        </Materials>
-        <Mesh>
-          <Id>6c1b393f-a043-46ab-90d2-13c183848098</Id>
-        </Mesh>
-        <NewNameExpr>
-          <E>"CardboardBox"+ID</E>
-        </NewNameExpr>
-        <Scale>0.6666667|0.6666667|0.6666676</Scale>
-        <SendMessagesAutomaticallyEnabled>0</SendMessagesAutomaticallyEnabled>
-        <ShowControlPoints>0</ShowControlPoints>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>J2ArmLength</Name>
+              <CS>
+                <Id>146ff8f6-edf3-45a1-a4e6-ee3c13479cce</Id>
+              </CS>
+              <Category>Dimensions</Category>
+              <Type>e3d:DistanceProperty</Type>
+              <Value xsi:type="e3d:DistanceProperty">0.559999942779541</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>J3ArmLength</Name>
+              <CS>
+                <Id>146ff8f6-edf3-45a1-a4e6-ee3c13479cce</Id>
+              </CS>
+              <Category>Dimensions</Category>
+              <Type>e3d:DistanceProperty</Type>
+              <Value xsi:type="e3d:DistanceProperty">0.3200400173664093</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>J4ArmLength</Name>
+              <CS>
+                <Id>146ff8f6-edf3-45a1-a4e6-ee3c13479cce</Id>
+              </CS>
+              <Category>Dimensions</Category>
+              <Type>e3d:DistanceProperty</Type>
+              <Value xsi:type="e3d:DistanceProperty">0.839999794960022</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>J5ArmLength</Name>
+              <CS>
+                <Id>146ff8f6-edf3-45a1-a4e6-ee3c13479cce</Id>
+              </CS>
+              <Category>Dimensions</Category>
+              <Type>e3d:DistanceProperty</Type>
+              <Value xsi:type="e3d:DistanceProperty">0.1600000113248825</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>RobotScale</Name>
+              <CS>
+                <Id>146ff8f6-edf3-45a1-a4e6-ee3c13479cce</Id>
+              </CS>
+              <Category>Dimensions</Category>
+              <Type>e3d:DistanceProperty</Type>
+              <Value xsi:type="e3d:DistanceProperty">1.2000001668930054</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <NativeTypeName>Demo3D.ParametricRobot.Parametric6Axis</NativeTypeName>
+        <ScriptKey>
+          <Id>1545a8e1-7106-4ac0-904c-3e0d4f8b5869</Id>
+        </ScriptKey>
         <SimpleProperties>
           <Aliases>
             <e xsi:type="e3d:Alias">
@@ -312,69 +246,39 @@
               </Path>
             </e>
             <e xsi:type="e3d:Alias">
-              <Alias>Depth</Alias>
+              <Alias>BaseHeight</Alias>
               <Path>
-                <e xsi:type="xsd:string">Depth</e>
+                <e xsi:type="xsd:string">BaseHeight</e>
               </Path>
             </e>
             <e xsi:type="e3d:Alias">
-              <Alias>Height</Alias>
+              <Alias>J2ArmLength</Alias>
               <Path>
-                <e xsi:type="xsd:string">Height</e>
+                <e xsi:type="xsd:string">J2ArmLength</e>
               </Path>
             </e>
             <e xsi:type="e3d:Alias">
-              <Alias>Width</Alias>
+              <Alias>J4ArmLength</Alias>
               <Path>
-                <e xsi:type="xsd:string">Width</e>
+                <e xsi:type="xsd:string">J4ArmLength</e>
               </Path>
             </e>
             <e xsi:type="e3d:Alias">
-              <Alias>Materials</Alias>
+              <Alias>J5ArmLength</Alias>
               <Path>
-                <e xsi:type="xsd:string">Materials</e>
+                <e xsi:type="xsd:string">J5ArmLength</e>
               </Path>
             </e>
             <e xsi:type="e3d:Alias">
-              <Alias>Parent</Alias>
+              <Alias>J3ArmLength</Alias>
               <Path>
-                <e xsi:type="xsd:string">Parent</e>
+                <e xsi:type="xsd:string">J3ArmLength</e>
               </Path>
             </e>
             <e xsi:type="e3d:Alias">
-              <Alias>Friction Material</Alias>
+              <Alias>RobotScale</Alias>
               <Path>
-                <e xsi:type="xsd:string">FrictionMaterial</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Mass</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Mass</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Draggable</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Draggable</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeLocation</e>
+                <e xsi:type="xsd:string">RobotScale</e>
               </Path>
             </e>
             <e xsi:type="e3d:Alias">
@@ -385,10 +289,607 @@
             </e>
           </Aliases>
         </SimpleProperties>
-        <Tracking>
-          <Offset>|0.1999997|</Offset>
-        </Tracking>
-        <Type>Cardboard Box</Type>
+        <Type>E3D 6-Axis Articulated</Type>
+      </P>
+    </V>
+    <V Name="J1" Parent="146ff8f6-edf3-45a1-a4e6-ee3c13479cce" xsi:type="e3d:Visual">
+      <LR>|0.8000001||||</LR>
+      <Id>8da6513b-f5ce-445b-adb4-aec5e3a9831f</Id>
+      <AS valtype="e3d:Guid">
+        <E>6d69cf62-b802-4656-ac80-675063b01461</E>
+        <E>22e6d6b2-d48c-4fbc-814f-7b4fc34d0df2</E>
+        <E>4cbf0e00-348b-4eab-806b-fd66dd356e6a</E>
+        <E>6379c7c5-e6e6-4f73-8ef5-c3dab2570712</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialParentOnReset>
+          <Visual>146ff8f6-edf3-45a1-a4e6-ee3c13479cce</Visual>
+        </InitialParentOnReset>
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+      </P>
+    </V>
+    <V Name="J2" Parent="8da6513b-f5ce-445b-adb4-aec5e3a9831f" xsi:type="e3d:Visual">
+      <LR>-6.358652E-05|0.59999996|1.5237361E-05|||</LR>
+      <Id>58aee7cc-7ae8-46da-b2ee-c52ae694ab8a</Id>
+      <AS valtype="e3d:Guid">
+        <E>80bd891a-4c02-4dd7-a905-333a6bfa5857</E>
+        <E>5fea7191-6638-4412-8d37-3f23c4d99496</E>
+        <E>c0404c0b-14e7-483d-ba00-8cb5aa86d46e</E>
+        <E>c6b4d04c-eeed-4bfe-a156-3c3c73948683</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>robotpartBottomCirc</Type>
+      </P>
+    </V>
+    <V Name="J2Arm" Parent="58aee7cc-7ae8-46da-b2ee-c52ae694ab8a" xsi:type="e3d:Visual">
+      <LR>-6.1744824E-05|||||</LR>
+      <Id>eede142e-6205-46be-9914-4a6665a3a8ba</Id>
+      <AS valtype="e3d:Guid">
+        <E>fa4f818f-45ce-4df0-b03c-9bda9cb90c1c</E>
+        <E>15bc1af8-087b-4ee8-90de-3343f68e6d76</E>
+        <E>51039d14-a5f0-4d6d-9d9e-96da86bce0a9</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>robotpartBottomRect</Type>
+      </P>
+    </V>
+    <V Name="J2Socket" Parent="eede142e-6205-46be-9914-4a6665a3a8ba" xsi:type="e3d:Visual">
+      <LR>|0.55999994||||</LR>
+      <Id>117f8722-0103-4b90-acba-74deab0e4328</Id>
+      <AS valtype="e3d:Guid">
+        <E>3a0e9d5d-fdbe-4ff7-a86b-1afeed7ba7ee</E>
+        <E>cb8d9954-d588-45d7-80fb-8712a9df56df</E>
+        <E>8cbf05d0-f971-4c6b-ad58-0f064a510e00</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>robotpartTop</Type>
+      </P>
+    </V>
+    <V Name="J3" Parent="117f8722-0103-4b90-acba-74deab0e4328" xsi:type="e3d:Visual">
+      <LR>|0.8311998||||</LR>
+      <Id>aecfeb98-8d98-498a-8e02-fadf716f0a9a</Id>
+      <AS valtype="e3d:Guid">
+        <E>2bdd2661-0af2-41eb-b7a3-06f0b3cc3bc9</E>
+        <E>aca2acf6-80b5-4dfb-869c-da748ea874bc</E>
+        <E>5beb15b7-7a37-42e1-85eb-deed90fe4a2c</E>
+        <E>2fe42ebe-d4c0-4874-979e-62d21f76bd01</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>robotpart2MidCircBot</Type>
+      </P>
+    </V>
+    <V Name="J3Arm" Parent="aecfeb98-8d98-498a-8e02-fadf716f0a9a" xsi:type="e3d:Visual">
+      <Id>6c7ab853-f2b6-4c04-b449-dee0acb57962</Id>
+      <AS valtype="e3d:Guid">
+        <E>0c37da04-1431-4526-96e9-8fc3f690281c</E>
+        <E>2b1a97b7-fc7c-436e-951f-6a7c139a4c72</E>
+        <E>11422d45-e27b-47db-858b-a2c521d8c8b3</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>robotpart2MidRect</Type>
+      </P>
+    </V>
+    <V Name="J3Socket" Parent="6c7ab853-f2b6-4c04-b449-dee0acb57962" xsi:type="e3d:Visual">
+      <LR>0.32004002|||||</LR>
+      <Id>51c8e2ce-0672-4b9f-a66e-26ec47565e91</Id>
+      <AS valtype="e3d:Guid">
+        <E>fdf9be26-31c8-4016-8b67-e20b4ab3779a</E>
+        <E>adb918a0-ce27-4574-81e1-e24f6e54ad8d</E>
+        <E>618c4bf0-aaee-45ac-8f58-94afe43edab7</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>robotpart2MidCircTop</Type>
+      </P>
+    </V>
+    <V Name="J4" Parent="51c8e2ce-0672-4b9f-a66e-26ec47565e91" xsi:type="e3d:Visual">
+      <LR>0.12000037|||||</LR>
+      <Id>b09acd6c-b330-4c16-a98c-9695a4105041</Id>
+      <AS valtype="e3d:Guid">
+        <E>6885b653-4941-40b3-87bf-6fdfd8111076</E>
+        <E>e793efc4-5ab4-4748-8341-4a7b8907c873</E>
+        <E>dd58cc3f-f908-4722-9439-7adb20e3edc1</E>
+        <E>8895e9f0-5665-44cd-8422-17643fc4cedd</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>J4JointCAD</Type>
+      </P>
+    </V>
+    <V Name="J4Arm" Parent="b09acd6c-b330-4c16-a98c-9695a4105041" xsi:type="e3d:Visual">
+      <LR>0.12000002|||||</LR>
+      <Id>9fa27a02-c122-408d-b94c-92ca05f7b999</Id>
+      <AS valtype="e3d:Guid">
+        <E>0a9ced2f-eae2-4bbb-8079-ad8fe90a2b9a</E>
+        <E>293457a7-aeae-4606-b96a-4d2678127211</E>
+        <E>8a3ee1e3-3244-49c0-8632-74f2a37b0ab7</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>J4ArmCAD</Type>
+      </P>
+    </V>
+    <V Name="J4Socket" Parent="9fa27a02-c122-408d-b94c-92ca05f7b999" xsi:type="e3d:Visual">
+      <LR>0.8399998|-1.8954277E-05||||</LR>
+      <Id>5a055e41-071b-4d8a-82a5-d35237a9fcbd</Id>
+      <AS valtype="e3d:Guid">
+        <E>c7d7c1ad-ccf8-4fe8-8d86-32f68d78adfe</E>
+        <E>811655b8-6cfd-4f00-ba17-12e2b91e2a5c</E>
+        <E>1770af46-1e7c-42c2-807e-de7da235b735</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>J4SocketCAD</Type>
+      </P>
+    </V>
+    <V Name="J5" Parent="5a055e41-071b-4d8a-82a5-d35237a9fcbd" xsi:type="e3d:Visual">
+      <LR>0.35999987|||||</LR>
+      <Id>de9c3357-3604-468d-a944-a6381e57656f</Id>
+      <AS valtype="e3d:Guid">
+        <E>913cea99-8898-4989-86a5-092eee46e946</E>
+        <E>c06892e5-8901-4d85-adcb-18fedf550a06</E>
+        <E>9a038a36-ef42-489c-9aa0-257f6e07c5b5</E>
+        <E>68eb8557-3a6d-4e32-afa3-187dd92f4738</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>J5JointCAD</Type>
+      </P>
+    </V>
+    <V Name="J5Arm" Parent="de9c3357-3604-468d-a944-a6381e57656f" xsi:type="e3d:Visual">
+      <Id>97473cd7-e159-495b-8862-3eb45e6d38cc</Id>
+      <AS valtype="e3d:Guid">
+        <E>327566cd-e0c6-4b7b-bd62-9f2d3c13f262</E>
+        <E>7d2bc204-a1fc-4790-aaf1-eb743d3b654e</E>
+        <E>450afe6b-c2ea-4ab2-bb51-5f89f3acad35</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>J5ArmCAD</Type>
+      </P>
+    </V>
+    <V Name="J5Socket" Parent="97473cd7-e159-495b-8862-3eb45e6d38cc" xsi:type="e3d:Visual">
+      <LR>0.16000001|||||</LR>
+      <Id>c75e4fce-fb78-4697-9043-46bf4fafccf5</Id>
+      <AS valtype="e3d:Guid">
+        <E>81af7592-3b1f-4d02-8cae-92152de0d50e</E>
+        <E>2ebe0f28-ce6d-4511-9266-0e79324ecd6f</E>
+        <E>b0355626-d977-4018-9b7d-8d248a5036f4</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>J5SocketCAD</Type>
+      </P>
+    </V>
+    <V Name="J6" Parent="c75e4fce-fb78-4697-9043-46bf4fafccf5" xsi:type="e3d:Visual">
+      <LR>0.12000014||-1.5101403E-05|||</LR>
+      <Id>7a0e216b-84c2-42b3-aa94-fe5d8358df8b</Id>
+      <AS valtype="e3d:Guid">
+        <E>d864d3e9-eb35-49df-9919-1f2feaf79e9c</E>
+        <E>a7798187-4cd7-4c7b-8548-956c8f50f21c</E>
+        <E>0a3b7a4a-b119-4ab1-aa6a-1241effdc9ac</E>
+        <E>5a616e68-3e15-45e1-b9b7-9564fbeb2a48</E>
+        <E>7d7716b0-4609-4532-9e94-19bebdfc04be</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialParentOnReset>
+          <Visual>c75e4fce-fb78-4697-9043-46bf4fafccf5</Visual>
+        </InitialParentOnReset>
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+      </P>
+    </V>
+    <V Name="Logo" Parent="9fa27a02-c122-408d-b94c-92ca05f7b999" xsi:type="e3d:Visual">
+      <LR>0.42032653|-1.9073486E-05|-0.11005659|||</LR>
+      <Id>92c736f9-a4ed-4aab-a382-45c7618efe39</Id>
+      <AS valtype="e3d:Guid">
+        <E>f1491318-bc90-4376-b7bc-d34cb0bb89ff</E>
+        <E>c9212b98-ccd7-44a5-a158-39143cf97cbb</E>
+        <E>dab2ec80-b4b5-4a9d-9783-8e548c2006b2</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+      </P>
+    </V>
+    <V Name="Palletizer2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:Visual">
+      <LR>-14.3||13.6||1.5707964|</LR>
+      <ILR>-0.012147929||0.22041416||1.5707964|</ILR>
+      <Id>23102ff9-996f-4849-88e0-fbf9260f3334</Id>
+      <AS valtype="e3d:Guid">
+        <E>cdc4854e-cbd9-4457-8fc5-bd2528f02b9a</E>
+        <E>ea9a3a3c-cf45-4c40-8ecf-77dd81293073</E>
+        <E>988a65e9-479f-4b32-b9b8-0ba8d97163e2</E>
+        <E>fb9a01dc-8e20-4722-9bbd-60ce4914472b</E>
+        <E>e14432d5-3565-4a24-850a-6507f59b574d</E>
+        <E>6b78ec4b-eeef-43e4-bf2a-da34237c9e30</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>BaseHeight</Name>
+              <CS>
+                <Id>23102ff9-996f-4849-88e0-fbf9260f3334</Id>
+              </CS>
+              <Category>Dimensions</Category>
+              <Type>e3d:DistanceProperty</Type>
+              <Value xsi:type="e3d:DistanceProperty">0.8000000715255737</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>J2ArmLength</Name>
+              <CS>
+                <Id>23102ff9-996f-4849-88e0-fbf9260f3334</Id>
+              </CS>
+              <Category>Dimensions</Category>
+              <Type>e3d:DistanceProperty</Type>
+              <Value xsi:type="e3d:DistanceProperty">0.559999942779541</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>J3ArmLength</Name>
+              <CS>
+                <Id>23102ff9-996f-4849-88e0-fbf9260f3334</Id>
+              </CS>
+              <Category>Dimensions</Category>
+              <Type>e3d:DistanceProperty</Type>
+              <Value xsi:type="e3d:DistanceProperty">0.3200400173664093</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>J4ArmLength</Name>
+              <CS>
+                <Id>23102ff9-996f-4849-88e0-fbf9260f3334</Id>
+              </CS>
+              <Category>Dimensions</Category>
+              <Type>e3d:DistanceProperty</Type>
+              <Value xsi:type="e3d:DistanceProperty">0.839999794960022</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>J5ArmLength</Name>
+              <CS>
+                <Id>23102ff9-996f-4849-88e0-fbf9260f3334</Id>
+              </CS>
+              <Category>Dimensions</Category>
+              <Type>e3d:DistanceProperty</Type>
+              <Value xsi:type="e3d:DistanceProperty">0.1600000113248825</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>RobotScale</Name>
+              <CS>
+                <Id>23102ff9-996f-4849-88e0-fbf9260f3334</Id>
+              </CS>
+              <Category>Dimensions</Category>
+              <Type>e3d:DistanceProperty</Type>
+              <Value xsi:type="e3d:DistanceProperty">1.2000001668930054</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <NativeTypeName>Demo3D.ParametricRobot.Parametric6Axis</NativeTypeName>
+        <ScriptKey>
+          <Id>1545a8e1-7106-4ac0-904c-3e0d4f8b5869</Id>
+        </ScriptKey>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>BaseHeight</Alias>
+              <Path>
+                <e xsi:type="xsd:string">BaseHeight</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>J2ArmLength</Alias>
+              <Path>
+                <e xsi:type="xsd:string">J2ArmLength</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>J4ArmLength</Alias>
+              <Path>
+                <e xsi:type="xsd:string">J4ArmLength</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>J5ArmLength</Alias>
+              <Path>
+                <e xsi:type="xsd:string">J5ArmLength</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>J3ArmLength</Alias>
+              <Path>
+                <e xsi:type="xsd:string">J3ArmLength</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>RobotScale</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RobotScale</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>E3D 6-Axis Articulated</Type>
+      </P>
+    </V>
+    <V Name="J1" Parent="23102ff9-996f-4849-88e0-fbf9260f3334" xsi:type="e3d:Visual">
+      <LR>|0.8000001||||</LR>
+      <Id>4d27395b-005d-44fc-ac42-4e2e2dcee19c</Id>
+      <AS valtype="e3d:Guid">
+        <E>45b7c536-88c2-43d1-9530-27a1f5e39512</E>
+        <E>4cba1a46-8e1b-46cb-aca7-1564062a75d2</E>
+        <E>cfb7ad72-ff2d-4d0d-8fce-1c6c9d4b7ef4</E>
+        <E>98b48bb1-7c38-41a4-b390-362e8e8e4a69</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialParentOnReset>
+          <Visual>23102ff9-996f-4849-88e0-fbf9260f3334</Visual>
+        </InitialParentOnReset>
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+      </P>
+    </V>
+    <V Name="J2" Parent="4d27395b-005d-44fc-ac42-4e2e2dcee19c" xsi:type="e3d:Visual">
+      <LR>-6.358652E-05|0.59999996|1.5237361E-05|||</LR>
+      <Id>01502de6-13a6-41b1-9d3f-bf017d023cb5</Id>
+      <AS valtype="e3d:Guid">
+        <E>a4dd95ca-0398-439d-ae0a-af2b83faac3c</E>
+        <E>1cb37e4b-b070-4409-a938-1ffd0a0f59c3</E>
+        <E>2d1d26fe-8b26-46d1-a377-2148ccf6ddeb</E>
+        <E>b4914522-6b40-4c77-9c5f-bf10a22ad20f</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>robotpartBottomCirc</Type>
+      </P>
+    </V>
+    <V Name="J2Arm" Parent="01502de6-13a6-41b1-9d3f-bf017d023cb5" xsi:type="e3d:Visual">
+      <LR>-6.1744824E-05|||||</LR>
+      <Id>e0507856-5603-4e00-afd9-3c9491c38e28</Id>
+      <AS valtype="e3d:Guid">
+        <E>35861ba2-9e0d-4797-a40e-4d8331871846</E>
+        <E>99634974-2009-4c54-a4f6-0c8a9cdfcd70</E>
+        <E>0de39270-d5fb-4d67-89b0-ec1f43e658c6</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>robotpartBottomRect</Type>
+      </P>
+    </V>
+    <V Name="J2Socket" Parent="e0507856-5603-4e00-afd9-3c9491c38e28" xsi:type="e3d:Visual">
+      <LR>|0.55999994||||</LR>
+      <Id>5cc10fcf-f0bb-46f8-a54d-88b7d0eac333</Id>
+      <AS valtype="e3d:Guid">
+        <E>2c9a124b-44af-4761-b00b-6b9aca05c927</E>
+        <E>69e557b5-48f5-4a29-ae6d-5f0ecba8e67c</E>
+        <E>2b907239-795f-4ef4-a8e4-632e33016740</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>robotpartTop</Type>
+      </P>
+    </V>
+    <V Name="J3" Parent="5cc10fcf-f0bb-46f8-a54d-88b7d0eac333" xsi:type="e3d:Visual">
+      <LR>|0.8311998||||</LR>
+      <Id>79dd3e91-69ed-48ae-b73e-b430596f8cb1</Id>
+      <AS valtype="e3d:Guid">
+        <E>cb56d611-38ed-4de6-acb5-1be8261e765e</E>
+        <E>9e2d3515-2148-415f-a7cb-b83ea4091bab</E>
+        <E>b3c4e2e0-c5b4-4e52-8311-f62de3795dd0</E>
+        <E>d28443fa-524f-41fd-bf01-1253ad61412f</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>robotpart2MidCircBot</Type>
+      </P>
+    </V>
+    <V Name="J3Arm" Parent="79dd3e91-69ed-48ae-b73e-b430596f8cb1" xsi:type="e3d:Visual">
+      <Id>5069aa9a-729f-47eb-80de-33357cfd02f7</Id>
+      <AS valtype="e3d:Guid">
+        <E>4c086a28-9e0e-40d3-b005-5d0100ac9b8d</E>
+        <E>0e23f828-0ca2-427a-af7b-2f1e3c2a34c1</E>
+        <E>78145da0-fa62-4c41-ab36-58a4425d103f</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>robotpart2MidRect</Type>
+      </P>
+    </V>
+    <V Name="J3Socket" Parent="5069aa9a-729f-47eb-80de-33357cfd02f7" xsi:type="e3d:Visual">
+      <LR>0.32004002|||||</LR>
+      <Id>851d98c7-1c74-4ad6-a29c-84fdc95d4f2c</Id>
+      <AS valtype="e3d:Guid">
+        <E>0b84b921-b5d9-4764-849f-9ac4b0e7a77f</E>
+        <E>7e3926fb-5f51-498b-864b-ff9861dd0b35</E>
+        <E>b1a1fecf-b39d-43e5-b6be-7bcbf526ae30</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>robotpart2MidCircTop</Type>
+      </P>
+    </V>
+    <V Name="J4" Parent="851d98c7-1c74-4ad6-a29c-84fdc95d4f2c" xsi:type="e3d:Visual">
+      <LR>0.12000037|||||</LR>
+      <Id>710070b6-c2fe-45d1-bffd-d4ad6dc25d1b</Id>
+      <AS valtype="e3d:Guid">
+        <E>b56fbfef-24ed-4b7f-86ef-7377a9cf4ad8</E>
+        <E>40b822b5-91e0-4ee9-b8fe-72dc796a523c</E>
+        <E>5fe6d7a0-9750-4324-9248-178ce36883d1</E>
+        <E>61408061-a3c7-419f-9c6f-99b959b7d01e</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>J4JointCAD</Type>
+      </P>
+    </V>
+    <V Name="J4Arm" Parent="710070b6-c2fe-45d1-bffd-d4ad6dc25d1b" xsi:type="e3d:Visual">
+      <LR>0.12000002|||||</LR>
+      <Id>8033e7a4-b233-4c45-a822-0a473d4a138e</Id>
+      <AS valtype="e3d:Guid">
+        <E>627e1edb-fec2-45a0-be82-f01d20ab53b2</E>
+        <E>3edf380b-b84d-4c79-bc21-53dd3563b63a</E>
+        <E>f13e0f50-91ca-462e-b5bb-b33a480f3b4a</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>J4ArmCAD</Type>
+      </P>
+    </V>
+    <V Name="Logo" Parent="8033e7a4-b233-4c45-a822-0a473d4a138e" xsi:type="e3d:Visual">
+      <LR>0.42032653|-1.9073486E-05|-0.11005659|||</LR>
+      <Id>a89960d8-cf6d-4a15-a199-3937ceeedcff</Id>
+      <AS valtype="e3d:Guid">
+        <E>e429aa79-bb51-4138-9433-d870f8226c6c</E>
+        <E>11116b8b-5e83-4fab-b6cb-1d1e30930ce8</E>
+        <E>d0d5dbda-505a-4179-815e-64d9cbb0ef97</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+      </P>
+    </V>
+    <V Name="J4Socket" Parent="8033e7a4-b233-4c45-a822-0a473d4a138e" xsi:type="e3d:Visual">
+      <LR>0.8399998|-1.8954277E-05||||</LR>
+      <Id>c18813eb-8afe-47ec-8de3-778dacc33355</Id>
+      <AS valtype="e3d:Guid">
+        <E>f9a93fd7-14a4-41e7-8999-069586f62b3d</E>
+        <E>188cc957-df16-4d6f-80b4-e3bd4a5dad8a</E>
+        <E>e54b7a59-a078-45d7-8a18-2bd6c315e1fd</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>J4SocketCAD</Type>
+      </P>
+    </V>
+    <V Name="J5" Parent="c18813eb-8afe-47ec-8de3-778dacc33355" xsi:type="e3d:Visual">
+      <LR>0.35999987|||||</LR>
+      <Id>0383c0b6-63ee-45b7-9ae7-ce5620766282</Id>
+      <AS valtype="e3d:Guid">
+        <E>e1b649e3-1bbe-4450-8068-3eb0bb280bbf</E>
+        <E>af9efc41-fc24-432f-b7f8-37fe6334c673</E>
+        <E>55c4c33a-a35e-4fb1-b298-76e65b8fd5c3</E>
+        <E>fcaf1a50-85fd-42da-9fe3-fd2159191fa5</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>J5JointCAD</Type>
+      </P>
+    </V>
+    <V Name="J5Arm" Parent="0383c0b6-63ee-45b7-9ae7-ce5620766282" xsi:type="e3d:Visual">
+      <Id>8e9ba8f3-fd2b-4c21-ae89-534d71144839</Id>
+      <AS valtype="e3d:Guid">
+        <E>83c93726-1c40-4f44-9a5d-f97255e8ee7d</E>
+        <E>d6a33d73-2a51-4ed6-899a-e48901537f89</E>
+        <E>5338c4a8-3893-408c-ab36-df4b16fb634d</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>J5ArmCAD</Type>
+      </P>
+    </V>
+    <V Name="J5Socket" Parent="8e9ba8f3-fd2b-4c21-ae89-534d71144839" xsi:type="e3d:Visual">
+      <LR>0.16000001|||||</LR>
+      <Id>90659f92-271f-4518-a311-9f860b6942ff</Id>
+      <AS valtype="e3d:Guid">
+        <E>700ac341-3a5b-4233-bf7c-a508b7254e5d</E>
+        <E>3ef011be-f31f-4271-ab14-6f03db3703bd</E>
+        <E>86e9b29c-e2c6-48b0-af7f-9e84e0f2c1af</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>J5SocketCAD</Type>
+      </P>
+    </V>
+    <V Name="J6" Parent="90659f92-271f-4518-a311-9f860b6942ff" xsi:type="e3d:Visual">
+      <LR>0.12000014||-1.5101403E-05|||</LR>
+      <Id>20c9a895-472c-41b3-9333-e7f244585b54</Id>
+      <AS valtype="e3d:Guid">
+        <E>806c43c6-8c47-46df-95dc-be9aa7c2c5e7</E>
+        <E>7cd554a2-b65e-49bb-9669-15412e9bd99f</E>
+        <E>13921c84-a5ca-4993-9ab4-4bbea1c9e35d</E>
+        <E>e49fb945-7c03-4c06-973f-fd9dafc6afe2</E>
+        <E>a7d2829f-f4f1-447f-8843-76964a96ed6b</E>
+      </AS>
+      <P xsi:type="e3d:VisualProperties">
+        <InitialParentOnReset>
+          <Visual>90659f92-271f-4518-a311-9f860b6942ff</Visual>
+        </InitialParentOnReset>
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
       </P>
     </V>
     <V Name="Wall_WhDock_1" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
@@ -425,135 +926,8 @@
         <Width>3</Width>
       </P>
     </V>
-    <V Name="CardboardBox3" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
-      <LR>0.7563452|1.0313625|-5.404202|0.0017783524|1.5708207|1.1166808E-05</LR>
-      <ILR>-8.3|1.0299997|-5.4||1.570796|</ILR>
-      <Id>2448c570-fe7a-4c05-a788-b4c3a951f6dd</Id>
-      <P xsi:type="e3d:ImportedMeshProperties">
-        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
-        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
-        <DeleteWhenFloorHit>1</DeleteWhenFloorHit>
-        <FrictionMaterial>
-          <Name>Corrugated</Name>
-        </FrictionMaterial>
-        <InitialPositionOnReset>1</InitialPositionOnReset>
-        <Layer>Loads</Layer>
-        <MaintainAspectRatio>0</MaintainAspectRatio>
-        <Materials>
-          <MeshMaterials>
-            <e xsi:type="e3d:MeshMaterial">
-              <Diffuse>-1</Diffuse>
-              <Texture>
-                <Id>58de2801-b69a-4d49-ade2-bfed7e7887d0</Id>
-              </Texture>
-            </e>
-          </MeshMaterials>
-        </Materials>
-        <Mesh>
-          <Id>6c1b393f-a043-46ab-90d2-13c183848098</Id>
-        </Mesh>
-        <NewNameExpr>
-          <E>"CardboardBox"+ID</E>
-        </NewNameExpr>
-        <Scale>0.6666667|0.6666667|0.6666676</Scale>
-        <SendMessagesAutomaticallyEnabled>0</SendMessagesAutomaticallyEnabled>
-        <ShowControlPoints>0</ShowControlPoints>
-        <SimpleProperties>
-          <Aliases>
-            <e xsi:type="e3d:Alias">
-              <Alias>Name</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Name</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualLocation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Depth</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Depth</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Height</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Height</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Width</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Width</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Materials</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Materials</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Parent</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Parent</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Friction Material</Alias>
-              <Path>
-                <e xsi:type="xsd:string">FrictionMaterial</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Mass</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Mass</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Draggable</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Draggable</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeLocation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Type</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Type</e>
-              </Path>
-            </e>
-          </Aliases>
-        </SimpleProperties>
-        <Tracking>
-          <Offset>|0.1999997|</Offset>
-        </Tracking>
-        <Type>Cardboard Box</Type>
-      </P>
-    </V>
     <V Name="Crane" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
-      <LR>-3.5|0.045|-6.9||1.5707964|</LR>
+      <LR>-3.5|0.045|-5.4||1.5707964|</LR>
       <ILR>3.9954696|0.04599851|-3.22869||1.570797|</ILR>
       <Id>2569be2f-dcb0-49e3-a5bf-f2300218160d</Id>
       <P xsi:type="e3d:BoxProperties">
@@ -1208,8 +1582,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       <CN>
         <e>
           <Name>Start</Name>
-          <Start>|3.2605653|-0.64991325</Start>
-          <End>|3.2605653|-0.64991325</End>
+          <Start>|3.2605653|-0.4999999</Start>
+          <End>|3.2605653|-0.4999999</End>
           <Normal>||-1</Normal>
           <Parent>2569be2f-dcb0-49e3-a5bf-f2300218160d</Parent>
           <STE>1</STE>
@@ -1218,8 +1592,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         </e>
         <e>
           <Name>End</Name>
-          <Start>|3.2605653|0.6500874</Start>
-          <End>|3.2605653|0.6500874</End>
+          <Start>|3.2605653|1.04179</Start>
+          <End>|3.2605653|1.04179</End>
           <Normal>||1</Normal>
           <Parent>2569be2f-dcb0-49e3-a5bf-f2300218160d</Parent>
           <STE>1</STE>
@@ -1229,8 +1603,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       </CN>
     </V>
     <V Name="Lift" Parent="2569be2f-dcb0-49e3-a5bf-f2300218160d" xsi:type="e3d:BoxVisual">
-      <LR>|0.704||||</LR>
-      <ILR>|0.745||||</ILR>
+      <LR>|0.745||||</LR>
       <Id>2680be71-234d-487c-accf-f0f6d40893b7</Id>
       <P xsi:type="e3d:BoxProperties">
         <CustomProperties>
@@ -1583,8 +1956,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       </P>
     </V>
     <V Name="Extend" Parent="2680be71-234d-487c-accf-f0f6d40893b7" xsi:type="e3d:BoxVisual">
-      <LR>||0.17478114||1.570796|</LR>
-      <ILR>||||1.570796|</ILR>
+      <LR>||||1.570796|</LR>
       <Id>f072fb3d-d35e-4c4c-a640-fd7b21542045</Id>
       <P xsi:type="e3d:BoxProperties">
         <Depth>0.401</Depth>
@@ -2474,7 +2846,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
               </CS>
               <Category>Forklift</Category>
               <Type>xsd:string</Type>
-              <Value xsi:type="xsd:string">Waiting for a box on DockQueue</Value>
+              <Value xsi:type="xsd:string">Reset</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>TravelSpeed</Name>
@@ -3973,7 +4345,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Length>0.022</Length>
         <Material>
           <MeshMaterial xsi:type="e3d:MeshMaterial">
-            <Diffuse>-23296</Diffuse>
+            <Diffuse>-12573952</Diffuse>
           </MeshMaterial>
         </Material>
         <NewNameExpr>
@@ -4122,6 +4494,142 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Width>2.8</Width>
       </P>
     </V>
+    <V Name="Pallet2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-16.6|0.0721|13.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>42cadf4e-f3b6-4b70-98bf-6571cd1f424b</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
     <V Name="Floor_Warehouse" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
       <LR>0.5|0.001|-7|||</LR>
       <ILR>|||||</ILR>
@@ -4267,6 +4775,264 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Thickness>0.08</Thickness>
         <Type>BoxTubeVisual</Type>
         <Width>2.8</Width>
+      </P>
+    </V>
+    <V Name="PalletizerLogic2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
+      <LR>-16|0.005|14.6|||</LR>
+      <ILR>|||||</ILR>
+      <Id>5c169f68-9ac1-4fd3-8529-54f4eb524f46</Id>
+      <P xsi:type="e3d:BoxProperties">
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>BoxesOnPallet</Name>
+              <Description>Boxes on the current pallet</Description>
+              <CS>
+                <Id>5c169f68-9ac1-4fd3-8529-54f4eb524f46</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>BoxesX</Name>
+              <Description>Boxes along the pallet's X axis per layer</Description>
+              <CS>
+                <Id>5c169f68-9ac1-4fd3-8529-54f4eb524f46</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">2</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>BoxesZ</Name>
+              <Description>Boxes along the pallet's Z axis per layer</Description>
+              <CS>
+                <Id>5c169f68-9ac1-4fd3-8529-54f4eb524f46</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">2</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>Layers</Name>
+              <Description>Layers per pallet</Description>
+              <CS>
+                <Id>5c169f68-9ac1-4fd3-8529-54f4eb524f46</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">3</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>PalletName</Name>
+              <Description>Pallet visual the boxes are stacked on</Description>
+              <CS>
+                <Id>5c169f68-9ac1-4fd3-8529-54f4eb524f46</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">Pallet2</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>PalletsDone</Name>
+              <Description>Pallets completed since reset</Description>
+              <CS>
+                <Id>5c169f68-9ac1-4fd3-8529-54f4eb524f46</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>PickConveyor</Name>
+              <Description>Conveyor whose end the robot picks from</Description>
+              <CS>
+                <Id>5c169f68-9ac1-4fd3-8529-54f4eb524f46</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">MachineOutfeed2</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>RobotName</Name>
+              <Description>Robot visual to drive (its child J6 is moved)</Description>
+              <CS>
+                <Id>5c169f68-9ac1-4fd3-8529-54f4eb524f46</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">Palletizer2</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>Status</Name>
+              <Description>What the palletizer is doing</Description>
+              <CS>
+                <Id>5c169f68-9ac1-4fd3-8529-54f4eb524f46</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">Reset</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ToolDrop</Name>
+              <Description>Distance from the tool point (J6) down to the box centre while carrying (m)</Description>
+              <CS>
+                <Id>5c169f68-9ac1-4fd3-8529-54f4eb524f46</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">0.25</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ToolSpeed</Name>
+              <Description>Tool speed (m/s)</Description>
+              <CS>
+                <Id>5c169f68-9ac1-4fd3-8529-54f4eb524f46</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <Depth>0.35</Depth>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-1</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <FrictionMaterial>
+          <Name>Corrugated</Name>
+        </FrictionMaterial>
+        <Height>0.01</Height>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-1</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Box"+ID</E>
+        </NewNameExpr>
+        <PhysicsEnabled>0</PhysicsEnabled>
+        <ScriptKey>
+          <Id>edd3bce8-ec70-4cd8-b327-ca3fe347fc92</Id>
+        </ScriptKey>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Color</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Material</e>
+                <e xsi:type="xsd:string">Color</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>RobotName</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RobotName</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>PickConveyor</Alias>
+              <Path>
+                <e xsi:type="xsd:string">PickConveyor</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>PalletName</Alias>
+              <Path>
+                <e xsi:type="xsd:string">PalletName</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>BoxesX</Alias>
+              <Path>
+                <e xsi:type="xsd:string">BoxesX</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>BoxesZ</Alias>
+              <Path>
+                <e xsi:type="xsd:string">BoxesZ</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Layers</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Layers</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ToolSpeed</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ToolSpeed</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ToolDrop</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ToolDrop</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>BoxesOnPallet</Alias>
+              <Path>
+                <e xsi:type="xsd:string">BoxesOnPallet</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>PalletsDone</Alias>
+              <Path>
+                <e xsi:type="xsd:string">PalletsDone</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Status</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Status</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Box</Type>
+        <Visible>0</Visible>
+        <Width>1.35</Width>
       </P>
     </V>
     <V Name="Light1" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:LightVisual">
@@ -4629,7 +5395,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
               </CS>
               <Category>Config: Control</Category>
               <Type>xsd:Boolean</Type>
-              <Value xsi:type="xsd:Boolean">0</Value>
+              <Value xsi:type="xsd:Boolean">1</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>ReleaseTimeout</Name>
@@ -5870,133 +6636,6 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <PhysicsEnabled>0</PhysicsEnabled>
         <Type>Box</Type>
         <Width>0.2</Width>
-      </P>
-    </V>
-    <V Name="CardboardBox5" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
-      <LR>-0.04509302|1.0309993|-5.40027|4.6268255E-05|1.5699292|8.642018E-05</LR>
-      <ILR>-8.3|1.0299997|-5.4||1.570796|</ILR>
-      <Id>a415901e-cf6c-4d5c-9e74-4eeeec4761dd</Id>
-      <P xsi:type="e3d:ImportedMeshProperties">
-        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
-        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
-        <DeleteWhenFloorHit>1</DeleteWhenFloorHit>
-        <FrictionMaterial>
-          <Name>Corrugated</Name>
-        </FrictionMaterial>
-        <InitialPositionOnReset>1</InitialPositionOnReset>
-        <Layer>Loads</Layer>
-        <MaintainAspectRatio>0</MaintainAspectRatio>
-        <Materials>
-          <MeshMaterials>
-            <e xsi:type="e3d:MeshMaterial">
-              <Diffuse>-1</Diffuse>
-              <Texture>
-                <Id>58de2801-b69a-4d49-ade2-bfed7e7887d0</Id>
-              </Texture>
-            </e>
-          </MeshMaterials>
-        </Materials>
-        <Mesh>
-          <Id>6c1b393f-a043-46ab-90d2-13c183848098</Id>
-        </Mesh>
-        <NewNameExpr>
-          <E>"CardboardBox"+ID</E>
-        </NewNameExpr>
-        <Scale>0.6666667|0.6666667|0.6666676</Scale>
-        <SendMessagesAutomaticallyEnabled>0</SendMessagesAutomaticallyEnabled>
-        <ShowControlPoints>0</ShowControlPoints>
-        <SimpleProperties>
-          <Aliases>
-            <e xsi:type="e3d:Alias">
-              <Alias>Name</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Name</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualLocation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Depth</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Depth</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Height</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Height</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Width</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Width</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Materials</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Materials</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Parent</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Parent</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Friction Material</Alias>
-              <Path>
-                <e xsi:type="xsd:string">FrictionMaterial</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Mass</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Mass</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Draggable</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Draggable</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeLocation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Type</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Type</e>
-              </Path>
-            </e>
-          </Aliases>
-        </SimpleProperties>
-        <Tracking>
-          <Offset>|0.1999997|</Offset>
-        </Tracking>
-        <Type>Cardboard Box</Type>
       </P>
     </V>
     <V Name="Wall_WhDock_3" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
@@ -15442,7 +16081,7 @@ end
       </P>
     </V>
     <V Name="Out1_StopBlade" Parent="b2d76938-aec7-4ffd-8f79-b82e831a2988" xsi:type="e3d:StopBladeVisual">
-      <LR>2.8600006|-0.055||||</LR>
+      <LR>2.8600006|-0.025||||</LR>
       <ILR>|||||</ILR>
       <Id>9b3a559f-1845-47c4-951d-dbf52c901eb1</Id>
       <P xsi:type="e3d:StopBladeProperties">
@@ -15455,6 +16094,7 @@ end
           <Name>Steel</Name>
         </FrictionMaterial>
         <Height>0.1</Height>
+        <InitialBladeState xsi:type="e3d:InitialLiftState">Up</InitialBladeState>
         <LiftDuration>0.15</LiftDuration>
         <LiftHeight>0.025</LiftHeight>
         <MaxForce>200</MaxForce>
@@ -15462,6 +16102,7 @@ end
           <E>"StopBlade"+ID</E>
         </NewNameExpr>
         <RestHeight>0.005</RestHeight>
+        <TargetBladeState xsi:type="e3d:LiftState">Up</TargetBladeState>
       </P>
     </V>
     <V Name="Out1_Deleter" Parent="b2d76938-aec7-4ffd-8f79-b82e831a2988" xsi:type="e3d:BoxVisual">
@@ -15609,7 +16250,7 @@ end
               </CS>
               <Category>-Control</Category>
               <Type>xsd:Boolean</Type>
-              <Value xsi:type="xsd:Boolean">1</Value>
+              <Value xsi:type="xsd:Boolean">0</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>LoadsDeleted</Name>
@@ -15620,7 +16261,7 @@ end
               </CS>
               <Category>-Data</Category>
               <Type>xsd:int</Type>
-              <Value xsi:type="xsd:int">1</Value>
+              <Value xsi:type="xsd:int">0</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>SubscribedTo</Name>
@@ -15663,7 +16304,7 @@ end
         <Layer>Load Deleters</Layer>
         <Material>
           <MeshMaterial xsi:type="e3d:MeshMaterial">
-            <Diffuse>-47872</Diffuse>
+            <Diffuse>-9868951</Diffuse>
           </MeshMaterial>
         </Material>
         <NativeTypeName>Demo3D.Components.LoadCreatorsDeleters.LoadDeleter</NativeTypeName>
@@ -15930,7 +16571,7 @@ end
         <Height>0.20000000298023224</Height>
         <Material>
           <MeshMaterial xsi:type="e3d:MeshMaterial">
-            <Diffuse>-47872</Diffuse>
+            <Diffuse>-9868951</Diffuse>
             <Transparency>0.9</Transparency>
           </MeshMaterial>
         </Material>
@@ -16083,6 +16724,264 @@ end
         </Position>
         <StandType xsi:type="Demo3D.Visuals.SupportStandType">End</StandType>
         <Type>Start</Type>
+      </P>
+    </V>
+    <V Name="PalletizerLogic" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
+      <LR>-5.7|0.005|14.6|||</LR>
+      <ILR>|||||</ILR>
+      <Id>b886bfa6-a658-4ff5-b880-ece02a789c3d</Id>
+      <P xsi:type="e3d:BoxProperties">
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>BoxesOnPallet</Name>
+              <Description>Boxes on the current pallet</Description>
+              <CS>
+                <Id>b886bfa6-a658-4ff5-b880-ece02a789c3d</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>BoxesX</Name>
+              <Description>Boxes along the pallet's X axis per layer</Description>
+              <CS>
+                <Id>b886bfa6-a658-4ff5-b880-ece02a789c3d</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">2</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>BoxesZ</Name>
+              <Description>Boxes along the pallet's Z axis per layer</Description>
+              <CS>
+                <Id>b886bfa6-a658-4ff5-b880-ece02a789c3d</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">2</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>Layers</Name>
+              <Description>Layers per pallet</Description>
+              <CS>
+                <Id>b886bfa6-a658-4ff5-b880-ece02a789c3d</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">3</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>PalletName</Name>
+              <Description>Pallet visual the boxes are stacked on</Description>
+              <CS>
+                <Id>b886bfa6-a658-4ff5-b880-ece02a789c3d</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">Pallet1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>PalletsDone</Name>
+              <Description>Pallets completed since reset</Description>
+              <CS>
+                <Id>b886bfa6-a658-4ff5-b880-ece02a789c3d</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>PickConveyor</Name>
+              <Description>Conveyor whose end the robot picks from</Description>
+              <CS>
+                <Id>b886bfa6-a658-4ff5-b880-ece02a789c3d</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">MachineOutfeed</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>RobotName</Name>
+              <Description>Robot visual to drive (its child J6 is moved)</Description>
+              <CS>
+                <Id>b886bfa6-a658-4ff5-b880-ece02a789c3d</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">Palletizer1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>Status</Name>
+              <Description>What the palletizer is doing</Description>
+              <CS>
+                <Id>b886bfa6-a658-4ff5-b880-ece02a789c3d</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">Reset</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ToolDrop</Name>
+              <Description>Distance from the tool point (J6) down to the box centre while carrying (m)</Description>
+              <CS>
+                <Id>b886bfa6-a658-4ff5-b880-ece02a789c3d</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">0.25</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ToolSpeed</Name>
+              <Description>Tool speed (m/s)</Description>
+              <CS>
+                <Id>b886bfa6-a658-4ff5-b880-ece02a789c3d</Id>
+              </CS>
+              <Category>Palletizer</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <Depth>0.35</Depth>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-1</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <FrictionMaterial>
+          <Name>Corrugated</Name>
+        </FrictionMaterial>
+        <Height>0.01</Height>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-1</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Box"+ID</E>
+        </NewNameExpr>
+        <PhysicsEnabled>0</PhysicsEnabled>
+        <ScriptKey>
+          <Id>edd3bce8-ec70-4cd8-b327-ca3fe347fc92</Id>
+        </ScriptKey>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Color</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Material</e>
+                <e xsi:type="xsd:string">Color</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>RobotName</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RobotName</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>PickConveyor</Alias>
+              <Path>
+                <e xsi:type="xsd:string">PickConveyor</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>PalletName</Alias>
+              <Path>
+                <e xsi:type="xsd:string">PalletName</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>BoxesX</Alias>
+              <Path>
+                <e xsi:type="xsd:string">BoxesX</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>BoxesZ</Alias>
+              <Path>
+                <e xsi:type="xsd:string">BoxesZ</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Layers</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Layers</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ToolSpeed</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ToolSpeed</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ToolDrop</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ToolDrop</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>BoxesOnPallet</Alias>
+              <Path>
+                <e xsi:type="xsd:string">BoxesOnPallet</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>PalletsDone</Alias>
+              <Path>
+                <e xsi:type="xsd:string">PalletsDone</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Status</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Status</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Box</Type>
+        <Visible>0</Visible>
+        <Width>1.35</Width>
       </P>
     </V>
     <V Name="StorageRack" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
@@ -16342,134 +17241,6 @@ end
         <Width>0.6</Width>
       </P>
     </V>
-    <V Name="CardboardBox8" Parent="c04f44e5-371e-43e7-bcbc-acbdf234f71c" xsi:type="e3d:ImportedMeshVisual">
-      <LR>|1.02|-1.2||-1.5707955|</LR>
-      <ILR>-8.3|1.0299997|-5.4||1.570796|</ILR>
-      <Id>cb1ecdd1-bf98-4712-b8dc-ebc415a6b78c</Id>
-      <P xsi:type="e3d:ImportedMeshProperties">
-        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
-        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
-        <DeleteWhenFloorHit>1</DeleteWhenFloorHit>
-        <FrictionMaterial>
-          <Name>Corrugated</Name>
-        </FrictionMaterial>
-        <InitialPositionOnReset>1</InitialPositionOnReset>
-        <Layer>Loads</Layer>
-        <MaintainAspectRatio>0</MaintainAspectRatio>
-        <Materials>
-          <MeshMaterials>
-            <e xsi:type="e3d:MeshMaterial">
-              <Diffuse>-1</Diffuse>
-              <Texture>
-                <Id>58de2801-b69a-4d49-ade2-bfed7e7887d0</Id>
-              </Texture>
-            </e>
-          </MeshMaterials>
-        </Materials>
-        <Mesh>
-          <Id>6c1b393f-a043-46ab-90d2-13c183848098</Id>
-        </Mesh>
-        <NewNameExpr>
-          <E>"CardboardBox"+ID</E>
-        </NewNameExpr>
-        <PhysicsEnabled>0</PhysicsEnabled>
-        <Scale>0.6666667|0.6666667|0.6666676</Scale>
-        <SendMessagesAutomaticallyEnabled>0</SendMessagesAutomaticallyEnabled>
-        <ShowControlPoints>0</ShowControlPoints>
-        <SimpleProperties>
-          <Aliases>
-            <e xsi:type="e3d:Alias">
-              <Alias>Name</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Name</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualLocation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Depth</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Depth</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Height</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Height</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Width</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Width</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Materials</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Materials</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Parent</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Parent</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Friction Material</Alias>
-              <Path>
-                <e xsi:type="xsd:string">FrictionMaterial</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Mass</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Mass</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Draggable</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Draggable</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeLocation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Type</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Type</e>
-              </Path>
-            </e>
-          </Aliases>
-        </SimpleProperties>
-        <Tracking>
-          <Offset>|0.1999997|</Offset>
-        </Tracking>
-        <Type>Cardboard Box</Type>
-      </P>
-    </V>
     <V Name="Line_Staging2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxTubeVisual">
       <LR>-16|0.0035|7.25|||</LR>
       <ILR>8|0.0035|4.5|||</ILR>
@@ -16582,38 +17353,50 @@ end
         <Width>0.2</Width>
       </P>
     </V>
-    <V Name="CardboardBox6" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
-      <LR>-0.4460768|1.0310012|-5.400941|-1.2074811E-05|1.5697348|-1.8066239E-06</LR>
-      <ILR>-8.3|1.0299997|-5.4||1.570796|</ILR>
-      <Id>cbc029ac-3d62-4cb4-9d76-d22cd69628d0</Id>
+    <V Name="Pallet1" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-6.3|0.0721|13.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>cc72cd8a-2c79-4a10-b1b7-cc4169ec9eea</Id>
       <P xsi:type="e3d:ImportedMeshProperties">
         <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
         <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
-        <DeleteWhenFloorHit>1</DeleteWhenFloorHit>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
         <FrictionMaterial>
-          <Name>Corrugated</Name>
+          <Name>Wood</Name>
         </FrictionMaterial>
-        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <Kinematic>1</Kinematic>
         <Layer>Loads</Layer>
         <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
         <Materials>
           <MeshMaterials>
             <e xsi:type="e3d:MeshMaterial">
-              <Diffuse>-1</Diffuse>
+              <Diffuse>-2975650</Diffuse>
               <Texture>
-                <Id>58de2801-b69a-4d49-ade2-bfed7e7887d0</Id>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
               </Texture>
             </e>
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>6c1b393f-a043-46ab-90d2-13c183848098</Id>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
         </Mesh>
         <NewNameExpr>
-          <E>"CardboardBox"+ID</E>
+          <E>"Pallet"+ID</E>
         </NewNameExpr>
-        <Scale>0.6666667|0.6666667|0.6666676</Scale>
-        <SendMessagesAutomaticallyEnabled>0</SendMessagesAutomaticallyEnabled>
+        <Scale>0.1|0.1|0.1</Scale>
         <ShowControlPoints>0</ShowControlPoints>
         <SimpleProperties>
           <Aliases>
@@ -16672,9 +17455,9 @@ end
               </Path>
             </e>
             <e xsi:type="e3d:Alias">
-              <Alias>Relative Rotation</Alias>
+              <Alias>Draggable</Alias>
               <Path>
-                <e xsi:type="xsd:string">RelativeRotation</e>
+                <e xsi:type="xsd:string">Draggable</e>
               </Path>
             </e>
             <e xsi:type="e3d:Alias">
@@ -16684,9 +17467,9 @@ end
               </Path>
             </e>
             <e xsi:type="e3d:Alias">
-              <Alias>Draggable</Alias>
+              <Alias>Relative Rotation</Alias>
               <Path>
-                <e xsi:type="xsd:string">Draggable</e>
+                <e xsi:type="xsd:string">RelativeRotation</e>
               </Path>
             </e>
             <e xsi:type="e3d:Alias">
@@ -16703,10 +17486,7 @@ end
             </e>
           </Aliases>
         </SimpleProperties>
-        <Tracking>
-          <Offset>|0.1999997|</Offset>
-        </Tracking>
-        <Type>Cardboard Box</Type>
+        <Type>Pallet 1.2x0.8</Type>
       </P>
     </V>
     <V Name="Line_MachineArea" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxTubeVisual">
@@ -16853,7 +17633,7 @@ end
               </CS>
               <Category>Crane</Category>
               <Type>xsd:int</Type>
-              <Value xsi:type="xsd:int">7</Value>
+              <Value xsi:type="xsd:int">0</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>LoadsStored</Name>
@@ -16863,7 +17643,7 @@ end
               </CS>
               <Category>Crane</Category>
               <Type>xsd:int</Type>
-              <Value xsi:type="xsd:int">7</Value>
+              <Value xsi:type="xsd:int">0</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>RackName</Name>
@@ -16883,7 +17663,7 @@ end
               </CS>
               <Category>Crane</Category>
               <Type>xsd:string</Type>
-              <Value xsi:type="xsd:string">Storing CardboardBox8 in bay 1, level 1</Value>
+              <Value xsi:type="xsd:string">Reset</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>TravelAcceleration</Name>
@@ -19516,7 +20296,7 @@ end
               </CS>
               <Category>Forklift</Category>
               <Type>xsd:int</Type>
-              <Value xsi:type="xsd:int">2</Value>
+              <Value xsi:type="xsd:int">0</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>DockingSpeed</Name>
@@ -19586,7 +20366,7 @@ end
               </CS>
               <Category>Forklift</Category>
               <Type>xsd:string</Type>
-              <Value xsi:type="xsd:string">Driving to CardboardBox3 on OutQueue</Value>
+              <Value xsi:type="xsd:string">Reset</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>TravelSpeed</Name>
@@ -19934,133 +20714,6 @@ end
         <Thickness>0.012</Thickness>
         <Type>BoxTubeVisual</Type>
         <Width>0.22</Width>
-      </P>
-    </V>
-    <V Name="CardboardBox4" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
-      <LR>0.3555835|1.0310727|-5.403191|2.31754E-05|1.5701096|0.0001936272</LR>
-      <ILR>-8.3|1.0299997|-5.4||1.570796|</ILR>
-      <Id>e20df3c6-5a1e-47fb-a05d-688467f80e48</Id>
-      <P xsi:type="e3d:ImportedMeshProperties">
-        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
-        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
-        <DeleteWhenFloorHit>1</DeleteWhenFloorHit>
-        <FrictionMaterial>
-          <Name>Corrugated</Name>
-        </FrictionMaterial>
-        <InitialPositionOnReset>1</InitialPositionOnReset>
-        <Layer>Loads</Layer>
-        <MaintainAspectRatio>0</MaintainAspectRatio>
-        <Materials>
-          <MeshMaterials>
-            <e xsi:type="e3d:MeshMaterial">
-              <Diffuse>-1</Diffuse>
-              <Texture>
-                <Id>58de2801-b69a-4d49-ade2-bfed7e7887d0</Id>
-              </Texture>
-            </e>
-          </MeshMaterials>
-        </Materials>
-        <Mesh>
-          <Id>6c1b393f-a043-46ab-90d2-13c183848098</Id>
-        </Mesh>
-        <NewNameExpr>
-          <E>"CardboardBox"+ID</E>
-        </NewNameExpr>
-        <Scale>0.6666667|0.6666667|0.6666676</Scale>
-        <SendMessagesAutomaticallyEnabled>0</SendMessagesAutomaticallyEnabled>
-        <ShowControlPoints>0</ShowControlPoints>
-        <SimpleProperties>
-          <Aliases>
-            <e xsi:type="e3d:Alias">
-              <Alias>Name</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Name</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualLocation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Depth</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Depth</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Height</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Height</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Width</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Width</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Materials</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Materials</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Parent</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Parent</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Friction Material</Alias>
-              <Path>
-                <e xsi:type="xsd:string">FrictionMaterial</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Mass</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Mass</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Draggable</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Draggable</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeLocation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Type</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Type</e>
-              </Path>
-            </e>
-          </Aliases>
-        </SimpleProperties>
-        <Tracking>
-          <Offset>|0.1999997|</Offset>
-        </Tracking>
-        <Type>Cardboard Box</Type>
       </P>
     </V>
     <V Name="MachineQueue2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:StraightBeltConveyor">
@@ -22334,133 +22987,6 @@ end
         <Type>Start</Type>
       </P>
     </V>
-    <V Name="CardboardBox7" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
-      <LR>-0.8469496|1.0310003|-5.4001303|-3.1937568E-06|1.5698338|7.423343E-06</LR>
-      <ILR>-8.3|1.0299997|-5.4||1.570796|</ILR>
-      <Id>e3e35dd7-dfdb-48d1-b954-3cd658d9c723</Id>
-      <P xsi:type="e3d:ImportedMeshProperties">
-        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
-        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
-        <DeleteWhenFloorHit>1</DeleteWhenFloorHit>
-        <FrictionMaterial>
-          <Name>Corrugated</Name>
-        </FrictionMaterial>
-        <InitialPositionOnReset>1</InitialPositionOnReset>
-        <Layer>Loads</Layer>
-        <MaintainAspectRatio>0</MaintainAspectRatio>
-        <Materials>
-          <MeshMaterials>
-            <e xsi:type="e3d:MeshMaterial">
-              <Diffuse>-1</Diffuse>
-              <Texture>
-                <Id>58de2801-b69a-4d49-ade2-bfed7e7887d0</Id>
-              </Texture>
-            </e>
-          </MeshMaterials>
-        </Materials>
-        <Mesh>
-          <Id>6c1b393f-a043-46ab-90d2-13c183848098</Id>
-        </Mesh>
-        <NewNameExpr>
-          <E>"CardboardBox"+ID</E>
-        </NewNameExpr>
-        <Scale>0.6666667|0.6666667|0.6666676</Scale>
-        <SendMessagesAutomaticallyEnabled>0</SendMessagesAutomaticallyEnabled>
-        <ShowControlPoints>0</ShowControlPoints>
-        <SimpleProperties>
-          <Aliases>
-            <e xsi:type="e3d:Alias">
-              <Alias>Name</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Name</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualLocation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Depth</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Depth</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Height</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Height</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Width</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Width</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Materials</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Materials</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Parent</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Parent</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Friction Material</Alias>
-              <Path>
-                <e xsi:type="xsd:string">FrictionMaterial</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Mass</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Mass</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>World Rotation</Alias>
-              <Path>
-                <e xsi:type="xsd:string">VisualRotation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Draggable</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Draggable</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Relative Location</Alias>
-              <Path>
-                <e xsi:type="xsd:string">RelativeLocation</e>
-              </Path>
-            </e>
-            <e xsi:type="e3d:Alias">
-              <Alias>Type</Alias>
-              <Path>
-                <e xsi:type="xsd:string">Type</e>
-              </Path>
-            </e>
-          </Aliases>
-        </SimpleProperties>
-        <Tracking>
-          <Offset>|0.1999997|</Offset>
-        </Tracking>
-        <Type>Cardboard Box</Type>
-      </P>
-    </V>
     <V Name="MachineOutfeed2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:StraightBeltConveyor">
       <LR>-16|0.83|8.95||4.712389|</LR>
       <ILR>-6.8458796|0.83000046|9.661467|||</ILR>
@@ -23183,7 +23709,7 @@ end
               </CS>
               <Category>-Control</Category>
               <Type>xsd:Boolean</Type>
-              <Value xsi:type="xsd:Boolean">1</Value>
+              <Value xsi:type="xsd:Boolean">0</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>LoadsDeleted</Name>
@@ -23237,7 +23763,7 @@ end
         <Layer>Load Deleters</Layer>
         <Material>
           <MeshMaterial xsi:type="e3d:MeshMaterial">
-            <Diffuse>-47872</Diffuse>
+            <Diffuse>-9868951</Diffuse>
           </MeshMaterial>
         </Material>
         <NativeTypeName>Demo3D.Components.LoadCreatorsDeleters.LoadDeleter</NativeTypeName>
@@ -23504,7 +24030,7 @@ end
         <Height>0.20000000298023224</Height>
         <Material>
           <MeshMaterial xsi:type="e3d:MeshMaterial">
-            <Diffuse>-47872</Diffuse>
+            <Diffuse>-9868951</Diffuse>
             <Transparency>0.9</Transparency>
           </MeshMaterial>
         </Material>
@@ -24165,7 +24691,7 @@ end
       </P>
     </V>
     <V Name="Out2_StopBlade" Parent="ee396cd6-57a8-4555-a608-99b5d63989ff" xsi:type="e3d:StopBladeVisual">
-      <LR>2.8600006|-0.055||||</LR>
+      <LR>2.8600006|-0.025||||</LR>
       <ILR>|||||</ILR>
       <Id>6a1531e6-005b-41ac-9894-2454575298b1</Id>
       <P xsi:type="e3d:StopBladeProperties">
@@ -24178,6 +24704,7 @@ end
           <Name>Steel</Name>
         </FrictionMaterial>
         <Height>0.1</Height>
+        <InitialBladeState xsi:type="e3d:InitialLiftState">Up</InitialBladeState>
         <LiftDuration>0.15</LiftDuration>
         <LiftHeight>0.025</LiftHeight>
         <MaxForce>200</MaxForce>
@@ -24185,6 +24712,7 @@ end
           <E>"StopBlade"+ID</E>
         </NewNameExpr>
         <RestHeight>0.005</RestHeight>
+        <TargetBladeState xsi:type="e3d:LiftState">Up</TargetBladeState>
       </P>
     </V>
     <V Name="Out2_UnusedDeleter" Parent="ee396cd6-57a8-4555-a608-99b5d63989ff" xsi:type="e3d:BoxVisual">
@@ -24810,7 +25338,7 @@ end
       </P>
     </V>
     <V Name="MachineLogic2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
-      <LR>-16|0.005|13.5|||</LR>
+      <LR>-18.5|0.005|14.6|||</LR>
       <ILR>|||||</ILR>
       <Id>f4422fc2-f114-47ce-84a1-e9abcde9c293</Id>
       <P xsi:type="e3d:BoxProperties">
@@ -24825,7 +25353,7 @@ end
               </CS>
               <Category>Machine</Category>
               <Type>xsd:int</Type>
-              <Value xsi:type="xsd:int">1</Value>
+              <Value xsi:type="xsd:int">0</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>DeleterName</Name>
@@ -24865,7 +25393,7 @@ end
               </CS>
               <Category>Machine</Category>
               <Type>xsd:string</Type>
-              <Value xsi:type="xsd:string">Waiting for a box</Value>
+              <Value xsi:type="xsd:string">Reset</Value>
             </e>
           </CP>
         </CustomProperties>
@@ -25144,7 +25672,7 @@ end
       </P>
     </V>
     <V Name="MachineLogic" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
-      <LR>-5.7|0.005|13.5|||</LR>
+      <LR>-8.2|0.005|14.6|||</LR>
       <ILR>|||||</ILR>
       <Id>f5a5d8fa-a67d-4099-8ac5-bcd778257ec4</Id>
       <P xsi:type="e3d:BoxProperties">
@@ -25159,7 +25687,7 @@ end
               </CS>
               <Category>Machine</Category>
               <Type>xsd:int</Type>
-              <Value xsi:type="xsd:int">1</Value>
+              <Value xsi:type="xsd:int">0</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>DeleterName</Name>
@@ -25199,7 +25727,7 @@ end
               </CS>
               <Category>Machine</Category>
               <Type>xsd:string</Type>
-              <Value xsi:type="xsd:string">Waiting for a box</Value>
+              <Value xsi:type="xsd:string">Reset</Value>
             </e>
           </CP>
         </CustomProperties>
@@ -25478,7 +26006,7 @@ end
       </P>
     </V>
     <V Name="Forklift2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
-      <LR>3.1283603|0.005|-5.068011||0.5242091|</LR>
+      <LR>3.7134948|0.005|-5.4||3.1415927|</LR>
       <ILR>3.500343|0.005000001|-56.16665||1.570797|</ILR>
       <Id>f7544c02-dcb9-4d6a-9d22-70310254555a</Id>
       <P xsi:type="e3d:BoxProperties">
@@ -26141,8 +26669,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       <CN>
         <e>
           <Name>Start</Name>
-          <Start>0.57076097|1.2695458|-0.505225</Start>
-          <End>0.57076097|1.2695458|-0.505225</End>
+          <Start>0.57076097|1.2672396|-0.50522876</Start>
+          <End>0.57076097|1.2672396|-0.50522876</End>
           <Normal>||-1</Normal>
           <Parent>f7544c02-dcb9-4d6a-9d22-70310254555a</Parent>
           <STE>1</STE>
@@ -26151,8 +26679,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         </e>
         <e>
           <Name>End</Name>
-          <Start>0.57076097|1.2695458|0.5051908</Start>
-          <End>0.57076097|1.2695458|0.5051908</End>
+          <Start>0.57076097|1.2672396|0.5052689</Start>
+          <End>0.57076097|1.2672396|0.5052689</End>
           <Normal>||1</Normal>
           <Parent>f7544c02-dcb9-4d6a-9d22-70310254555a</Parent>
           <STE>1</STE>
@@ -26723,8 +27251,7 @@ end
       </CN>
     </V>
     <V Name="LiftV" Parent="c8010631-b482-4bcc-9d90-cfc4268ae410" xsi:type="e3d:ImportedMeshVisual">
-      <LR>|1.2199417|||-1.570796|</LR>
-      <ILR>|0.519|||-1.570796|</ILR>
+      <LR>|0.519|||-1.570796|</LR>
       <Id>d1139bad-d74a-41a6-85dd-129c71ee74c4</Id>
       <P xsi:type="e3d:ImportedMeshProperties">
         <InitialPositionOnReset>1</InitialPositionOnReset>
@@ -27840,8 +28367,6 @@ end
       </P>
     </V>
     <V Name="RotateVisual" Parent="c5e48af6-1e45-4faa-a474-1eb61625201b" xsi:type="e3d:CylinderVisual">
-      <LR>||||-0.943401|</LR>
-      <ILR>|||||</ILR>
       <Id>1d5d9573-6490-4b34-b6e6-938903116c9c</Id>
       <P xsi:type="e3d:CylinderProperties">
         <CastsShadow>0</CastsShadow>
@@ -28687,8 +29212,6 @@ end
       </P>
     </V>
     <V Name="RotateVisual" Parent="cd76536a-1a71-44b0-a7cf-859460cb143c" xsi:type="e3d:CylinderVisual">
-      <LR>||||2.247067|</LR>
-      <ILR>|||||</ILR>
       <Id>3f9e87e0-a8bf-4bd7-88a9-534a8882b566</Id>
       <P xsi:type="e3d:CylinderProperties">
         <CastsShadow>0</CastsShadow>
@@ -31192,8 +31715,6 @@ end
       </P>
     </V>
     <V Name="RotateVisual" Parent="b2509cc2-c287-4a92-9a79-e86cbf0a558c" xsi:type="e3d:CylinderVisual">
-      <LR>||||3.0579987|</LR>
-      <ILR>|||||</ILR>
       <Id>3bad26eb-5868-446d-8040-aef827cfc6da</Id>
       <P xsi:type="e3d:CylinderProperties">
         <CastsShadow>0</CastsShadow>
@@ -32312,7 +32833,6 @@ end
   <e3d:Notes>
     <Note Name="Default" File="notes\note01.rtf" />
   </e3d:Notes>
-  <Time>162</Time>
   <Experiments>
     <ExperimentsFile>experiments.csv</ExperimentsFile>
   </Experiments>
@@ -32389,6 +32909,1464 @@ end
           </Version>
         </E>
       </PackageDependencies>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <CastShadows>0</CastShadows>
+      <Id>eb2ec5b4-8f72-45d4-998d-202cb89a0acb</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>a6cd943b-b303-4445-8e86-54d7cc5611a2</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-12566464</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>6f348812-7292-473f-bc67-208a84ae82f1</Id>
+          </MeshReference>
+          <Scale>4.0000014|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000014|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:CADImport">
+      <FilePath></FilePath>
+      <Id>4ab39cc9-ff0c-4bf7-bf84-0947f471e83d</Id>
+      <UID>5e5d55bf-ac56-4a11-a40c-524b845f5319</UID>
+    </E>
+    <E xsi:type="e3d:CADImportSettings">
+      <AddReverseFaces>0</AddReverseFaces>
+      <Draggable>1</Draggable>
+      <FlattenNormals>0</FlattenNormals>
+      <FlipNormals>0</FlipNormals>
+      <FlipVertexOrder>0</FlipVertexOrder>
+      <Id>84efbcca-3c1b-4af6-85cf-9060582b9775</Id>
+      <Import3D>1</Import3D>
+      <ImportPoints>1</ImportPoints>
+      <Recenter>0</Recenter>
+      <Scale>1</Scale>
+      <SelectParentWhenPicked>1</SelectParentWhenPicked>
+      <TessellationQuality>0.5</TessellationQuality>
+      <WeldVertices>1</WeldVertices>
+    </E>
+    <E xsi:type="e3d:PackageConfigAspect">
+      <Config>
+        <Name>Emulate3D.E3D-Robot-6A</Name>
+        <Version>1.0.1</Version>
+        <PlatformVersion>&gt;=14.0.0.10399</PlatformVersion>
+      </Config>
+      <Id>235a0127-e95e-4c0a-9e91-7e20a28e2d8a</Id>
+      <PackageType xsi:type="Demo3D.PackageManager.PackageType">CAD</PackageType>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>e08accc1-4d6d-4f41-b066-b3aea8dd6396</Id>
+    </E>
+    <E xsi:type="e3d:Mechanism">
+      <Id>87d6be24-f163-4fdf-b7ac-dfec23d4ca3c</Id>
+      <IsCollapsed>0</IsCollapsed>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <CastShadows>0</CastShadows>
+      <Id>6d69cf62-b802-4656-ac80-675063b01461</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>fd30064f-8df8-4531-99a7-a14992458637</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>d3c1c05b-7736-4a01-b2bb-769c98483cf0</Id>
+          </MeshReference>
+          <Scale>4.0000014|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000014|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:CADImport">
+      <FilePath></FilePath>
+      <Id>22e6d6b2-d48c-4fbc-814f-7b4fc34d0df2</Id>
+      <Root>
+        <Visual>146ff8f6-edf3-45a1-a4e6-ee3c13479cce</Visual>
+      </Root>
+      <UID>2e0a3d90-e4b4-4c19-b4d7-26b1eb4ccdcd</UID>
+    </E>
+    <E xsi:type="e3d:KinematicRevoluteJointDescription">
+      <Anchor>
+        <Point>|-0.0625|</Point>
+        <Visual>
+          <Id>8da6513b-f5ce-445b-adb4-aec5e3a9831f</Id>
+        </Visual>
+      </Anchor>
+      <AspectId>efbf2e3e-0070-4e5c-9b44-b97dc9eee10a</AspectId>
+      <AspectIdE3D>4cbf0e00-348b-4eab-806b-fd66dd356e6a</AspectIdE3D>
+      <Axis>
+        <Normal>|-1|</Normal>
+        <Point>|-0.0625|</Point>
+        <Visual>
+          <Id>8da6513b-f5ce-445b-adb4-aec5e3a9831f</Id>
+        </Visual>
+      </Axis>
+      <Id>4cbf0e00-348b-4eab-806b-fd66dd356e6a</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <LimitsEnabled>1</LimitsEnabled>
+      <LowerLimit>-175</LowerLimit>
+      <Name>J1</Name>
+      <UpperLimit>175</UpperLimit>
+      <Value>0</Value>
+      <BNS>
+        <S xsi:type="Demo3D.Visuals.AspectBindableItemNamingScheme">UniqueMangled</S>
+        <M>
+          <P>Angle</P>
+          <B>J1_Angle</B>
+        </M>
+      </BNS>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>6379c7c5-e6e6-4f73-8ef5-c3dab2570712</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>80bd891a-4c02-4dd7-a905-333a6bfa5857</Id>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>4b72a9fa-6ece-470d-8232-3c09a92829f1</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>529a45ed-fe56-4129-b93e-e6e954474df2</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>5fea7191-6638-4412-8d37-3f23c4d99496</Id>
+      <IsEnabled>0</IsEnabled>
+      <NewNameExpr>
+        <E>"robotpartBottomCirc"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>c0404c0b-14e7-483d-ba00-8cb5aa86d46e</Id>
+    </E>
+    <E xsi:type="e3d:KinematicRevoluteJointDescription">
+      <Anchor>
+        <Point>||</Point>
+        <Visual>
+          <Id>58aee7cc-7ae8-46da-b2ee-c52ae694ab8a</Id>
+        </Visual>
+      </Anchor>
+      <AspectIdE3D>c6b4d04c-eeed-4bfe-a156-3c3c73948683</AspectIdE3D>
+      <Axis>
+        <Normal>||-1</Normal>
+        <Point>||-0.085015416</Point>
+        <Visual>
+          <Id>58aee7cc-7ae8-46da-b2ee-c52ae694ab8a</Id>
+        </Visual>
+      </Axis>
+      <Base>
+        <Id>8da6513b-f5ce-445b-adb4-aec5e3a9831f</Id>
+      </Base>
+      <Id>c6b4d04c-eeed-4bfe-a156-3c3c73948683</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Name>J2</Name>
+      <Value>0</Value>
+      <BNS>
+        <S xsi:type="Demo3D.Visuals.AspectBindableItemNamingScheme">UniqueMangled</S>
+        <M>
+          <P>Angle</P>
+          <B>J2_Angle</B>
+        </M>
+      </BNS>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>fa4f818f-45ce-4df0-b03c-9bda9cb90c1c</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>42f4de47-32bc-43f7-96a4-e84d50d02eba</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>22336290-108e-4ca6-8484-c8c0621b4f56</Id>
+          </MeshReference>
+          <Scale>4.0000005|3.9999995|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|3.9999995|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>15bc1af8-087b-4ee8-90de-3343f68e6d76</Id>
+      <NewNameExpr>
+        <E>"robotpartBottomRect"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>51039d14-a5f0-4d6d-9d9e-96da86bce0a9</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>3a0e9d5d-fdbe-4ff7-a86b-1afeed7ba7ee</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>f0171a4a-6761-4de7-a87b-6d9b6f35e241</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>e6d2d7be-5cdc-42a7-9508-80e4dca47ac7</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0005193|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0005193|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>cb8d9954-d588-45d7-80fb-8712a9df56df</Id>
+      <IsEnabled>0</IsEnabled>
+      <NewNameExpr>
+        <E>"robotpartTop"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>8cbf05d0-f971-4c6b-ad58-0f064a510e00</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>2bdd2661-0af2-41eb-b7a3-06f0b3cc3bc9</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>84b7a35b-2825-42f1-8b04-8f393e4158fa</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>4c432190-48d2-4308-bed4-5f3bdd510f77</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>aca2acf6-80b5-4dfb-869c-da748ea874bc</Id>
+      <IsEnabled>0</IsEnabled>
+      <NewNameExpr>
+        <E>"robotpart2MidCircBot"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>5beb15b7-7a37-42e1-85eb-deed90fe4a2c</Id>
+    </E>
+    <E xsi:type="e3d:KinematicRevoluteJointDescription">
+      <Anchor>
+        <Point>||</Point>
+        <Visual>
+          <Id>aecfeb98-8d98-498a-8e02-fadf716f0a9a</Id>
+        </Visual>
+      </Anchor>
+      <AspectIdE3D>2fe42ebe-d4c0-4874-979e-62d21f76bd01</AspectIdE3D>
+      <Axis>
+        <Normal>||-1</Normal>
+        <Point>||-0.06500065</Point>
+        <Visual>
+          <Id>aecfeb98-8d98-498a-8e02-fadf716f0a9a</Id>
+        </Visual>
+      </Axis>
+      <Base>
+        <Id>58aee7cc-7ae8-46da-b2ee-c52ae694ab8a</Id>
+      </Base>
+      <Id>2fe42ebe-d4c0-4874-979e-62d21f76bd01</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Name>J3</Name>
+      <Value>0</Value>
+      <BNS>
+        <S xsi:type="Demo3D.Visuals.AspectBindableItemNamingScheme">UniqueMangled</S>
+        <M>
+          <P>Angle</P>
+          <B>J3_Angle</B>
+        </M>
+      </BNS>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>0c37da04-1431-4526-96e9-8fc3f690281c</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>d378e06b-6d18-4879-93ed-fd4497547f96</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>5f814fcc-3316-497f-bd16-62a34c153be3</Id>
+          </MeshReference>
+          <Scale>4.000502|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.000502|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>2b1a97b7-fc7c-436e-951f-6a7c139a4c72</Id>
+      <IsEnabled>0</IsEnabled>
+      <NewNameExpr>
+        <E>"robotpart2MidRect"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>11422d45-e27b-47db-858b-a2c521d8c8b3</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>fdf9be26-31c8-4016-8b67-e20b4ab3779a</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>b4879ddd-5332-4a0b-a6a3-5172e3aaa263</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>115b429a-2170-4de1-b1ba-33703af288da</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>adb918a0-ce27-4574-81e1-e24f6e54ad8d</Id>
+      <IsEnabled>0</IsEnabled>
+      <NewNameExpr>
+        <E>"robotpart2MidCircTop"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>618c4bf0-aaee-45ac-8f58-94afe43edab7</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>6885b653-4941-40b3-87bf-6fdfd8111076</Id>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>218bc4eb-9e98-4004-aa71-994c37df841c</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>ecf401f1-c4dd-4b84-974e-6522299b9227</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>e793efc4-5ab4-4748-8341-4a7b8907c873</Id>
+      <NewNameExpr>
+        <E>"j4jointcad"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>dd58cc3f-f908-4722-9439-7adb20e3edc1</Id>
+    </E>
+    <E xsi:type="e3d:KinematicRevoluteJointDescription">
+      <Anchor>
+        <Point>||</Point>
+        <Visual>
+          <Id>b09acd6c-b330-4c16-a98c-9695a4105041</Id>
+        </Visual>
+      </Anchor>
+      <AspectIdE3D>8895e9f0-5665-44cd-8422-17643fc4cedd</AspectIdE3D>
+      <Axis>
+        <Normal>-1||</Normal>
+        <Point>||</Point>
+        <Visual>
+          <Id>b09acd6c-b330-4c16-a98c-9695a4105041</Id>
+        </Visual>
+      </Axis>
+      <Base>
+        <Id>aecfeb98-8d98-498a-8e02-fadf716f0a9a</Id>
+      </Base>
+      <Id>8895e9f0-5665-44cd-8422-17643fc4cedd</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Name>J4</Name>
+      <Value>0</Value>
+      <BNS>
+        <S xsi:type="Demo3D.Visuals.AspectBindableItemNamingScheme">UniqueMangled</S>
+        <M>
+          <P>Angle</P>
+          <B>J4_Angle</B>
+        </M>
+      </BNS>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>0a9ced2f-eae2-4bbb-8079-ad8fe90a2b9a</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>c0aff56b-f7d9-4926-ba05-48ce6fa57d54</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>6cfbc989-7093-4277-bb9f-9b74678bfea0</Id>
+          </MeshReference>
+          <Scale>2.799999|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>2.799999|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>293457a7-aeae-4606-b96a-4d2678127211</Id>
+      <NewNameExpr>
+        <E>"j4armcad"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>8a3ee1e3-3244-49c0-8632-74f2a37b0ab7</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>c7d7c1ad-ccf8-4fe8-8d86-32f68d78adfe</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>d4f1b0f0-cd66-4f7b-a306-d28d6a5e7fdd</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>6a523f88-9be6-4b29-ab40-0e369e2ce7be</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>811655b8-6cfd-4f00-ba17-12e2b91e2a5c</Id>
+      <NewNameExpr>
+        <E>"j4socketcad"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>1770af46-1e7c-42c2-807e-de7da235b735</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>913cea99-8898-4989-86a5-092eee46e946</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>11d324d8-cb6a-4821-9016-feda83c33fb8</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>b7b357f2-3890-461e-912c-3413d49cce38</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>c06892e5-8901-4d85-adcb-18fedf550a06</Id>
+      <NewNameExpr>
+        <E>"j5joint"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>9a038a36-ef42-489c-9aa0-257f6e07c5b5</Id>
+    </E>
+    <E xsi:type="e3d:KinematicRevoluteJointDescription">
+      <Anchor>
+        <Point>||</Point>
+        <Visual>
+          <Id>de9c3357-3604-468d-a944-a6381e57656f</Id>
+        </Visual>
+      </Anchor>
+      <AspectIdE3D>68eb8557-3a6d-4e32-afa3-187dd92f4738</AspectIdE3D>
+      <Axis>
+        <Normal>||-1</Normal>
+        <Point>||-0.02499966</Point>
+        <Visual>
+          <Id>de9c3357-3604-468d-a944-a6381e57656f</Id>
+        </Visual>
+      </Axis>
+      <Base>
+        <Id>b09acd6c-b330-4c16-a98c-9695a4105041</Id>
+      </Base>
+      <Id>68eb8557-3a6d-4e32-afa3-187dd92f4738</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Name>J5</Name>
+      <Value>0</Value>
+      <BNS>
+        <S xsi:type="Demo3D.Visuals.AspectBindableItemNamingScheme">UniqueMangled</S>
+        <M>
+          <P>Angle</P>
+          <B>J5_Angle</B>
+        </M>
+      </BNS>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>327566cd-e0c6-4b7b-bd62-9f2d3c13f262</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>aef74d1d-d535-4ae5-9caa-b5ba06d505de</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>e5be064a-4894-4322-80e2-fc2ad4fbdf66</Id>
+          </MeshReference>
+          <Scale>4.0000043|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000043|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>7d2bc204-a1fc-4790-aaf1-eb743d3b654e</Id>
+      <NewNameExpr>
+        <E>"j5arm"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>450afe6b-c2ea-4ab2-bb51-5f89f3acad35</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>81af7592-3b1f-4d02-8cae-92152de0d50e</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>168615be-1deb-43a7-ac8d-2117ff4f7cb1</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>14203c3f-5b82-4fa6-829b-47c56b0c9b07</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>2ebe0f28-ce6d-4511-9266-0e79324ecd6f</Id>
+      <NewNameExpr>
+        <E>"j5socket"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>b0355626-d977-4018-9b7d-8d248a5036f4</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <CastShadows>0</CastShadows>
+      <Id>d864d3e9-eb35-49df-9919-1f2feaf79e9c</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>c99bf2df-47c4-4f94-aa0e-a1c0ef61d877</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-12566464</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>248b7224-571f-4ee8-8e2e-9c6e959a5ffc</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:CADImport">
+      <FilePath></FilePath>
+      <Id>a7798187-4cd7-4c7b-8548-956c8f50f21c</Id>
+      <Root>
+        <Visual>146ff8f6-edf3-45a1-a4e6-ee3c13479cce</Visual>
+      </Root>
+      <UID>35bdb040-a1d8-4dc5-8948-a8e14c6362dc</UID>
+    </E>
+    <E xsi:type="e3d:KinematicRevoluteJointDescription">
+      <Anchor>
+        <Point>||</Point>
+        <Visual>
+          <Id>7a0e216b-84c2-42b3-aa94-fe5d8358df8b</Id>
+        </Visual>
+      </Anchor>
+      <AspectId>2bae35b0-3fb5-4d45-967b-10e2838d85d5</AspectId>
+      <AspectIdE3D>0a3b7a4a-b119-4ab1-aa6a-1241effdc9ac</AspectIdE3D>
+      <Axis>
+        <Normal>-1||</Normal>
+        <Point>0.005000289||</Point>
+        <Visual>
+          <Id>7a0e216b-84c2-42b3-aa94-fe5d8358df8b</Id>
+        </Visual>
+      </Axis>
+      <Base>
+        <Id>de9c3357-3604-468d-a944-a6381e57656f</Id>
+      </Base>
+      <Id>0a3b7a4a-b119-4ab1-aa6a-1241effdc9ac</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Name>J6</Name>
+      <Value>0</Value>
+      <BNS>
+        <S xsi:type="Demo3D.Visuals.AspectBindableItemNamingScheme">UniqueMangled</S>
+        <M>
+          <P>Angle</P>
+          <B>J6_Angle</B>
+        </M>
+      </BNS>
+    </E>
+    <E xsi:type="e3d:ConnectorsAspect">
+      <Connectors>
+        <e>
+          <Name>ToolPlate</Name>
+          <Start>0.039999954||-0.0001</Start>
+          <End>0.039999954||0.0001</End>
+          <Normal>1||</Normal>
+          <Parent>7a0e216b-84c2-42b3-aa94-fe5d8358df8b</Parent>
+          <STE>1</STE>
+          <AC>0</AC>
+          <CPS>0.11999988555908203</CPS>
+        </e>
+      </Connectors>
+      <Id>5a616e68-3e15-45e1-b9b7-9564fbeb2a48</Id>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>7d7716b0-4609-4532-9e94-19bebdfc04be</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <CastShadows>0</CastShadows>
+      <Id>f1491318-bc90-4376-b7bc-d34cb0bb89ff</Id>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>36ef923d-8cb0-49b6-9300-11c58a01a93e</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-4144960</Diffuse>
+              </MeshMaterial>
+            </e>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-5888</Diffuse>
+              </MeshMaterial>
+            </e>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16777216</Diffuse>
+              </MeshMaterial>
+            </e>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-1</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>39ca63b9-0015-40d4-9ca2-25e05963fea2</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>c9212b98-ccd7-44a5-a158-39143cf97cbb</Id>
+      <NewNameExpr>
+        <E>"Visual"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>dab2ec80-b4b5-4a9d-9783-8e548c2006b2</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <CastShadows>0</CastShadows>
+      <Id>cdc4854e-cbd9-4457-8fc5-bd2528f02b9a</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>175a7561-d1c7-4042-bda4-d908501aeef5</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-12566464</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>6f348812-7292-473f-bc67-208a84ae82f1</Id>
+          </MeshReference>
+          <Scale>4.0000014|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000014|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:CADImport">
+      <FilePath></FilePath>
+      <Id>ea9a3a3c-cf45-4c40-8ecf-77dd81293073</Id>
+      <UID>5e5d55bf-ac56-4a11-a40c-524b845f5319</UID>
+    </E>
+    <E xsi:type="e3d:CADImportSettings">
+      <AddReverseFaces>0</AddReverseFaces>
+      <Draggable>1</Draggable>
+      <FlattenNormals>0</FlattenNormals>
+      <FlipNormals>0</FlipNormals>
+      <FlipVertexOrder>0</FlipVertexOrder>
+      <Id>988a65e9-479f-4b32-b9b8-0ba8d97163e2</Id>
+      <Import3D>1</Import3D>
+      <ImportPoints>1</ImportPoints>
+      <Recenter>0</Recenter>
+      <Scale>1</Scale>
+      <SelectParentWhenPicked>1</SelectParentWhenPicked>
+      <TessellationQuality>0.5</TessellationQuality>
+      <WeldVertices>1</WeldVertices>
+    </E>
+    <E xsi:type="e3d:PackageConfigAspect">
+      <Config>
+        <Name>Emulate3D.E3D-Robot-6A</Name>
+        <Version>1.0.1</Version>
+        <PlatformVersion>&gt;=14.0.0.10399</PlatformVersion>
+      </Config>
+      <Id>fb9a01dc-8e20-4722-9bbd-60ce4914472b</Id>
+      <PackageType xsi:type="Demo3D.PackageManager.PackageType">CAD</PackageType>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>e14432d5-3565-4a24-850a-6507f59b574d</Id>
+    </E>
+    <E xsi:type="e3d:Mechanism">
+      <Id>6b78ec4b-eeef-43e4-bf2a-da34237c9e30</Id>
+      <IsCollapsed>0</IsCollapsed>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <CastShadows>0</CastShadows>
+      <Id>45b7c536-88c2-43d1-9530-27a1f5e39512</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>dbf2f43a-9dd1-4d80-bf83-4f878a534b04</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>d3c1c05b-7736-4a01-b2bb-769c98483cf0</Id>
+          </MeshReference>
+          <Scale>4.0000014|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000014|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:CADImport">
+      <FilePath></FilePath>
+      <Id>4cba1a46-8e1b-46cb-aca7-1564062a75d2</Id>
+      <Root>
+        <Visual>23102ff9-996f-4849-88e0-fbf9260f3334</Visual>
+      </Root>
+      <UID>2e0a3d90-e4b4-4c19-b4d7-26b1eb4ccdcd</UID>
+    </E>
+    <E xsi:type="e3d:KinematicRevoluteJointDescription">
+      <Anchor>
+        <Point>|-0.0625|</Point>
+        <Visual>
+          <Id>4d27395b-005d-44fc-ac42-4e2e2dcee19c</Id>
+        </Visual>
+      </Anchor>
+      <AspectId>efbf2e3e-0070-4e5c-9b44-b97dc9eee10a</AspectId>
+      <AspectIdE3D>cfb7ad72-ff2d-4d0d-8fce-1c6c9d4b7ef4</AspectIdE3D>
+      <Axis>
+        <Normal>|-1|</Normal>
+        <Point>|-0.0625|</Point>
+        <Visual>
+          <Id>4d27395b-005d-44fc-ac42-4e2e2dcee19c</Id>
+        </Visual>
+      </Axis>
+      <Id>cfb7ad72-ff2d-4d0d-8fce-1c6c9d4b7ef4</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <LimitsEnabled>1</LimitsEnabled>
+      <LowerLimit>-175</LowerLimit>
+      <Name>J1</Name>
+      <UpperLimit>175</UpperLimit>
+      <Value>0</Value>
+      <BNS>
+        <S xsi:type="Demo3D.Visuals.AspectBindableItemNamingScheme">UniqueMangled</S>
+        <M>
+          <P>Angle</P>
+          <B>J1_Angle</B>
+        </M>
+      </BNS>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>98b48bb1-7c38-41a4-b390-362e8e8e4a69</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>a4dd95ca-0398-439d-ae0a-af2b83faac3c</Id>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>9de7b31a-305b-425f-8a69-6c6a85259f83</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>529a45ed-fe56-4129-b93e-e6e954474df2</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>1cb37e4b-b070-4409-a938-1ffd0a0f59c3</Id>
+      <IsEnabled>0</IsEnabled>
+      <NewNameExpr>
+        <E>"robotpartBottomCirc"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>2d1d26fe-8b26-46d1-a377-2148ccf6ddeb</Id>
+    </E>
+    <E xsi:type="e3d:KinematicRevoluteJointDescription">
+      <Anchor>
+        <Point>||</Point>
+        <Visual>
+          <Id>01502de6-13a6-41b1-9d3f-bf017d023cb5</Id>
+        </Visual>
+      </Anchor>
+      <AspectIdE3D>b4914522-6b40-4c77-9c5f-bf10a22ad20f</AspectIdE3D>
+      <Axis>
+        <Normal>||-1</Normal>
+        <Point>||-0.08501494</Point>
+        <Visual>
+          <Id>01502de6-13a6-41b1-9d3f-bf017d023cb5</Id>
+        </Visual>
+      </Axis>
+      <Base>
+        <Id>4d27395b-005d-44fc-ac42-4e2e2dcee19c</Id>
+      </Base>
+      <Id>b4914522-6b40-4c77-9c5f-bf10a22ad20f</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Name>J2</Name>
+      <Value>0</Value>
+      <BNS>
+        <S xsi:type="Demo3D.Visuals.AspectBindableItemNamingScheme">UniqueMangled</S>
+        <M>
+          <P>Angle</P>
+          <B>J2_Angle</B>
+        </M>
+      </BNS>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>35861ba2-9e0d-4797-a40e-4d8331871846</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>e637a28e-2e22-4bc5-a27d-2bdff932024e</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>22336290-108e-4ca6-8484-c8c0621b4f56</Id>
+          </MeshReference>
+          <Scale>4.0000005|3.9999995|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|3.9999995|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>99634974-2009-4c54-a4f6-0c8a9cdfcd70</Id>
+      <NewNameExpr>
+        <E>"robotpartBottomRect"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>0de39270-d5fb-4d67-89b0-ec1f43e658c6</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>2c9a124b-44af-4761-b00b-6b9aca05c927</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>31be9b76-938a-4d3c-b75e-b9d20684ac5f</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>e6d2d7be-5cdc-42a7-9508-80e4dca47ac7</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0005193|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0005193|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>69e557b5-48f5-4a29-ae6d-5f0ecba8e67c</Id>
+      <IsEnabled>0</IsEnabled>
+      <NewNameExpr>
+        <E>"robotpartTop"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>2b907239-795f-4ef4-a8e4-632e33016740</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>cb56d611-38ed-4de6-acb5-1be8261e765e</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>cab8617f-519e-4839-b16f-68487cfd2a75</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>4c432190-48d2-4308-bed4-5f3bdd510f77</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>9e2d3515-2148-415f-a7cb-b83ea4091bab</Id>
+      <IsEnabled>0</IsEnabled>
+      <NewNameExpr>
+        <E>"robotpart2MidCircBot"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>b3c4e2e0-c5b4-4e52-8311-f62de3795dd0</Id>
+    </E>
+    <E xsi:type="e3d:KinematicRevoluteJointDescription">
+      <Anchor>
+        <Point>||</Point>
+        <Visual>
+          <Id>79dd3e91-69ed-48ae-b73e-b430596f8cb1</Id>
+        </Visual>
+      </Anchor>
+      <AspectIdE3D>d28443fa-524f-41fd-bf01-1253ad61412f</AspectIdE3D>
+      <Axis>
+        <Normal>||-1</Normal>
+        <Point>||-0.06500018</Point>
+        <Visual>
+          <Id>79dd3e91-69ed-48ae-b73e-b430596f8cb1</Id>
+        </Visual>
+      </Axis>
+      <Base>
+        <Id>01502de6-13a6-41b1-9d3f-bf017d023cb5</Id>
+      </Base>
+      <Id>d28443fa-524f-41fd-bf01-1253ad61412f</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Name>J3</Name>
+      <Value>0</Value>
+      <BNS>
+        <S xsi:type="Demo3D.Visuals.AspectBindableItemNamingScheme">UniqueMangled</S>
+        <M>
+          <P>Angle</P>
+          <B>J3_Angle</B>
+        </M>
+      </BNS>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>4c086a28-9e0e-40d3-b005-5d0100ac9b8d</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>f4b54ec4-ec8a-48ca-9ed3-e05320d1ca65</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>5f814fcc-3316-497f-bd16-62a34c153be3</Id>
+          </MeshReference>
+          <Scale>4.000502|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.000502|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>0e23f828-0ca2-427a-af7b-2f1e3c2a34c1</Id>
+      <IsEnabled>0</IsEnabled>
+      <NewNameExpr>
+        <E>"robotpart2MidRect"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>78145da0-fa62-4c41-ab36-58a4425d103f</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>0b84b921-b5d9-4764-849f-9ac4b0e7a77f</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>ebd835b6-1bb7-4401-85cb-52d52360e154</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>115b429a-2170-4de1-b1ba-33703af288da</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>7e3926fb-5f51-498b-864b-ff9861dd0b35</Id>
+      <IsEnabled>0</IsEnabled>
+      <NewNameExpr>
+        <E>"robotpart2MidCircTop"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>b1a1fecf-b39d-43e5-b6be-7bcbf526ae30</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>b56fbfef-24ed-4b7f-86ef-7377a9cf4ad8</Id>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>2742ac58-6e5b-4208-83cf-3bfd17ecaf89</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>ecf401f1-c4dd-4b84-974e-6522299b9227</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>40b822b5-91e0-4ee9-b8fe-72dc796a523c</Id>
+      <NewNameExpr>
+        <E>"j4jointcad"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>5fe6d7a0-9750-4324-9248-178ce36883d1</Id>
+    </E>
+    <E xsi:type="e3d:KinematicRevoluteJointDescription">
+      <Anchor>
+        <Point>||</Point>
+        <Visual>
+          <Id>710070b6-c2fe-45d1-bffd-d4ad6dc25d1b</Id>
+        </Visual>
+      </Anchor>
+      <AspectIdE3D>61408061-a3c7-419f-9c6f-99b959b7d01e</AspectIdE3D>
+      <Axis>
+        <Normal>-1||</Normal>
+        <Point>||</Point>
+        <Visual>
+          <Id>710070b6-c2fe-45d1-bffd-d4ad6dc25d1b</Id>
+        </Visual>
+      </Axis>
+      <Base>
+        <Id>79dd3e91-69ed-48ae-b73e-b430596f8cb1</Id>
+      </Base>
+      <Id>61408061-a3c7-419f-9c6f-99b959b7d01e</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Name>J4</Name>
+      <Value>0</Value>
+      <BNS>
+        <S xsi:type="Demo3D.Visuals.AspectBindableItemNamingScheme">UniqueMangled</S>
+        <M>
+          <P>Angle</P>
+          <B>J4_Angle</B>
+        </M>
+      </BNS>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>627e1edb-fec2-45a0-be82-f01d20ab53b2</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>064c5658-959f-4298-9094-965381adb471</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>6cfbc989-7093-4277-bb9f-9b74678bfea0</Id>
+          </MeshReference>
+          <Scale>2.799999|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>2.799999|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>3edf380b-b84d-4c79-bc21-53dd3563b63a</Id>
+      <NewNameExpr>
+        <E>"j4armcad"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>f13e0f50-91ca-462e-b5bb-b33a480f3b4a</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <CastShadows>0</CastShadows>
+      <Id>e429aa79-bb51-4138-9433-d870f8226c6c</Id>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>c7708984-6824-4a6c-8168-a0c95d30e43f</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-4144960</Diffuse>
+              </MeshMaterial>
+            </e>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-5888</Diffuse>
+              </MeshMaterial>
+            </e>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16777216</Diffuse>
+              </MeshMaterial>
+            </e>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-1</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>39ca63b9-0015-40d4-9ca2-25e05963fea2</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>11116b8b-5e83-4fab-b6cb-1d1e30930ce8</Id>
+      <NewNameExpr>
+        <E>"Visual"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>d0d5dbda-505a-4179-815e-64d9cbb0ef97</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>f9a93fd7-14a4-41e7-8999-069586f62b3d</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>8ebf79aa-8d9a-4951-8fc7-beb8dbf27a1c</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>6a523f88-9be6-4b29-ab40-0e369e2ce7be</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>188cc957-df16-4d6f-80b4-e3bd4a5dad8a</Id>
+      <NewNameExpr>
+        <E>"j4socketcad"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>e54b7a59-a078-45d7-8a18-2bd6c315e1fd</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>e1b649e3-1bbe-4450-8068-3eb0bb280bbf</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>1f0f7a41-268b-40bf-b74f-128ab5ad06b1</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>b7b357f2-3890-461e-912c-3413d49cce38</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>af9efc41-fc24-432f-b7f8-37fe6334c673</Id>
+      <NewNameExpr>
+        <E>"j5joint"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>55c4c33a-a35e-4fb1-b298-76e65b8fd5c3</Id>
+    </E>
+    <E xsi:type="e3d:KinematicRevoluteJointDescription">
+      <Anchor>
+        <Point>||</Point>
+        <Visual>
+          <Id>0383c0b6-63ee-45b7-9ae7-ce5620766282</Id>
+        </Visual>
+      </Anchor>
+      <AspectIdE3D>fcaf1a50-85fd-42da-9fe3-fd2159191fa5</AspectIdE3D>
+      <Axis>
+        <Normal>||-1</Normal>
+        <Point>||-0.024999183</Point>
+        <Visual>
+          <Id>0383c0b6-63ee-45b7-9ae7-ce5620766282</Id>
+        </Visual>
+      </Axis>
+      <Base>
+        <Id>710070b6-c2fe-45d1-bffd-d4ad6dc25d1b</Id>
+      </Base>
+      <Id>fcaf1a50-85fd-42da-9fe3-fd2159191fa5</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Name>J5</Name>
+      <Value>0</Value>
+      <BNS>
+        <S xsi:type="Demo3D.Visuals.AspectBindableItemNamingScheme">UniqueMangled</S>
+        <M>
+          <P>Angle</P>
+          <B>J5_Angle</B>
+        </M>
+      </BNS>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>83c93726-1c40-4f44-9a5d-f97255e8ee7d</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>735af7d6-662a-4007-81ed-8e60848ebf44</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>e5be064a-4894-4322-80e2-fc2ad4fbdf66</Id>
+          </MeshReference>
+          <Scale>4.0000043|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000043|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>d6a33d73-2a51-4ed6-899a-e48901537f89</Id>
+      <NewNameExpr>
+        <E>"j5arm"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>5338c4a8-3893-408c-ab36-df4b16fb634d</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <Id>700ac341-3a5b-4233-bf7c-a508b7254e5d</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>73d401ed-838d-4231-a974-43c5820e87b7</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-16742966</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>14203c3f-5b82-4fa6-829b-47c56b0c9b07</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:VisualInfoAspect">
+      <Id>3ef011be-f31f-4271-ab14-6f03db3703bd</Id>
+      <NewNameExpr>
+        <E>"j5socket"+ID</E>
+      </NewNameExpr>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>86e9b29c-e2c6-48b0-af7f-9e84e0f2c1af</Id>
+    </E>
+    <E xsi:type="e3d:MeshRendererAspect">
+      <CastShadows>0</CastShadows>
+      <Id>806c43c6-8c47-46df-95dc-be9aa7c2c5e7</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Renderables valtype="e3d:MeshRenderable">
+        <E>
+          <Id>2a22f85f-8dba-4979-a467-b6d4dc2fa3ad</Id>
+          <MaterialProperties>
+            <e>
+              <MeshMaterial xsi:type="e3d:MeshMaterial">
+                <Diffuse>-12566464</Diffuse>
+              </MeshMaterial>
+            </e>
+          </MaterialProperties>
+          <MeshReference>
+            <Id>248b7224-571f-4ee8-8e2e-9c6e959a5ffc</Id>
+          </MeshReference>
+          <Scale>4.0000005|4.0000005|4.0000005</Scale>
+        </E>
+      </Renderables>
+      <Scale>4.0000005|4.0000005|4.0000005</Scale>
+    </E>
+    <E xsi:type="e3d:CADImport">
+      <FilePath></FilePath>
+      <Id>7cd554a2-b65e-49bb-9669-15412e9bd99f</Id>
+      <Root>
+        <Visual>23102ff9-996f-4849-88e0-fbf9260f3334</Visual>
+      </Root>
+      <UID>35bdb040-a1d8-4dc5-8948-a8e14c6362dc</UID>
+    </E>
+    <E xsi:type="e3d:KinematicRevoluteJointDescription">
+      <Anchor>
+        <Point>||</Point>
+        <Visual>
+          <Id>20c9a895-472c-41b3-9333-e7f244585b54</Id>
+        </Visual>
+      </Anchor>
+      <AspectId>2bae35b0-3fb5-4d45-967b-10e2838d85d5</AspectId>
+      <AspectIdE3D>13921c84-a5ca-4993-9ab4-4bbea1c9e35d</AspectIdE3D>
+      <Axis>
+        <Normal>-1||</Normal>
+        <Point>0.0049997857||</Point>
+        <Visual>
+          <Id>20c9a895-472c-41b3-9333-e7f244585b54</Id>
+        </Visual>
+      </Axis>
+      <Base>
+        <Id>0383c0b6-63ee-45b7-9ae7-ce5620766282</Id>
+      </Base>
+      <Id>13921c84-a5ca-4993-9ab4-4bbea1c9e35d</Id>
+      <IsCollapsed>0</IsCollapsed>
+      <Name>J6</Name>
+      <Value>0</Value>
+      <BNS>
+        <S xsi:type="Demo3D.Visuals.AspectBindableItemNamingScheme">UniqueMangled</S>
+        <M>
+          <P>Angle</P>
+          <B>J6_Angle</B>
+        </M>
+      </BNS>
+    </E>
+    <E xsi:type="e3d:ConnectorsAspect">
+      <Connectors>
+        <e>
+          <Name>ToolPlate</Name>
+          <Start>0.039999954||-0.0001</Start>
+          <End>0.039999954||0.0001</End>
+          <Normal>1||</Normal>
+          <Parent>20c9a895-472c-41b3-9333-e7f244585b54</Parent>
+          <STE>1</STE>
+          <AC>0</AC>
+          <CPS>0.11999988555908203</CPS>
+        </e>
+      </Connectors>
+      <Id>e49fb945-7c03-4c06-973f-fd9dafc6afe2</Id>
+    </E>
+    <E xsi:type="e3d:VisualEventsAspect">
+      <Id>a7d2829f-f4f1-447f-8843-76964a96ed6b</Id>
     </E>
     <E xsi:type="e3d:AttachToConveyorAspect">
       <AspectIdE3D>eb15fd01-0b68-47b6-9f9c-df0e97358bdf</AspectIdE3D>
