@@ -3,7 +3,9 @@ _E3D_Floors,True,#A50000,{}
 _E3D_Scripts,True,#808080,{}
 _E3D_Walls,True,#FF00FF,{}
 CraneVisuals,True,#0000FF,{}
+Functional Elements,True,#7F0000,{}
 Load Creators,True,#808080,{}
 Load Deleters,True,#C0C0C0,{}
 Loads,True,#FF0000,{}
 SmartPEs,True,#00FF00,{}
+Vehicles,True,#4C0000,{}

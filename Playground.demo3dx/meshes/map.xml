@@ -3,6 +3,9 @@
   <Version>1</Version>
   <Meshes>
     <Mesh VertexBuffer="0" IndexBuffers="0" Sections="0" Id="6c1b393f-a043-46ab-90d2-13c183848098" />
+    <Mesh VertexBuffer="1" IndexBuffers="1" Sections="1" Id="94304c81-81ad-4d1b-a585-346c68f8e5fb" />
+    <Mesh VertexBuffer="2" IndexBuffers="2" Sections="2" Id="ed15a842-1bdb-40ef-88f6-0ce3716888cb" />
+    <Mesh VertexBuffer="3" IndexBuffers="3" Sections="2" Id="7de6ca28-4e06-4ca4-a42d-324299b6d81e" />
   </Meshes>
   <Vertices>
     <VertexBuffer Path="v0.dat">
@@ -10,12 +13,32 @@
       <Attribute Usage="Normal" />
       <Attribute Usage="Texture" Type="Vector2" />
     </VertexBuffer>
+    <VertexBuffer Path="v1.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+    <VertexBuffer Path="v2.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
+    <VertexBuffer Path="v3.dat">
+      <Attribute Usage="Position" />
+      <Attribute Usage="Normal" />
+      <Attribute Usage="Texture" Type="Vector2" />
+    </VertexBuffer>
   </Vertices>
   <Indices>
     <IndexBuffer Path="i0.dat" />
+    <IndexBuffer Path="i1.dat" />
+    <IndexBuffer Path="i2.dat" />
+    <IndexBuffer Path="i3.dat" />
   </Indices>
   <Subsets>
     <int>0</int>
+    <int>1</int>
+    <int>2</int>
   </Subsets>
   <EncryptedMeshes />
 </MeshMap>
