@@ -73,6 +73,26 @@ namespace Demo3D.Components {
 
         [DefaultValue(""), Category("Forklift"), Description("What the forklift is doing")]
         [Auto] SimplePropertyValue<string> Status;
+        [DefaultValue(""), Category("Forklift"), Description("Optional park point 'x,z,yaw' (world metres, yaw degrees). The forklift starts there and goes back there after IdleParkDelay seconds without a box. Empty = wait at the pick station")]
+        [Auto] SimplePropertyValue<string> ParkPoint;
+
+        [DefaultValue(8.0), Category("Forklift"), Description("Seconds without a box before the forklift drives to ParkPoint")]
+        [Auto] SimplePropertyValue<double> IdleParkDelay;
+
+        bool ParkSpot(out Vector3 pos, out float yaw) {
+            pos = new Vector3(0f, 0f, 0f); yaw = 0f;
+            var text = ParkPoint.Value;
+            if (string.IsNullOrEmpty(text)) return false;
+            var p = text.Split(',');
+            var ci = System.Globalization.CultureInfo.InvariantCulture;
+            var ns = System.Globalization.NumberStyles.Float;
+            float x, z, a = 0f;
+            if (p.Length < 2 || !float.TryParse(p[0].Trim(), ns, ci, out x) || !float.TryParse(p[1].Trim(), ns, ci, out z)) return false;
+            if (p.Length > 2) float.TryParse(p[2].Trim(), ns, ci, out a);
+            pos = new Vector3(x, 0f, z); yaw = a;
+            return true;
+        }
+
         [DefaultValue(""), Category("Pallets"), Description("Palletizer script hosts whose full pallets this forklift collects, separated by commas. Empty = no pallet job")]
         [Auto] SimplePropertyValue<string> PalletHosts;
 
@@ -222,6 +242,12 @@ namespace Demo3D.Components {
             var conv = document.FindVisual(PickConveyor.Value);
             var loadPlace = LoadPlace(truck);
             if (conv == null || loadPlace == null) return;
+            Vector3 parkPos; float parkYaw;
+            if (ParkSpot(out parkPos, out parkYaw)) {
+                truck.WorldLocation = new Vector3(parkPos.X, truck.WorldLocation.Y, parkPos.Z);
+                truck.WorldRotationDegrees = new Vector3(0f, parkYaw, 0f);
+                return;
+            }
             // Park at the pick station's turning point, facing the pick conveyor.
             var s = PickStation(conv, Reach(truck, loadPlace), null, truck.WorldLocation.Y);
             truck.WorldLocation = s.Approach;
@@ -247,6 +273,7 @@ namespace Demo3D.Components {
             if (dropConvs.Count == 0) { Status.Value = "No DropConveyor set"; yield break; }
             var via = WaypointList();
             int nextDrop = 0;
+            double idleTime = 0;
             var palletHosts = new List<string>();
             foreach (var n in (PalletHosts.Value ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) palletHosts.Add(n.Trim());
             var palletVia = ParsePoints(PalletWaypoints.Value);
@@ -268,6 +295,20 @@ namespace Demo3D.Components {
                 // --- Wait for a box at the end of the pick conveyor ---
                 Visual box = BoxAtEnd(pickConv);
                 if (box == null) {
+                    Vector3 parkPos; float parkYaw;
+                    if (ParkSpot(out parkPos, out parkYaw)) {
+                        // A park point is set: stay where the last job ended, go there after IdleParkDelay seconds without a box.
+                        if (idleTime >= IdleParkDelay.Value && Len(parkPos - Flat(truck.WorldLocation)) > 0.05f) {
+                            Status.Value = "Parking";
+                            foreach (var w in GoToPoint(truck, new Vector3(parkPos.X, truckY, parkPos.Z))) yield return w;
+                            foreach (var w in TurnTo(truck, parkYaw)) yield return w;
+                            continue;
+                        }
+                        Status.Value = "Waiting for a box on " + PickConveyor.Value;
+                        idleTime += 0.5;
+                        yield return Wait.ForSeconds(0.5);
+                        continue;
+                    }
                     var home = PickStation(pickConv, reach, null, truckY);
                     if (Len(home.Approach - truck.WorldLocation) > 0.01f) {
                         Status.Value = "Returning to " + PickConveyor.Value;
@@ -279,6 +320,7 @@ namespace Demo3D.Components {
                     continue;
                 }
 
+                idleTime = 0;
                 // --- Pick ---
                 var pick = PickStation(pickConv, reach, box, truckY);
                 Status.Value = "Driving to " + box.Name + " on " + PickConveyor.Value;

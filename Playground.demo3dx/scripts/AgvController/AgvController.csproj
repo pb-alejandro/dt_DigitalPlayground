@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>AgvController</AssemblyName>
+    <RootNamespace>Demo3D.Components</RootNamespace>
+    <DefaultItemExcludes>$(DefaultItemExcludes);.archive\**</DefaultItemExcludes>
+    <ProjectGuid>{06B17C7D-7DB5-4016-A0E6-2E13A1100030}</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="..\Demo3D.targets" />
+</Project>

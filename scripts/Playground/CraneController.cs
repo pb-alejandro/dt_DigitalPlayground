@@ -84,8 +84,8 @@ namespace Demo3D.Components {
         // frame the crane was first built in). Origin and DirX/DirZ place that frame in the
         // world: world = Origin + (DirX * localX, y, DirZ * localZ). Moving or turning the
         // whole warehouse only needs these three lines changed. ----
-        static readonly Vector3 Origin = new Vector3(-1.5f, 0f, -5.4f);
-        const float DirX = -1f;                // -1 = warehouse turned 180 degrees (infeed from -X)
+        static readonly Vector3 Origin = new Vector3(3.5f, 0f, -5.4f);
+        const float DirX = 1f;                 // +1 = warehouse on the east side, infeed from +X (boxes brought by the AGV)
         const float DirZ = -1f;
         static float WX(float lx) { return Origin.X + DirX * lx; }
         static float WZ(float lz) { return Origin.Z + DirZ * lz; }
@@ -95,22 +95,26 @@ namespace Demo3D.Components {
         static Vector3 Hi(Vector3 a, Vector3 b) { return new Vector3(Math.Max(a.X, b.X), Math.Max(a.Y, b.Y), Math.Max(a.Z, b.Z)); }
         static float LX(Visual v) { return (v.WorldLocation.X - Origin.X) * DirX; }   // box position in the local frame
 
-        static readonly Vector3 CraneHome = P(2f, 0.045f, 0f);   // pickup and drop point, aisle centre
+        // Pickup and drop are both on the west side of the aisle (x 1.05) at different z:
+        // the infeed belt is at local z 0 (north), the outfeed at z -1 (south). The crane waits at the pickup.
+        const float PickupLz = 0f;
+        static readonly Vector3 CraneHome = P(2f, 0.045f, PickupLz);   // idle and pick-up point, aisle centre
         const float CraneYaw = 90f;
         const float LiftHomeLocalY = 0.745f;   // lift height above the crane origin at home
         const float ForkTopOffset = 0.051f;    // fork top above the lift origin
 
         // Infeed (local frame): comes from the dock (+X) and runs in -X; its stop blade is at x 2.74.
         const float ConveyorTopY = 0.83f;      // infeed and outfeed belts are at the same height
-        static readonly Vector3 PickupZoneMin = Lo(P(2.55f, 0.85f, -0.35f), P(3.30f, 1.60f, 0.35f));
-        static readonly Vector3 PickupZoneMax = Hi(P(2.55f, 0.85f, -0.35f), P(3.30f, 1.60f, 0.35f));
-        const float PickupMaxCentreX = 3.05f;  // local x: front box centre must be below this (it rests at about 2.94)
+        static readonly Vector3 PickupZoneMin = Lo(P(0.60f, 0.85f, PickupLz - 0.35f), P(1.50f, 1.60f, PickupLz + 0.35f));
+        static readonly Vector3 PickupZoneMax = Hi(P(0.60f, 0.85f, PickupLz - 0.35f), P(1.50f, 1.60f, PickupLz + 0.35f));
+        const float PickupMinCentreX = 0.95f;  // local x: front box centre must be above this (it rests at about 1.05)
 
         // Outfeed (local frame): starts at x 1.4 on the production side of the aisle and runs in -X.
-        static readonly float OutfeedZ = WZ(0.0f);   // outfeed centre line; the crane drives here to drop
-        static readonly float DropX = WX(1.05f);     // where a retrieved box is set on the outfeed
-        static readonly Vector3 DropZoneMin = Lo(P(0.55f, 0.85f, -0.35f), P(1.50f, 1.60f, 0.35f));
-        static readonly Vector3 DropZoneMax = Hi(P(0.55f, 0.85f, -0.35f), P(1.50f, 1.60f, 0.35f));
+        const float DropLz = -1f;                       // local z of the outfeed belt (south of the infeed)
+        static readonly float OutfeedZ = WZ(DropLz);    // outfeed centre line; the crane drives here to drop
+        static readonly float DropX = WX(1.05f);        // where a retrieved box is set on the outfeed
+        static readonly Vector3 DropZoneMin = Lo(P(0.55f, 0.85f, DropLz - 0.35f), P(1.50f, 1.60f, DropLz + 0.35f));
+        static readonly Vector3 DropZoneMax = Hi(P(0.55f, 0.85f, DropLz - 0.35f), P(1.50f, 1.60f, DropLz + 0.35f));
 
         // Racks: side A is on the outfeed side of the aisle (x 1.2), side B faces it (x 2.9).
         const float CellXA = 1.2f;             // centre of the rack depth, side A (local)
@@ -300,9 +304,9 @@ namespace Demo3D.Components {
             Visual front = null;
             foreach (Visual load in document.FindLoads(zone)) {
                 if (load == null || !load.PhysicsEnabled) continue;
-                if (front == null || LX(load) < LX(front)) front = load;
+                if (front == null || LX(load) > LX(front)) front = load;   // the infeed now runs towards +X
             }
-            if (front != null && LX(front) > PickupMaxCentreX) return null;
+            if (front != null && LX(front) < PickupMinCentreX) return null;
             return front;
         }
 

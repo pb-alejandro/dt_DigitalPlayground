@@ -19,27 +19,16 @@ namespace Demo3D.Components {
     /// boxes from the infeed conveyor in the racks and retrieves them onto the outfeed
     /// conveyor, which carries them to the machine.
     ///
-    ///   Local frame, seen from above (x to the right here, z up; the infeed comes from +X).
-    ///   In the model the whole warehouse is placed and turned with Origin / DirX / DirZ below:
+    /// Infeed and outfeed are both on the same side of the aisle (local x 1.05), the infeed at
+    /// local z 0 and the outfeed at z -1. The racks stand on both sides of the aisle: racks 1 and 2
+    /// on side A (x 1.2), racks 3 and 4 on side B (x 2.9). Each rack has 5 bays and 3 levels.
+    /// In the model the whole warehouse is placed and turned with Origin / DirX / DirZ below.
     ///
-    ///        z
-    ///        ▲  rack side A (x 0.9..1.5)      rack side B (x 2.5..3.3)
-    ///   7.2  │   ┌──────┐   bays 6-10   aisle   ┌──────┐
-    ///   4.2  │   └──────┘               x = 2   └──────┘
-    ///   4.2  │   ┌──────┐   bays 1-5            ┌──────┐
-    ///   1.2  │   └──────┘                       └──────┘
-    ///     0  │ ◀ Outfeed [drop]  crane  [pick] ◀ Infeed (from the dock)
-    ///        └──────────────────────────────────────────▶ x
-    ///
-    /// Racks: RackName is a comma list. Racks 1 and 2 stand on side A (x 1.2), nearest first;
-    /// racks 3 and 4 face them on side B (x 2.9). Each rack has 5 bays and 3 levels.
     /// Cells are filled nearest bay first, bottom level first, side A before side B.
-    ///
-    /// Pick-up and drop are both at the crane home (z 0), on opposite sides of the aisle.
-    /// Store: forks under the waiting infeed box (+X), lift, pull in, drive to the first
+    /// Store: forks under the waiting infeed box, lift, pull in, drive to the first
     /// free cell, reach in (to the rack's side), set down.
-    /// Retrieve: take the oldest stored box (first in, first out), drive back to z 0,
-    /// reach out (-X) and set it on the outfeed belt.
+    /// Retrieve: take the oldest stored box (first in, first out), drive to the outfeed (z -1),
+    /// reach out and set it on the outfeed belt.
     /// When both are possible the crane alternates; otherwise it does whichever it can.
     /// </summary>
     [Auto] public class CraneController {
@@ -84,8 +73,8 @@ namespace Demo3D.Components {
         // frame the crane was first built in). Origin and DirX/DirZ place that frame in the
         // world: world = Origin + (DirX * localX, y, DirZ * localZ). Moving or turning the
         // whole warehouse only needs these three lines changed. ----
-        static readonly Vector3 Origin = new Vector3(-1.5f, 0f, -5.4f);
-        const float DirX = -1f;                // -1 = warehouse turned 180 degrees (infeed from -X)
+        static readonly Vector3 Origin = new Vector3(3.5f, 0f, -5.4f);
+        const float DirX = 1f;                 // +1 = warehouse on the east side of the room
         const float DirZ = -1f;
         static float WX(float lx) { return Origin.X + DirX * lx; }
         static float WZ(float lz) { return Origin.Z + DirZ * lz; }
@@ -95,22 +84,26 @@ namespace Demo3D.Components {
         static Vector3 Hi(Vector3 a, Vector3 b) { return new Vector3(Math.Max(a.X, b.X), Math.Max(a.Y, b.Y), Math.Max(a.Z, b.Z)); }
         static float LX(Visual v) { return (v.WorldLocation.X - Origin.X) * DirX; }   // box position in the local frame
 
-        static readonly Vector3 CraneHome = P(2f, 0.045f, 0f);   // pickup and drop point, aisle centre
+        // Pickup and drop are both on the west side of the aisle (x 1.05) at different z:
+        // the infeed belt is at local z 0 (north), the outfeed at z -1 (south). The crane waits at the pickup.
+        const float PickupLz = 0f;
+        static readonly Vector3 CraneHome = P(2f, 0.045f, PickupLz);   // idle and pick-up point, aisle centre
         const float CraneYaw = 90f;
         const float LiftHomeLocalY = 0.745f;   // lift height above the crane origin at home
         const float ForkTopOffset = 0.051f;    // fork top above the lift origin
 
-        // Infeed (local frame): comes from the dock (+X) and runs in -X; its stop blade is at x 2.74.
+        // Infeed (local frame): runs towards the aisle (+X); its stop blade is at x 1.2.
         const float ConveyorTopY = 0.83f;      // infeed and outfeed belts are at the same height
-        static readonly Vector3 PickupZoneMin = Lo(P(2.55f, 0.85f, -0.35f), P(3.30f, 1.60f, 0.35f));
-        static readonly Vector3 PickupZoneMax = Hi(P(2.55f, 0.85f, -0.35f), P(3.30f, 1.60f, 0.35f));
-        const float PickupMaxCentreX = 3.05f;  // local x: front box centre must be below this (it rests at about 2.94)
+        static readonly Vector3 PickupZoneMin = Lo(P(0.60f, 0.85f, PickupLz - 0.35f), P(1.50f, 1.60f, PickupLz + 0.35f));
+        static readonly Vector3 PickupZoneMax = Hi(P(0.60f, 0.85f, PickupLz - 0.35f), P(1.50f, 1.60f, PickupLz + 0.35f));
+        const float PickupMinCentreX = 0.95f;  // local x: front box centre must be above this (it rests at about 1.05)
 
         // Outfeed (local frame): starts at x 1.4 on the production side of the aisle and runs in -X.
-        static readonly float OutfeedZ = WZ(0.0f);   // outfeed centre line; the crane drives here to drop
-        static readonly float DropX = WX(1.05f);     // where a retrieved box is set on the outfeed
-        static readonly Vector3 DropZoneMin = Lo(P(0.55f, 0.85f, -0.35f), P(1.50f, 1.60f, 0.35f));
-        static readonly Vector3 DropZoneMax = Hi(P(0.55f, 0.85f, -0.35f), P(1.50f, 1.60f, 0.35f));
+        const float DropLz = -1f;                       // local z of the outfeed belt (south of the infeed)
+        static readonly float OutfeedZ = WZ(DropLz);    // outfeed centre line; the crane drives here to drop
+        static readonly float DropX = WX(1.05f);        // where a retrieved box is set on the outfeed
+        static readonly Vector3 DropZoneMin = Lo(P(0.55f, 0.85f, DropLz - 0.35f), P(1.50f, 1.60f, DropLz + 0.35f));
+        static readonly Vector3 DropZoneMax = Hi(P(0.55f, 0.85f, DropLz - 0.35f), P(1.50f, 1.60f, DropLz + 0.35f));
 
         // Racks: side A is on the outfeed side of the aisle (x 1.2), side B faces it (x 2.9).
         const float CellXA = 1.2f;             // centre of the rack depth, side A (local)
@@ -293,16 +286,16 @@ namespace Demo3D.Components {
         }
 
         // The front box resting at the infeed stop blade, or null. The zone also touches the
-        // next box in the queue, so take the one furthest along (the infeed runs in local -X, so the
-        // lowest local x) and only when it is close to the blade (centre about x 2.94).
+        // next box in the queue, so take the one furthest along (the infeed runs towards local +X, so the
+        // highest local x) and only when it is close to the blade (centre about x 1.05).
         Visual BoxAtPickup() {
             var zone = BBox.FromPoints(new[] { PickupZoneMin, PickupZoneMax });
             Visual front = null;
             foreach (Visual load in document.FindLoads(zone)) {
                 if (load == null || !load.PhysicsEnabled) continue;
-                if (front == null || LX(load) < LX(front)) front = load;
+                if (front == null || LX(load) > LX(front)) front = load;   // the infeed now runs towards +X
             }
-            if (front != null && LX(front) > PickupMaxCentreX) return null;
+            if (front != null && LX(front) < PickupMinCentreX) return null;
             return front;
         }
 

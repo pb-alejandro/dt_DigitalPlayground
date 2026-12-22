@@ -1,0 +1,13 @@
+{
+  "Key": {
+    "Key": "06b17c7d-7db5-4016-a0e6-2e13a1100030",
+    "IsNull": false
+  },
+  "DefaultLicense": null,
+  "NativeSourcePaths": [
+    "AgvController.cs",
+    "AgvController.csproj"
+  ],
+  "Created": "2026-12-22T16:25:13.5465747Z",
+  "Modified": "2026-12-22T16:25:36.8307847Z"
+}
