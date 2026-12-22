@@ -1,0 +1,304 @@
+#region Namespaces
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Linq;
+using Demo3D.Common;
+using Demo3D.Gui;
+using Demo3D.Native;
+using Demo3D.Utilities;
+using Demo3D.Visuals;
+using Microsoft.DirectX;
+#endregion
+
+namespace Demo3D.Components {
+    /// <summary>
+    /// Drives one AGV E3D Forklift (used only for its 3D model) between two queue conveyors:
+    /// it takes the front box off the end of PickConveyor and sets it on the start of
+    /// DropConveyor. One script host per forklift.
+    ///
+    /// All positions come from the conveyors themselves (location, direction, Length) at the
+    /// moment they are needed, so conveyors can be moved without changing this script. Each
+    /// forklift needs a clear straight path between its two stations.
+    ///
+    /// Moves (seen from above):
+    ///   pick:  drive to a point Standoff metres in front of the pick conveyor end, turn to face
+    ///          it, lower the forks under the box, drive in, lift, back out;
+    ///   drop:  drive to a point Standoff metres behind the drop conveyor start, turn to face
+    ///          along the belt, wait until the belt start is clear, drive in, set the box
+    ///          down, lower the forks, back out.
+    /// The truck turns on the spot (a simplification); forks pass through the belt surface.
+    /// </summary>
+    [Auto] public class ForkliftController {
+        [Auto] IBuilder app;
+        [Auto] Document document;
+        [Auto] PrintDelegate print;
+
+        [DefaultValue("Forklift1"), Category("Forklift"), Description("Name of the forklift visual to drive (AGV E3D Forklift)")]
+        [Auto] SimplePropertyValue<string> ForkliftName;
+
+        [DefaultValue("DockQueue"), Category("Forklift"), Description("Conveyor the forklift takes boxes from (front box at its end)")]
+        [Auto] SimplePropertyValue<string> PickConveyor;
+
+        [DefaultValue("InQueue"), Category("Forklift"), Description("Conveyor the forklift puts boxes on (at its start)")]
+        [Auto] SimplePropertyValue<string> DropConveyor;
+
+        [DefaultValue(1.2), Category("Forklift"), Description("Travel speed between stations (m/s)")]
+        [Auto] SimplePropertyValue<double> TravelSpeed;
+
+        [DefaultValue(0.5), Category("Forklift"), Description("Speed when driving in and out of a station (m/s)")]
+        [Auto] SimplePropertyValue<double> DockingSpeed;
+
+        [DefaultValue(0.8), Category("Forklift"), Description("Acceleration and deceleration (m/s²)")]
+        [Auto] SimplePropertyValue<double> Acceleration;
+
+        [DefaultValue(60.0), Category("Forklift"), Description("Turning speed on the spot (degrees/s)")]
+        [Auto] SimplePropertyValue<double> TurnSpeed;
+
+        [DefaultValue(0.3), Category("Forklift"), Description("Fork lift speed (m/s)")]
+        [Auto] SimplePropertyValue<double> LiftSpeed;
+
+        [DefaultValue(1.5), Category("Forklift"), Description("Distance from a station at which the forklift turns (m)")]
+        [Auto] SimplePropertyValue<double> Standoff;
+
+        [DefaultValue(0), Category("Forklift"), Description("Boxes moved since reset")]
+        [Auto] SimplePropertyValue<int> BoxesMoved;
+
+        [DefaultValue(""), Category("Forklift"), Description("What the forklift is doing")]
+        [Auto] SimplePropertyValue<string> Status;
+
+        const float BoxRestFromEnd = 0.34f;   // box centre from the belt end when it rests at the stop blade
+        const float PickZoneLength = 1.0f;    // how far back from the belt end to look for the front box
+        const float PickMaxFromEnd = 0.45f;   // front box must be this close to the end (it is resting)
+        const float DropOffset = 0.35f;       // box centre from the belt start when it is set down
+        const float DropZoneLength = 0.9f;    // belt start must be free of boxes over this length
+        const float ZoneHalfWidth = 0.35f;
+        const float BoxHalfHeight = 0.2f;     // Cardboard Box is 0.4 m
+        const float Clearance = 0.03f;        // fork top below the belt when sliding under a box
+        const float LiftUp = 0.10f;           // box carried this high above the belt
+        const float TurnStep = 0.05f;         // seconds per turning animation step
+
+        class Station {
+            public Vector3 Load;      // box centre on the belt (y ignored)
+            public Vector3 Facing;    // direction the forks point while at the station
+            public Vector3 Stop;      // truck origin with the forks under the box
+            public Vector3 Approach;  // truck origin where it turns before driving in
+        }
+
+        Visual Truck() { return document.FindVisual(ForkliftName.Value); }
+        static Visual ForkBase(Visual t)  { return t == null ? null : t.FindChild("ForkLHD"); }
+        static Visual Lift(Visual t)      { return t == null ? null : t.FindChild("LiftV"); }
+        static Visual LoadPlace(Visual t) { return t == null ? null : t.FindChild("LoadPlaceV"); }
+
+        // ---- geometry helpers (horizontal plane) ----
+        static Vector3 Flat(Vector3 v) { return new Vector3(v.X, 0f, v.Z); }
+        static float Len(Vector3 v) { return (float)Math.Sqrt(v.X * v.X + v.Z * v.Z); }
+        static Vector3 Unit(Vector3 v) { float l = Len(v); return l < 1e-6f ? new Vector3(1f, 0f, 0f) : new Vector3(v.X / l, 0f, v.Z / l); }
+        static float Dot(Vector3 a, Vector3 b) { return a.X * b.X + a.Z * b.Z; }
+        static Vector3 Neg(Vector3 v) { return new Vector3(-v.X, -v.Y, -v.Z); }
+        // Yaw (degrees) that points the truck's local +X (the forks) along f. Checked in the model:
+        // yaw 90 points the forks to -Z.
+        static float YawOf(Vector3 f) { return (float)(Math.Atan2(-f.Z, f.X) * 180.0 / Math.PI); }
+        static float Wrap(float a) { while (a > 180f) a -= 360f; while (a < -180f) a += 360f; return a; }
+
+        static Vector3 BeltDir(Visual conv) { return Unit(conv.TransformToWorldNormal(new Vector3(1f, 0f, 0f))); }
+        static float BeltLength(Visual conv) { return Convert.ToSingle(conv.GetProperty("Length")); }
+
+        // Horizontal distance from the truck origin to the load place on the forks.
+        static float Reach(Visual truck, Visual loadPlace) { return truck.TransformFromWorld(loadPlace.WorldLocation).X; }
+
+        Station PickStation(Visual conv, float reach, Visual box, float truckY) {
+            var dir = BeltDir(conv);
+            var start = conv.WorldLocation;
+            var end = start + dir * BeltLength(conv);
+            var s = new Station();
+            s.Load = box != null ? box.WorldLocation : end - dir * BoxRestFromEnd;
+            s.Facing = Neg(dir);                               // forks point back up the belt
+            s.Stop = Flat(s.Load) - s.Facing * reach + new Vector3(0f, truckY, 0f);
+            s.Approach = s.Stop - s.Facing * (float)Standoff.Value;
+            return s;
+        }
+
+        Station DropStation(Visual conv, float reach, float truckY) {
+            var dir = BeltDir(conv);
+            var s = new Station();
+            s.Load = conv.WorldLocation + dir * DropOffset;
+            s.Facing = dir;                                    // forks point along the belt
+            s.Stop = Flat(s.Load) - s.Facing * reach + new Vector3(0f, truckY, 0f);
+            s.Approach = s.Stop - s.Facing * (float)Standoff.Value;
+            return s;
+        }
+
+        // Axis-aligned box around a stretch of belt from 'from' along dir for 'length' metres.
+        static BBox BeltZone(Visual conv, Vector3 from, Vector3 dir, float length) {
+            var to = from + dir * length;
+            var lat = new Vector3(-dir.Z, 0f, dir.X) * ZoneHalfWidth;
+            float y0 = conv.WorldLocation.Y + 0.02f, y1 = conv.WorldLocation.Y + 0.8f;
+            var pts = new List<Vector3>();
+            foreach (var p in new[] { from + lat, from - lat, to + lat, to - lat }) {
+                pts.Add(new Vector3(p.X, y0, p.Z));
+                pts.Add(new Vector3(p.X, y1, p.Z));
+            }
+            return BBox.FromPoints(pts.ToArray());
+        }
+
+        // The front box resting at the end of the pick conveyor, or null.
+        Visual BoxAtEnd(Visual conv) {
+            var dir = BeltDir(conv);
+            var start = conv.WorldLocation;
+            float len = BeltLength(conv);
+            var zone = BeltZone(conv, start + dir * (len - PickZoneLength), dir, PickZoneLength);
+            Visual front = null;
+            float best = float.MinValue;
+            foreach (Visual load in document.FindLoads(zone)) {
+                if (load == null || !load.PhysicsEnabled) continue;
+                float along = Dot(load.WorldLocation - start, dir);
+                if (along > best) { best = along; front = load; }
+            }
+            if (front == null || best < len - PickMaxFromEnd) return null;
+            return front;
+        }
+
+        // True when the start of the drop conveyor is free.
+        bool DropZoneClear(Visual conv) {
+            var zone = BeltZone(conv, conv.WorldLocation, BeltDir(conv), DropZoneLength);
+            foreach (Visual load in document.FindLoads(zone)) {
+                if (load != null) return false;
+            }
+            return true;
+        }
+
+        [Auto] void OnReset(Visual sender) {
+            BoxesMoved.Value = 0;
+            Status.Value = "Reset";
+            var truck = Truck();
+            if (truck == null) return;
+            truck.CancelAnimators();
+            var lift = Lift(truck);
+            if (lift != null) lift.CancelAnimators();
+            var conv = document.FindVisual(PickConveyor.Value);
+            var loadPlace = LoadPlace(truck);
+            if (conv == null || loadPlace == null) return;
+            // Park at the pick station's turning point, facing the pick conveyor.
+            var s = PickStation(conv, Reach(truck, loadPlace), null, truck.WorldLocation.Y);
+            truck.WorldLocation = s.Approach;
+            truck.WorldRotationDegrees = new Vector3(0f, YawOf(s.Facing), 0f);
+        }
+
+        [Auto] IEnumerable OnInitialize(Visual sender) {
+            var truck = Truck();
+            var forkBase = ForkBase(truck);
+            var lift = Lift(truck);
+            var loadPlace = LoadPlace(truck);
+            if (truck == null || forkBase == null || lift == null || loadPlace == null) {
+                Status.Value = "Forklift '" + ForkliftName.Value + "' (with ForkLHD/LiftV/LoadPlaceV) not found"; yield break;
+            }
+            var pickConv = document.FindVisual(PickConveyor.Value);
+            var dropConv = document.FindVisual(DropConveyor.Value);
+            if (pickConv == null) { Status.Value = "Conveyor '" + PickConveyor.Value + "' not found"; yield break; }
+            if (dropConv == null) { Status.Value = "Conveyor '" + DropConveyor.Value + "' not found"; yield break; }
+
+            float truckY = truck.WorldLocation.Y;
+            float reach = Reach(truck, loadPlace);
+            float forkTopOffset = loadPlace.WorldLocation.Y - lift.WorldLocation.Y;   // fork top relative to the lift origin
+            float pickTop = pickConv.WorldLocation.Y;
+            float dropTop = dropConv.WorldLocation.Y;
+
+            while (true) {
+                // --- Wait for a box at the end of the pick conveyor ---
+                Visual box = BoxAtEnd(pickConv);
+                if (box == null) {
+                    var home = PickStation(pickConv, reach, null, truckY);
+                    if (Len(home.Approach - truck.WorldLocation) > 0.01f) {
+                        Status.Value = "Returning to " + PickConveyor.Value;
+                        foreach (var w in GoTo(truck, home)) yield return w;
+                        continue;
+                    }
+                    Status.Value = "Waiting for a box on " + PickConveyor.Value;
+                    yield return Wait.ForSeconds(0.5);
+                    continue;
+                }
+
+                // --- Pick ---
+                var pick = PickStation(pickConv, reach, box, truckY);
+                Status.Value = "Driving to " + box.Name + " on " + PickConveyor.Value;
+                foreach (var w in GoTo(truck, pick)) yield return w;
+                foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, pickTop - Clearance)) yield return w;
+                Status.Value = "Picking " + box.Name;
+                foreach (var w in Drive(truck, pick.Stop, DockingSpeed.Value)) yield return w;
+                box.PhysicsEnabled = false;
+                foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, pickTop)) yield return w;
+                box.Reparent(loadPlace);
+                foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, Math.Max(pickTop, dropTop) + LiftUp)) yield return w;
+                foreach (var w in Drive(truck, pick.Approach, DockingSpeed.Value)) yield return w;
+
+                // --- Carry and drop ---
+                var drop = DropStation(dropConv, reach, truckY);
+                Status.Value = "Carrying " + box.Name + " to " + DropConveyor.Value;
+                foreach (var w in GoTo(truck, drop)) yield return w;
+                while (!DropZoneClear(dropConv)) {
+                    Status.Value = "Waiting for space on " + DropConveyor.Value;
+                    yield return Wait.ForSeconds(0.5);
+                }
+                Status.Value = "Dropping " + box.Name + " on " + DropConveyor.Value;
+                foreach (var w in Drive(truck, drop.Stop, DockingSpeed.Value)) yield return w;
+                box.Reparent(document.Scene);
+                double tBox = box.MoveTo(new Vector3(drop.Load.X, dropTop + BoxHalfHeight, drop.Load.Z), 0.2);
+                double tLift = StartForkTop(forkBase, lift, forkTopOffset, dropTop - Clearance);
+                yield return Wait.ForSeconds(Math.Max(Math.Max(tBox, tLift), 0.01));
+                box.PhysicsEnabled = true;     // the belt takes it from here
+                foreach (var w in Drive(truck, drop.Approach, DockingSpeed.Value)) yield return w;
+                BoxesMoved.Value = BoxesMoved.Value + 1;
+            }
+        }
+
+        // Drive (turning on the spot first) to the station's turning point, then face the station.
+        IEnumerable GoTo(Visual truck, Station s) {
+            var d = Flat(s.Approach - truck.WorldLocation);
+            if (Len(d) > 0.01f) {
+                foreach (var w in TurnTo(truck, YawOf(d))) yield return w;
+                foreach (var w in Drive(truck, s.Approach, TravelSpeed.Value)) yield return w;
+            }
+            foreach (var w in TurnTo(truck, YawOf(s.Facing))) yield return w;
+        }
+
+        // Straight move (forwards or backwards) to p, keeping the heading.
+        IEnumerable Drive(Visual truck, Vector3 p, double speed) {
+            var target = new Vector3(p.X, truck.WorldLocation.Y, p.Z);
+            if (Len(target - truck.WorldLocation) < 0.001f) yield break;
+            double t = truck.MoveTo(target, speed, Acceleration.Value, Acceleration.Value);
+            yield return Wait.ForSeconds(Math.Max(t, 0.01));
+        }
+
+        // Turn on the spot to yaw (degrees), the short way round.
+        IEnumerable TurnTo(Visual truck, float yaw) {
+            float start = YawOf(truck.TransformToWorldNormal(new Vector3(1f, 0f, 0f)));
+            float diff = Wrap(yaw - start);
+            if (Math.Abs(diff) < 0.5f) { truck.WorldRotationDegrees = new Vector3(0f, yaw, 0f); yield break; }
+            double turnSpeed = Math.Max(TurnSpeed.Value, 1.0);
+            int steps = (int)Math.Ceiling(Math.Abs(diff) / (turnSpeed * TurnStep));
+            for (int i = 1; i <= steps; i++) {
+                truck.WorldRotationDegrees = new Vector3(0f, start + diff * i / steps, 0f);
+                yield return Wait.ForSeconds(TurnStep);
+            }
+        }
+
+        // Start moving the forks so the fork top ends at forkTopY (world). Returns the move time.
+        double StartForkTop(Visual forkBase, Visual lift, float forkTopOffset, float forkTopY) {
+            var cur = forkBase.TransformFromWorld(lift.WorldLocation);
+            var p = lift.WorldLocation;
+            var target = forkBase.TransformFromWorld(new Vector3(p.X, forkTopY - forkTopOffset, p.Z));
+            float dy = Math.Abs(target.Y - cur.Y);
+            if (dy < 0.0005f) return 0;
+            lift.MoveTo(forkBase, new Vector3(cur.X, target.Y, cur.Z), LiftSpeed.Value);
+            return dy / LiftSpeed.Value;
+        }
+
+        IEnumerable ForkTopTo(Visual forkBase, Visual lift, float forkTopOffset, float forkTopY) {
+            double t = StartForkTop(forkBase, lift, forkTopOffset, forkTopY);
+            if (t > 0) yield return Wait.ForSeconds(t);
+        }
+    }
+}
