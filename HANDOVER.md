@@ -6,8 +6,8 @@ Short "where are we, what's next" page. The full description of the model (layou
 
 ## Current state
 
-- **Working with forklifts.** Box creator at truck door 2 → `DockQueue` → **Forklift 1** → `InQueue` → scripted crane → rack → crane → `OutQueue` → **Forklift 2** → `MachineQueue` → machine that holds each box for `ProcessTime` (20 s) and then deletes it. A 300 s test at 20× lost no boxes (numbers in the README status box).
-- **Bottleneck:** each forklift needs about 33 s per box, the creator makes one every 20 s, so `DockQueue` fills and the creator pauses. See next step 1.
+- **New layout (2026-12-22):** truck inbound bay → `InQueue` into the warehouse → scripted crane → rack → crane → `OutQueue` → **Forklift 2** through the door and corridor → two identical production lines (`MachineQueue`/`Machine`, `MachineQueue2`/`Machine2`), each holding a box `ProcessTime` (20 s) and deleting it. 300 s test at 20×: crane stored 15 / retrieved 12, forklift moved 4, 2 boxes processed per line, no errors. Layout and coordinates are in the README.
+- **Bottleneck:** the one forklift needs about 70 s per box, the creator makes one every 20 s, so boxes queue on `OutQueue`. See next step 1.
 - **Save the model.** The forklift changes were made over the MCP, which can't save: press **Ctrl+S** in Emulate3D, then commit.
 - The repo copies of the scripts, [CraneController.cs](scripts/Playground/CraneController.cs), [MachineController.cs](scripts/Playground/MachineController.cs) and [ForkliftController.cs](scripts/Playground/ForkliftController.cs), are the versions sent to the model.
 
@@ -19,23 +19,28 @@ Short "where are we, what's next" page. The full description of the model (layou
 | Box creator + infeed | Library Cardboard Box Creator on a Transport Belt; boxes queue at the conveyor's own stop blade | Process flow, Design decisions |
 | Crane warehouse | E3D ASRS Crane used as a 3D model only, moved by the `CraneController` script; 15-cell rack made of basic boxes | The crane script |
 | Script host standard | Every script sits on an orange rounded "FlowControl-style" plate on layer `_E3D_Scripts` (`CraneLogic`, `MachineLogic`) | Layout table; rule in [SKILL.md](.claude/skills/emulate3d-modelling/SKILL.md) § 5b |
-| Factory building | 22 × 12 m hall: Production / Warehouse / Truck dock rooms, yard outside, yellow zone lines | Factory building |
+| Factory building | Rebuilt 2026-12-22 from a sketch: warehouse, truck inbound bay, blue and green corridors, production hall; 1.2 m walls | Factory building |
 | Machine | Crane also retrieves (oldest first) onto an outfeed into a black `Machine` | Process flow, Layout |
 | **Warehouse turned (2026-12-22)** | Infeed now comes from staging area 1 in the dock (6 m, through a new 2 m opening in the dock wall). Crane aisle at x 2; rack stays in the warehouse on the production side of the aisle. Crane picks (+X) and drops (−X) at the same spot, z 0. Outfeed 8 m to the machine, which moved to z 0 | Layout, The crane script |
 | **Machine processing time (2026-12-22)** | `ProcessTime` property on `MachineLogic` (default 20 s); Controlled Load Deleter + outfeed stop blade inside the machine | The machine script |
 | **Flow balanced (2026-12-22)** | `BoxCreator` → `ReleaseRate` 20 s | Process flow |
 | **Forklifts (2026-12-22)** | Long infeed/outfeed replaced by short queue conveyors (`DockQueue`, `InQueue`, `OutQueue`, `MachineQueue`) and two **AGV E3D Forklift** models moved by the `ForkliftController` script (one per area). The script reads the conveyors' positions at run start, so moving a conveyor needs no script change. Machine moved to (−9, 0.8, 3). The other 12 vehicle showroom models were deleted | The forklift script, Layout |
+| **New layout (2026-12-22)** | Whole factory rebuilt; truck inbound feeds the warehouse directly, one forklift (`Forklift2`) serves two production lines in turn. Crane script now works in a movable frame (`Origin`, `DirX`, `DirZ`); forklift script got `Waypoints` and a comma list of drop conveyors. `Forklift1`, `DockQueue`, `ForkliftDockLogic` are unused | Layout, The forklift script |
+| **Processed boxes (2026-12-22)** | Each machine now hands the box (turned green) to a 3 m outfeed belt (`MachineOutfeed`, `MachineOutfeed2`) ending in a plain Load Deleter, instead of deleting it. `MachineController` got the `OutfeedName` property (empty = old delete behaviour). 300 s test: 2 boxes processed and 2 deleted per line; green box seen on the belt | Process flow, Layout |
+| **Palletizers (2026-12-22)** | Robot arm + pallet at the end of each outfeed (`Palletizer1/2`, `Pallet1/2`, hosts `PalletizerLogic/2`). 2×2×3 = 12 boxes per pallet. Own arm solver (the library IK fails on this robot). 700 s test: 5 boxes processed and 5 stacked per line, none lost. Full pallet is not moved yet | Process flow, Palletizer script |
 
 ## Next steps
 
+0. **Pallet AGV to the warehouse** (in progress): a new AGV takes each full pallet to the warehouse, and a fresh empty pallet replaces it. Open: where in the warehouse the pallets go, and whether it is a new forklift or `Forklift2` with a new job.
+
 In rough priority order. Items marked **(decide)** need a decision from you before building.
 
-1. **Forklift throughput** **(decide)**: about 33 s per box against 20 s from the creator. Options: raise `TravelSpeed` / `DockingSpeed` / `TurnSpeed` / `LiftSpeed` on the two forklift hosts, shorten the drive by moving conveyors closer, or slow the creator down.
-2. **Rearrange the factory layout.** This was the reason for the forklifts: conveyors can now be moved freely, the forklifts follow on the next reset. After moving or resizing a conveyor, move its `StopBlade1` back to the belt end.
-3. **Truck dock for 1–2 trucks** **(decide: truck model)**
-   - Decided: trucks **deliver** boxes first (they replace the box creator at door 2); later they will also **collect** boxes.
+1. **Forklift throughput** **(decide)**: about 70 s per box against 20 s from the creator. Options: raise the speed properties on `ForkliftProdLogic`, shorten the route, slow the creator, or add a second forklift (needs a box-claim mechanism).
+2. **Clean up unused items** (ask first): `DockQueue`, `Forklift1`, `ForkliftDockLogic`, `MachineDeleter_Old`, `MachineDeleter_Old2`; old names like `Wall_WhDock_*` / `Line_Staging*` could be renamed.
+3. **Truck inbound for 1–2 trucks** **(decide: truck model)**
+   - Decided: trucks **deliver** boxes first (they replace the box creator in the inbound bay); later they will also **collect** boxes.
    - Still open: a simple truck made of boxes (cab + trailer), or a truck model you supply. No truck exists in the loaded catalogs.
-   - For "collect" later: a second forklift job (rack outfeed → dock queue) with the same script and a new host.
+   - For "collect" later: a second forklift job (rack outfeed → truck bay queue) with the same script and a new host.
 4. **Walls.** They are 1.2 m high for now so you can see inside; the README says how to go back to 4 m.
 5. **Later ideas.** PLC/IO signals, scripted NUnit tests, a second rack. Listed in the README under "Ideas / next steps".
 

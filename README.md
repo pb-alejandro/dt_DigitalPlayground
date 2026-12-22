@@ -1,106 +1,113 @@
-# Digital Playground: truck dock → forklift → crane warehouse → forklift → machine
+# Digital Playground: truck inbound → crane warehouse → forklift → two production lines
 
-A small Emulate3D 2026 playground, built step by step with Claude Code through the Emulate3D MCP server. Boxes arrive at the truck dock, a forklift brings them to the warehouse, a stacker crane stores them in a small rack and takes them out again, a second forklift brings them into production, and a black-box machine processes each box for a set time and then consumes it.
+A small Emulate3D 2026 playground, built step by step with Claude Code through the Emulate3D MCP server. Boxes arrive at the truck inbound bay and go straight into the warehouse, where a stacker crane stores them in a small rack and takes them out again. A forklift then brings them through a corridor to two identical production lines, where a black-box machine processes each box for a set time and then consumes it.
 
 Everything is a standard catalog item except three small C# scripts: `CraneController` (moves the crane), `ForkliftController` (moves the forklifts, one script host per forklift) and `MachineController` (the machine's processing time). The crane and forklifts come from the Vehicles library but are used as 3D models only, moved by our scripts (the library's own vehicle control never worked here).
 
-![The playground in Emulate3D: truck dock with Forklift 1 (front left), crane and rack in the warehouse (middle), Forklift 2 and the black machine in production (right)](docs/images/playground-forklifts.png)
+![The playground in Emulate3D: warehouse with crane and rack, truck inbound bay, and the production hall with two lines](docs/images/playground-forklifts.png)
 
-*The model on 2026-12-22. Emulate3D's default view is mirrored, so the truck dock (+X) is on the left.*
+*The model on 2026-12-22 (new layout): the warehouse with the crane and rack is top right of the picture, the truck inbound bay (asphalt) next to it, and the production hall with its two lines is below. The view is Emulate3D's default and is mirrored.*
 
 **Picking this up?** Start with [HANDOVER.md](HANDOVER.md): current state, what's done, next steps and open decisions.
 
-> **Status (2026-12-22): working with forklifts.** In a 300 s test run at 20× speed Forklift 1 moved 9 boxes, the crane stored and retrieved 8, Forklift 2 moved 7 and the machine processed 7. Every box was accounted for: 7 deleted, 1 on Forklift 2, 1 on the crane, 5 queued on `DockQueue`. No box was lost. The forklifts are now the bottleneck: about 33 s per box, against one new box every 20 s, so `DockQueue` fills and the creator pauses.
+> **Status (2026-12-22): new factory layout, working.** The factory was rebuilt from a sketch (truck inbound, warehouse, two corridors, production hall with two identical lines). In a 300 s test run at 20× speed the crane stored 15 boxes and retrieved 12, Forklift 2 moved 4 and each production line processed 2. No box was lost and the log is clean. **One forklift is the bottleneck:** it needs about 70 s per box now (longer drives), against one new box every 20 s, so boxes queue on `OutQueue`.
 
 ---
 
 ## Process flow
 
 ```
-Truck dock                      Warehouse                        Production
-BoxCreator ▶ DockQueue ─FL1─▶ InQueue ▶ Crane ▶ StorageRack (5 bays × 3 levels)
-                                          │
-                                          └──▶ OutQueue ─FL2─▶ MachineQueue ▶ Machine (ProcessTime, then deletes)
-                                               (oldest box first)
+Truck inbound            Warehouse                                     Production (2 identical lines)
+BoxCreator ▶ InQueue ▶ Crane ▶ StorageRack (5 bays × 3 levels)
+                         │                                         ┌▶ MachineQueue  ▶ Machine
+                         └▶ OutQueue ─ Forklift 2 (via the door) ──┤
+                                                                   └▶ MachineQueue2 ▶ Machine2
 ```
 
-1. **BoxCreator** (Cardboard Box Creator) stands in for a truck unloading at door 2. It puts a 0.4 m box on the start of `DockQueue` every `ReleaseRate` seconds (20 s), and pauses while the belt in front of it is full.
-2. **DockQueue** (Transport Belt Conveyor, 2.5 m) starts in the yard, comes in through truck door 2 and holds the boxes at its stop blade.
-3. **Forklift 1** (`ForkliftController` on `ForkliftDockLogic`) works in the truck dock: it takes the front box off the end of `DockQueue` and sets it on the start of `InQueue`.
-4. **InQueue** (2.5 m) runs through the dock wall opening to the crane's pick-up point; boxes queue at its stop blade.
-5. **Crane** (`CraneController` script) does two jobs:
+1. **BoxCreator** (Cardboard Box Creator) stands in for a truck unloading in the truck inbound bay. It puts a 0.4 m box on the start of `InQueue` every `ReleaseRate` seconds (20 s), and pauses while the belt in front of it is full.
+2. **InQueue** (Transport Belt Conveyor, 4.5 m) starts in the truck bay, goes through the wall opening into the warehouse and ends at the crane pick-up point; boxes queue at its stop blade.
+3. **Crane** (`CraneController` script) does two jobs:
    - **Store:** takes the front box off `InQueue` and puts it in the first free rack cell (bottom level first, nearest bay first).
    - **Retrieve:** takes the oldest box out of the rack (first in, first out) and sets it on `OutQueue`, when its start is clear.
    - When both are possible it alternates. If the rack is full it only retrieves; if the rack is empty it only stores.
-6. **StorageRack** holds up to 15 boxes. It stays in the warehouse, on the production side of the crane aisle.
-7. **OutQueue** (4 m) runs from the crane through the production wall; boxes queue at its stop blade.
-8. **Forklift 2** (`ForkliftController` on `ForkliftProdLogic`) works in production: `OutQueue` → `MachineQueue`.
-9. **MachineQueue** (3 m) runs into the machine; its stop blade holds the box inside the machine.
-10. **Machine** (black box, `MachineController` script on `MachineLogic`) holds each box for `ProcessTime` seconds (20 s), then a library **Controlled Load Deleter** inside it deletes the box (`MachineDeleter` → `LoadsDeleted`, `MachineLogic` → `BoxesProcessed`).
+4. **StorageRack** holds up to 15 boxes. It stays in the warehouse (production is the clean, controlled area).
+5. **OutQueue** (4 m) takes the boxes to the warehouse side where Forklift 2 waits; boxes queue at its stop blade.
+6. **Forklift 2** (`ForkliftController` on `ForkliftProdLogic`) takes the front box, drives through the warehouse door into the corridor and on to the two production lines, serving them in turn (`MachineQueue`, `MachineQueue2`), and skips a line whose belt start is full.
+7. **MachineQueue / MachineQueue2** (4 m) run into the machines; the stop blade holds the box inside the machine.
+8. **Machine / Machine2** (black boxes, `MachineController` on `MachineLogic` / `MachineLogic2`) hold each box for `ProcessTime` seconds (20 s). Then the box is turned **green** ("processed") and set onto the start of the outfeed belt (`OutfeedName`); if that spot is occupied, it waits in the machine.
+9. **MachineOutfeed / MachineOutfeed2** (3 m belts leaving the far side of each machine, flowing +Z) carry the green boxes to their end, where the stop blade holds them for the palletizer.
+10. **Palletizer1 / Palletizer2** (E3D 6-Axis Articulated robots, `PalletizerController` on `PalletizerLogic` / `PalletizerLogic2`) pick the front green box and stack it on `Pallet1` / `Pallet2` (1.2 × 0.8 m): 2 × 2 boxes per layer, 3 layers = 12 boxes. Boxes become children of the pallet. When the pallet is full the palletizer waits (`Status` "Pallet full"); moving the full pallet to the warehouse with an AGV is the next step.
 
----
+**Palletizer script:** [scripts/Playground/PalletizerController.cs](scripts/Playground/PalletizerController.cs). `MoveIKImmediate` does not work on this robot (it expects a physics object), so the script solves the arm itself: yaw `J1`, shoulder `J2`, elbow `J3`, and `J5` keeps the tool pointing down, set as joint `RotationDegrees` (link lengths 1.39 m, 1.76 m, wrist 0.28 m; signs measured on the robot). The carried box is moved with the tool point. Settings on the host: `RobotName`, `PickConveyor`, `PalletName`, `BoxesX`, `BoxesZ`, `Layers`, `ToolSpeed`, `ToolDrop`. Counters: `BoxesOnPallet`, `PalletsDone`. On reset the pallet is emptied (boxes left from the last run are deleted).
 
-## Layout
+**Positions:** robot 1 at (−4.0, 0, 13.6), pallet 1 at (−6.3, 0.072, 13.5); robot 2 at (−14.3, 0, 13.6), pallet 2 at (−16.6, 0.072, 13.5); hosts at (−5.7 / −16, 0.005, 14.6). The pallets have `DeleteOnReset = false`, `Kinematic = true`, and stay where they are on reset. The outfeed end deleters are switched off (`Out*_Deleter`), the stop blades are up.
 
-World coordinates in metres; Y is up. Seen from above:
+### Layout
+
+Planned from a sketch (black = truck inbound, red = warehouse, green and blue = corridors, orange = production with 2 lines). Seen in Emulate3D's default view, which is mirrored (+X is left, +Z is down on the screen):
 
 ```
-        z
-  4.5   │                                                             FL1 ◀─ DockQueue ◀ BoxCreator (door 2)
-        │        StorageRack (x 0.9 → 1.5, shelves at 0.83 / 1.43 / 2.03 m)       x 8.5 → 11
-  3     │ Machine ◀ MachineQueue ◀─ FL2   ┌─────────┐  bay 1..5  z = 1.5 .. 3.9
-        │ x −9.75…−8.25  x −6 → −9        │  Rack   │            aisle x = 2
-        │                                  └─────────┘
-    0   │       FL2 ─▶ OutQueue ◀── [drop]  Crane home  [pick-up] ◀── InQueue ◀── FL1
-        │              x −2.6 ← 1.4                                   x 2.6 ← 5.1
-        └──────────────────────────────────────────────────────────────────────────────▶ x
+ z=-11 ┌───────────────────────┐ ┌──────┐
+       │  WAREHOUSE            │ │TRUCK │   (x 6 → -5 / x -5 → -9)
+       │  rack, crane          │▶│INBOUND│  InQueue comes through the wall at z -5.4
+       │  OutQueue  FL2        │ │      │
+ z=-3  └───────┐ door ┌────────┴─┴──────┴──────────────────────┐
+               │ (x 0..3)       BLUE corridor  (z -3 → 0)      │
+       GREEN   │               ───────────────────────────────│
+       corridor│   ┌ line 1 ┐                  ┌ line 2 ┐      │
+       (x 0→3) │   │MachineQ│                  │MachineQ2│     │
+               │   │ Machine│   PRODUCTION     │ Machine2│     │
+ z=15          └──────────────────────────────────────────────┘
+              x=3                                            x=-23
 ```
 
-The crane picks up and drops off at the same aisle position (z 0): it reaches +X for `InQueue`, −X for the rack and `OutQueue`. All conveyors run in −X (yaw 180) at belt height 0.83 m, and every queue conveyor has its own `StopBlade1` moved to the belt end (x = end + 0.14) with `InitialBladeState = Up` (a resized belt leaves its stop blade where it was, so move it after any length change).
+| Area | Extent (x, z) | Notes |
+|---|---|---|
+| Warehouse | x −5 → 6, z −11 → −3 | crane aisle at x −3.5; rack x −3.0 → −2.4; floor `Floor_Warehouse`; door in the bottom wall at x 0 → 3 for the forklift |
+| Truck inbound | x −9 → −5, z −11 → −3 | open at the top (z −11); asphalt strip `Floor_Yard` (x −9 → −5, z −27 → −3) so trucks can drive up; `Line_Staging1` outlines the bay |
+| Green corridor | x 0 → 3, z −3 → 15 | left of production; `Line_CorridorGreen` |
+| Blue corridor | x −23 → 0, z −3 → 0 | above production; `Line_CorridorBlue` |
+| Production | x −23 → 3, z −3 → 15 | `Floor_Hall`; line 1 at x −5.7, line 2 at x −16, each in its own yellow zone (`Line_MachineArea`, `Line_Staging2`, 4.7 × 7.5 m, z 3.5 → 11) |
+
+All conveyors are at belt height 0.83 m. Each queue conveyor has its own `StopBlade1`, moved to the belt end (end − 0.14 m) with `InitialBladeState = Up` (a resized belt leaves its stop blade where it was, so move it after any length change).
 
 | Object | Catalog item | Position / settings |
 |---|---|---|
-| `DockQueue` | SmartConveyors / Transport Belt Conveyor | from (11, 0.83, 4.5) in the yard, through truck door 2, to x 8.5; `Length = 2.5` |
-| `BoxCreator` | Loads / Cardboard Box Creator | child of `DockQueue`, at x 10.7; `ReleaseRate = 20` |
-| `InQueue` | SmartConveyors / Transport Belt Conveyor | from (5.1, 0.83, 0) through the dock wall opening to x 2.6 (crane pick-up); `Length = 2.5`; the crane switches its `ReleaseEnabled` off |
-| `Crane` | Vehicles / E3D ASRS Crane | (2, 0.045, 0), yaw 90; used as a 3D model only, moved by the script |
-| `StorageRack` | _e3d_Basics / BoxVisual | at (1.2, 0.01, 2.7): floor plate with `Shelf1`–`Shelf3` and `Post1`–`Post4` as children; physics off |
-| `OutQueue` | SmartConveyors / Transport Belt Conveyor | from (1.4, 0.83, 0) (crane drop point) through the production wall to x −2.6; `Length = 4` |
-| `MachineQueue` | SmartConveyors / Transport Belt Conveyor | from (−6, 0.83, 3) to x −9, into the machine; `Length = 3` |
-| `Forklift1`, `Forklift2` | Vehicles / AGV E3D Forklift | used as 3D models only, moved by `ForkliftController`; `AttachToConveyor = false`, `InitialPositionOnReset = false` (the script parks them on reset). Parts the script uses: `ForkLHD` (fork carriage base), `LiftV` (moves up/down), `LoadPlaceV` (where the box sits, 1.45 m in front of the truck origin) |
-| `Machine` | _e3d_Basics / BoxVisual | black box 1.5 × 1.6 × 1.5 m at (−9, 0.8, 3), physics off; `MachineQueue` ends inside it |
-| `MachineDeleter` | Loads / Controlled Load Deleter | child of `Machine`, at (−8.85, 0.93, 3) on the belt end (attached to `MachineQueue`); deletes when `DeleteLoads` goes true; `LoadsDeleted` counts consumed boxes |
-| `ForkliftDockLogic`, `ForkliftProdLogic` | _e3d_Basics / BoxVisual | (6.75, 0.005, −3.2) and (−5.5, 0.005, −3.2): script host plates "Forklift Dock" / "Forklift Production", each holding a `ForkliftController` and its settings |
-| `MachineDeleter_Old` | Loads / Load Deleter | the previous deleter, switched off (`LoadDeleterEnabled = false`); can be deleted |
-| `MachineLogic` | _e3d_Basics / BoxVisual | (−8.25, 0.005, −3.2), script host plate "Machine Controller" (same standard as `CraneLogic`); holds the `MachineController` script and its settings |
-| `CraneLogic` | _e3d_Basics / BoxVisual | (−3, 0.005, −2); holds the `CraneController` script and its settings. The box itself is hidden (`Visible = false`); what you see is its child `Plate`, a rounded orange BoxTube (1.35 × 0.01 × 0.35 m, top cap on, styled like a FlowControl block) with `Icon` (white rounded square, placeholder for a real icon) on the −X end and `Label` (text "Crane Controller") beside it. Host and children are on layer `_E3D_Scripts` (script host standard, see `.claude/skills/emulate3d-modelling/SKILL.md` § 5b). Click the plate to select `CraneLogic` |
+| `BoxCreator` | Loads / Cardboard Box Creator | child of `InQueue`, at (−8.3, 0.93, −5.4); `ReleaseRate = 20` |
+| `InQueue` | SmartConveyors / Transport Belt Conveyor | from (−8.6, 0.83, −5.4), runs in +X, `Length = 4.5`, ends at x −4.1 (crane pick-up); the crane switches its `ReleaseEnabled` off |
+| `Crane` | Vehicles / E3D ASRS Crane | home (−3.5, 0.045, −5.4); used as a 3D model only, moved by the script |
+| `StorageRack` | _e3d_Basics / BoxVisual | at (−2.7, 0.01, −8.1), turned 180°: floor plate with `Shelf1`–`Shelf3` and `Post1`–`Post4` as children; physics off |
+| `OutQueue` | SmartConveyors / Transport Belt Conveyor | from (−2.9, 0.83, −5.4), runs in +X, `Length = 4`, ends at x 1.1 |
+| `Forklift1` | Vehicles / AGV E3D Forklift | **not used any more** (old dock forklift; waiting to be deleted) |
+| `Forklift2` | Vehicles / AGV E3D Forklift | used as a 3D model only, moved by `ForkliftController`; `AttachToConveyor = false`, `InitialPositionOnReset = false` (the script parks it at (3.7, 0, −5.4) facing −X). Parts the script uses: `ForkLHD`, `LiftV`, `LoadPlaceV` (1.45 m in front of the truck origin) |
+| `MachineQueue`, `MachineQueue2` | SmartConveyors / Transport Belt Conveyor | from (−5.7, 0.83, 4.2) and (−16, 0.83, 4.2), run in +Z (yaw 270), `Length = 4` |
+| `Machine`, `Machine2` | _e3d_Basics / BoxVisual | black boxes 1.5 × 1.6 × 1.5 m at (−5.7, 0.8, 8.2) and (−16, 0.8, 8.2), physics off |
+| `MachineDeleter`, `MachineDeleter2` | Loads / Controlled Load Deleter | children of the machine queues, at the belt end (z 8.05); used as the "box is inside the machine" sensor (`IsBlocked`); if no outfeed is set they delete the box when `DeleteLoads` goes true |
+| `MachineOutfeed`, `MachineOutfeed2` | SmartConveyors / Transport Belt Conveyor | from (−5.7, 0.83, 8.95) and (−16, 0.83, 8.95), run in +Z, `Length = 3`, ending at z 11.95. Children renamed `Out1_*` / `Out2_*`: `Out1_Deleter` / `Out2_Deleter` (plain Load Deleter at z 11.8, enabled) remove the boxes; `Out*_StopBlade` is set Down and `Out*_UnusedDeleter` is disabled (leftovers of the copy) |
+| `MachineDeleter_Old`, `MachineDeleter_Old2` | Loads / Load Deleter | old plain deleters, switched off; can be deleted |
+| `CraneLogic` | _e3d_Basics / BoxVisual | (3.5, 0.005, −10.2), script host plate "Crane Controller" |
+| `ForkliftProdLogic` | _e3d_Basics / BoxVisual | (3.5, 0.005, −9.3), script host plate "Forklift Production"; `PickConveyor = OutQueue`, `DropConveyor = MachineQueue,MachineQueue2`, `Waypoints = 1.8,-4.3;1.5,-1.2` |
+| `ForkliftDockLogic` | _e3d_Basics / BoxVisual | **not used any more** (old dock forklift; waiting to be deleted), with the old `DockQueue` conveyor |
+| `MachineLogic`, `MachineLogic2` | _e3d_Basics / BoxVisual | (−5.7, 0.005, 13.5) and (−16, 0.005, 13.5): script host plates "Machine Controller"; `MachineLogic2` has `DeleterName = MachineDeleter2`; `OutfeedName = MachineOutfeed` / `MachineOutfeed2` |
+
+Script host plates are orange rounded plates on layer `_E3D_Scripts` (script host standard, see `.claude/skills/emulate3d-modelling/SKILL.md` § 5b). Click the plate to select the host.
 
 ### Factory building
 
-A simple hall with three rooms, built from plain boxes so it is easy to change. Every piece is a child of `Floor_Hall`, so moving `Floor_Hall` moves the whole building. Floors and walls have physics off; they are scenery only.
+Built from plain boxes so it is easy to change. Floors and walls have physics off; they are scenery only. Walls are white, 0.2 m thick, **1.2 m high for now** (a low cut-away so you can see in).
 
-```
- z=+8 ┌──────────────────────┬────────────┬──────────────┐
-      │                    door (3 m)   door (3 m)       │
-      │  ┌ machine area ┐    │  ┌──────┐  │  ┌ staging 2┐ FL1 ◀ DockQueue ◀ BoxCreator  YARD
-      │  │ Machine ◀ FL2 ◀ OutQueue ◀ crane ◀ InQueue ◀ FL1      door 2                  (asphalt,
-      │  └──────────────┘    │  └ rack ┘  │  └ staging 1┘      door 1                   trucks)
- z=-4 └──────────────────────┴────────────┴──────────────┘
-    x=-12      PRODUCTION   -1.5 WAREHOUSE +3.5  TRUCK DOCK  +10 ....... +26
-```
-(In Emulate3D's default view this is mirrored: +X points left.)
+| Piece | What it is |
+|---|---|
+| `Floor_Warehouse`, `Floor_Hall` | light grey concrete: warehouse (x −5 → 6, z −11 → −3) and production + corridors (x −23 → 3, z −3 → 15) |
+| `Floor_Yard` | dark asphalt strip for the trucks (x −9 → −5, z −27 → −3) |
+| `Wall_Back`, `Wall_Front`, `Wall_WhDock_1` | warehouse top, left and bottom-left walls; the bottom wall stops at x 3 and restarts at x 0 so the door is x 0 → 3 |
+| `Wall_WhDock_2` | long wall at z −3 from x 0 to −23: warehouse bottom, truck bay bottom and the top of the blue corridor |
+| `Wall_WhDock_3`, `Wall_Dock_1` | the wall between warehouse and truck bay, with a 2 m opening (z −6.4 → −4.4) for `InQueue` |
+| `Wall_Dock_2` | truck bay far wall (x −9) |
+| `Wall_ProdWh_1`, `_2`, `_3` | production hall left (x 3), bottom (z 15) and right (x −23) walls |
+| `Line_*` | yellow zone outlines (0.08 m wide BoxTube): `Line_CraneArea`, `Line_Staging1` (truck bay), `Line_MachineArea` / `Line_Staging2` (production lines 1 and 2), `Line_CorridorBlue`, `Line_CorridorGreen` |
 
-| Room / item | Extent (x, z) | Notes |
-|---|---|---|
-| Hall (`Floor_Hall`) | −12 → 10, −4 → 8 (22 × 12 m) | light grey concrete, top at y 0.002 |
-| Production | x −12 → −1.5 | `OutQueue` end, Forklift 2, `MachineQueue`, the Crane / Machine / Forklift Production controller plates; `Machine` inside `Line_MachineArea` (centred (−8.25, 3)) |
-| Warehouse | x −1.5 → 3.5 | Crane (aisle x 2) and StorageRack inside `Line_CraneArea` (x 0.6 → 2.9); the end of `InQueue` at z 0 |
-| Truck dock | x 3.5 → 10 | 2 truck doors in `Wall_Dock_*` (3.5 m wide × 3.5 m high, centred z −0.5 and 4.5); `Line_Staging1/2` in front of them; `DockQueue` comes in through door 2, Forklift 1 works between it and `InQueue`; Forklift Dock plate |
-| Yard (`Floor_Yard`) | x 10 → 26, z −6 → 10 | dark asphalt for the trucks |
-| Walls (`Wall_*`) | — | white, 0.2 m thick, **1.2 m high for now** (low cut-away so you can see in; designed for 4 m). Gaps: 2 m conveyor opening (z −0.5 → 1.5) and 3 m forklift door (z 4.5 → 7.5) in both the Production↔Warehouse wall (outfeed) and the Warehouse↔Dock wall (infeed; pieces `Wall_WhDock_1/3`), 3.5 m truck doors in the dock wall. The pieces above the openings (`*Lintel*`) are hidden (`Visible = false`); to go back to 4 m walls, set `Height` 4 / y 2 on the wall pieces and make the lintels visible again |
-| Zone lines (`Line_*`) | — | yellow, 0.08 m wide BoxTube outlines (no corners, no cap) |
-
-Layers: `Floor_*` and `Line_*` on `_E3D_Floors`; `Wall_*` on `_E3D_Walls` (hide this layer when walls block the view).
+Layers: `Floor_*` and `Line_*` on `_E3D_Floors`; `Wall_*` on `_E3D_Walls` (hide this layer when walls block the view). Some pieces keep their old names from the previous layout.
 
 ---
 
@@ -132,7 +139,7 @@ Settings on `CraneLogic` (property grid, category **Crane**):
 | `InStock` | counter | Boxes in the rack now |
 | `Status` | – | What the crane is doing |
 
-**Changing the layout:** the crane home, the pick-up zone, the outfeed drop point, the rack position, the bay pitch and the shelf heights are constants at the top of the script (`CraneHome`, `PickupZoneMin/Max`, `PickupMaxCentreX`, `OutfeedZ`, `DropX`, `DropZoneMin/Max`, `CellX`, `FirstBayZ`, `BayPitch`, `Bays`, `ShelfTopY`). If you move a conveyor or the rack, update those to match. If the infeed direction changes, also flip the "front box" comparison in `BoxAtPickup`.
+**Changing the layout:** the whole warehouse is placed relative to `Origin` (world position of the crane-aisle start) and `DirX` / `DirZ` (±1, mirror/turn); move or turn the warehouse by changing those. Inside that frame the crane home, the pick-up zone, the outfeed drop point, the rack position, the bay pitch and the shelf heights are constants at the top of the script (`CraneHome`, `PickupZoneMin/Max`, `PickupMaxCentreX`, `OutfeedZ`, `DropX`, `DropZoneMin/Max`, `CellX`, `FirstBayZ`, `BayPitch`, `Bays`, `ShelfTopY`). If you move a conveyor or the rack, update those to match. If the infeed direction changes, also flip the "front box" comparison in `BoxAtPickup`.
 
 ---
 
@@ -166,11 +173,12 @@ Copy for reference and version control: [scripts/Playground/ForkliftController.c
 
 Settings on each host (property grid, category **Forklift**):
 
-| Property | Dock / Production | Meaning |
+| Property | Value (Forklift 2) | Meaning |
 |---|---|---|
-| `ForkliftName` | `Forklift1` / `Forklift2` | Forklift visual to drive |
-| `PickConveyor` | `DockQueue` / `OutQueue` | Takes the front box from the end of this conveyor |
-| `DropConveyor` | `InQueue` / `MachineQueue` | Sets the box on the start of this conveyor |
+| `ForkliftName` | `Forklift2` | Forklift visual to drive |
+| `PickConveyor` | `OutQueue` | Takes the front box from the end of this conveyor |
+| `DropConveyor` | `MachineQueue,MachineQueue2` | Sets the box on the start of this conveyor. A comma list serves several: the next one in turn, or the first free one if that is full |
+| `Waypoints` | `1.8,-4.3;1.5,-1.2` | Optional route as `x,z;x,z` (world metres). Driven in order after the pick, and in reverse after the drop, so the forklift goes through the door and corridor and not through walls |
 | `TravelSpeed` | 1.2 m/s | Driving speed between stations |
 | `DockingSpeed` | 0.5 m/s | Speed for the last metre in and out at a conveyor |
 | `Acceleration` | 0.8 m/s² | Acceleration and deceleration |
@@ -210,9 +218,9 @@ Settings on each host (property grid, category **Forklift**):
 - [x] Machine processing time (done: `ProcessTime` on `MachineLogic`, 20 s, with a Controlled Load Deleter).
 - [x] Warehouse turned so the infeed comes from the truck dock (done).
 - [x] Balance the flow (done: creator at 20 s per box).
-- [x] Long conveyors replaced by forklifts with short queue conveyors (done: one forklift in the dock, one in production).
-- [ ] Forklift throughput: about 33 s per box, slower than the creator's 20 s; raise the speed settings or add a forklift.
-- [ ] Rearrange the factory layout now that the forklifts follow the conveyors.
+- [x] Long conveyors replaced by forklifts with short queue conveyors (done: now one forklift, warehouse → production).
+- [x] Rearrange the factory layout (done 2026-12-22: truck inbound, warehouse, corridors, two production lines).
+- [ ] Forklift throughput: about 70 s per box over the longer route, against 20 s from the creator; raise the speed settings or add a second forklift (needs a box-claim so two forklifts don't take the same box).
 - [ ] Truck dock for 1–2 trucks: trucks deliver boxes first, later also collect them (no truck in the loaded catalogs: build a simple box truck or use a supplied model).
 - [ ] A second rack on the −X side of the aisle, or more bays and levels.
 - [ ] PLC/IO signals (box at pick-up, crane busy, rack full).

@@ -19,7 +19,8 @@ namespace Demo3D.Components {
     /// boxes from the infeed conveyor in the rack and retrieves them onto the outfeed
     /// conveyor, which carries them to the machine.
     ///
-    ///   seen from above (x to the right here, z up; production is at -X, the truck dock at +X):
+    ///   Local frame, seen from above (x to the right here, z up; the infeed comes from +X).
+    ///   In the model the whole warehouse is placed and turned with Origin / DirX / DirZ below:
     ///
     ///        z
     ///        ▲   StorageRack (x 0.9 .. 1.5)
@@ -74,25 +75,40 @@ namespace Demo3D.Components {
         [DefaultValue(""), Category("Crane"), Description("What the crane is doing")]
         [Auto] SimplePropertyValue<string> Status;
 
-        // ---- Layout (world metres). Change these if the conveyors or rack move. ----
-        static readonly Vector3 CraneHome = new Vector3(2f, 0.045f, 0f);   // pickup and drop point, aisle centre
+        // ---- Layout. The numbers below are written in the warehouse's own frame (the
+        // frame the crane was first built in). Origin and DirX/DirZ place that frame in the
+        // world: world = Origin + (DirX * localX, y, DirZ * localZ). Moving or turning the
+        // whole warehouse only needs these three lines changed. ----
+        static readonly Vector3 Origin = new Vector3(-1.5f, 0f, -5.4f);
+        const float DirX = -1f;                // -1 = warehouse turned 180 degrees (infeed from -X)
+        const float DirZ = -1f;
+        static float WX(float lx) { return Origin.X + DirX * lx; }
+        static float WZ(float lz) { return Origin.Z + DirZ * lz; }
+        static Vector3 P(float lx, float y, float lz) { return new Vector3(WX(lx), y, WZ(lz)); }
+        // Lower and upper corner of a zone given by two opposite corners (the turned frame can swap them).
+        static Vector3 Lo(Vector3 a, Vector3 b) { return new Vector3(Math.Min(a.X, b.X), Math.Min(a.Y, b.Y), Math.Min(a.Z, b.Z)); }
+        static Vector3 Hi(Vector3 a, Vector3 b) { return new Vector3(Math.Max(a.X, b.X), Math.Max(a.Y, b.Y), Math.Max(a.Z, b.Z)); }
+        static float LX(Visual v) { return (v.WorldLocation.X - Origin.X) * DirX; }   // box position in the local frame
+
+        static readonly Vector3 CraneHome = P(2f, 0.045f, 0f);   // pickup and drop point, aisle centre
         const float CraneYaw = 90f;
         const float LiftHomeLocalY = 0.745f;   // lift height above the crane origin at home
         const float ForkTopOffset = 0.051f;    // fork top above the lift origin
 
-        // Infeed: comes from the dock (+X) and runs in -X; its stop blade is at x 2.74.
+        // Infeed (local frame): comes from the dock (+X) and runs in -X; its stop blade is at x 2.74.
         const float ConveyorTopY = 0.83f;      // infeed and outfeed belts are at the same height
-        static readonly Vector3 PickupZoneMin = new Vector3(2.55f, 0.85f, -0.35f);
-        static readonly Vector3 PickupZoneMax = new Vector3(3.30f, 1.60f,  0.35f);
-        const float PickupMaxCentreX = 3.05f;  // front box centre must be below this (it rests at about 2.94)
+        static readonly Vector3 PickupZoneMin = Lo(P(2.55f, 0.85f, -0.35f), P(3.30f, 1.60f, 0.35f));
+        static readonly Vector3 PickupZoneMax = Hi(P(2.55f, 0.85f, -0.35f), P(3.30f, 1.60f, 0.35f));
+        const float PickupMaxCentreX = 3.05f;  // local x: front box centre must be below this (it rests at about 2.94)
 
-        // Outfeed: starts at x 1.4 on the production side of the aisle and runs in -X to the machine.
-        const float OutfeedZ = 0.0f;           // outfeed centre line; the crane drives here to drop
-        const float DropX = 1.05f;             // where a retrieved box is set on the outfeed
-        static readonly Vector3 DropZoneMin = new Vector3(0.55f, 0.85f, -0.35f);
-        static readonly Vector3 DropZoneMax = new Vector3(1.50f, 1.60f,  0.35f);
+        // Outfeed (local frame): starts at x 1.4 on the production side of the aisle and runs in -X.
+        static readonly float OutfeedZ = WZ(0.0f);   // outfeed centre line; the crane drives here to drop
+        static readonly float DropX = WX(1.05f);     // where a retrieved box is set on the outfeed
+        static readonly Vector3 DropZoneMin = Lo(P(0.55f, 0.85f, -0.35f), P(1.50f, 1.60f, 0.35f));
+        static readonly Vector3 DropZoneMax = Hi(P(0.55f, 0.85f, -0.35f), P(1.50f, 1.60f, 0.35f));
 
-        const float CellX = 1.2f;              // centre of the rack depth
+        const float CellX = 1.2f;              // centre of the rack depth (local)
+        static readonly float CellXW = WX(CellX);
         const float FirstBayZ = 1.5f;
         const float BayPitch = 0.6f;
         const int Bays = 5;
@@ -107,7 +123,7 @@ namespace Demo3D.Components {
         Visual Lift(Visual crane)  { return crane == null ? null : crane.FindChild("Lift"); }
         Visual Forks(Visual crane) { return crane == null ? null : crane.FindChild("Extend"); }
 
-        static float CellZ(int cell)        { return FirstBayZ + (cell % Bays) * BayPitch; }
+        static float CellZ(int cell)        { return WZ(FirstBayZ + (cell % Bays) * BayPitch); }   // world z
         static float CellShelfTop(int cell) { return ShelfTopY[cell / Bays]; }
 
         [Auto] void OnReset(Visual sender) {
@@ -190,9 +206,9 @@ namespace Demo3D.Components {
                     float shelfTop = CellShelfTop(cell);
                     Status.Value = "Storing " + box.Name + " in bay " + (cell % Bays + 1) + ", level " + (cell / Bays + 1);
                     foreach (var w in TravelTo(crane, lift, cellZ, shelfTop + LiftUp)) yield return w;
-                    foreach (var w in ForksTo(lift, forks, CellX)) yield return w;
+                    foreach (var w in ForksTo(lift, forks, CellXW)) yield return w;
                     box.Reparent(rack);
-                    box.MoveTo(new Vector3(CellX, shelfTop + BoxHalfHeight, cellZ), 0.2);
+                    box.MoveTo(new Vector3(CellXW, shelfTop + BoxHalfHeight, cellZ), 0.2);
                     foreach (var w in LiftForkTopTo(crane, lift, shelfTop - Clearance)) yield return w;
                     yield return Wait.ForSeconds(0.01);
                     foreach (var w in ForksTo(lift, forks, CraneHome.X)) yield return w;
@@ -213,7 +229,7 @@ namespace Demo3D.Components {
                     float shelfTop = CellShelfTop(cell);
                     Status.Value = "Retrieving " + box.Name + " from bay " + (cell % Bays + 1) + ", level " + (cell / Bays + 1);
                     foreach (var w in TravelTo(crane, lift, cellZ, shelfTop - Clearance)) yield return w;
-                    foreach (var w in ForksTo(lift, forks, CellX)) yield return w;
+                    foreach (var w in ForksTo(lift, forks, CellXW)) yield return w;
                     foreach (var w in LiftForkTopTo(crane, lift, shelfTop)) yield return w;
                     box.Reparent(forks);
                     foreach (var w in LiftForkTopTo(crane, lift, shelfTop + LiftUp)) yield return w;
@@ -236,16 +252,16 @@ namespace Demo3D.Components {
         }
 
         // The front box resting at the infeed stop blade, or null. The zone also touches the
-        // next box in the queue, so take the one furthest along (the infeed runs in -X, so the
-        // lowest x) and only when it is close to the blade (centre about x 2.94).
+        // next box in the queue, so take the one furthest along (the infeed runs in local -X, so the
+        // lowest local x) and only when it is close to the blade (centre about x 2.94).
         Visual BoxAtPickup() {
             var zone = BBox.FromPoints(new[] { PickupZoneMin, PickupZoneMax });
             Visual front = null;
             foreach (Visual load in document.FindLoads(zone)) {
                 if (load == null || !load.PhysicsEnabled) continue;
-                if (front == null || load.WorldLocation.X < front.WorldLocation.X) front = load;
+                if (front == null || LX(load) < LX(front)) front = load;
             }
-            if (front != null && front.WorldLocation.X > PickupMaxCentreX) return null;
+            if (front != null && LX(front) > PickupMaxCentreX) return null;
             return front;
         }
 

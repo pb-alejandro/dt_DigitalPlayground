@@ -17,7 +17,7 @@ namespace Demo3D.Components {
     /// <summary>
     /// Drives one AGV E3D Forklift (used only for its 3D model) between two queue conveyors:
     /// it takes the front box off the end of PickConveyor and sets it on the start of
-    /// DropConveyor. One script host per forklift.
+    /// DropConveyor (or, with several names, the next free one of them). One script host per forklift.
     ///
     /// All positions come from the conveyors themselves (location, direction, Length) at the
     /// moment they are needed, so conveyors can be moved without changing this script. Each
@@ -42,7 +42,7 @@ namespace Demo3D.Components {
         [DefaultValue("DockQueue"), Category("Forklift"), Description("Conveyor the forklift takes boxes from (front box at its end)")]
         [Auto] SimplePropertyValue<string> PickConveyor;
 
-        [DefaultValue("InQueue"), Category("Forklift"), Description("Conveyor the forklift puts boxes on (at its start)")]
+        [DefaultValue("InQueue"), Category("Forklift"), Description("Conveyor the forklift puts boxes on (at its start). Several names separated by commas: the forklift serves them in turn, and skips one that is full")]
         [Auto] SimplePropertyValue<string> DropConveyor;
 
         [DefaultValue(1.2), Category("Forklift"), Description("Travel speed between stations (m/s)")]
@@ -62,6 +62,9 @@ namespace Demo3D.Components {
 
         [DefaultValue(1.5), Category("Forklift"), Description("Distance from a station at which the forklift turns (m)")]
         [Auto] SimplePropertyValue<double> Standoff;
+
+        [DefaultValue(""), Category("Forklift"), Description("Optional way points 'x,z;x,z' (world metres) the forklift drives through, in order, between the pick and the drop station (and back in reverse). Use them to pass through a door")]
+        [Auto] SimplePropertyValue<string> Waypoints;
 
         [DefaultValue(0), Category("Forklift"), Description("Boxes moved since reset")]
         [Auto] SimplePropertyValue<int> BoxesMoved;
@@ -88,6 +91,22 @@ namespace Demo3D.Components {
         }
 
         Visual Truck() { return document.FindVisual(ForkliftName.Value); }
+
+        List<Vector3> WaypointList() {
+            var list = new List<Vector3>();
+            var text = Waypoints.Value;
+            if (string.IsNullOrEmpty(text)) return list;
+            foreach (var part in text.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)) {
+                var xz = part.Split(',');
+                if (xz.Length != 2) continue;
+                float x, z;
+                var ci = System.Globalization.CultureInfo.InvariantCulture;
+                if (float.TryParse(xz[0].Trim(), System.Globalization.NumberStyles.Float, ci, out x) &&
+                    float.TryParse(xz[1].Trim(), System.Globalization.NumberStyles.Float, ci, out z))
+                    list.Add(new Vector3(x, 0f, z));
+            }
+            return list;
+        }
         static Visual ForkBase(Visual t)  { return t == null ? null : t.FindChild("ForkLHD"); }
         static Visual Lift(Visual t)      { return t == null ? null : t.FindChild("LiftV"); }
         static Visual LoadPlace(Visual t) { return t == null ? null : t.FindChild("LoadPlaceV"); }
@@ -196,15 +215,22 @@ namespace Demo3D.Components {
                 Status.Value = "Forklift '" + ForkliftName.Value + "' (with ForkLHD/LiftV/LoadPlaceV) not found"; yield break;
             }
             var pickConv = document.FindVisual(PickConveyor.Value);
-            var dropConv = document.FindVisual(DropConveyor.Value);
             if (pickConv == null) { Status.Value = "Conveyor '" + PickConveyor.Value + "' not found"; yield break; }
-            if (dropConv == null) { Status.Value = "Conveyor '" + DropConveyor.Value + "' not found"; yield break; }
+            var dropConvs = new List<Visual>();
+            foreach (var name in (DropConveyor.Value ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) {
+                var c = document.FindVisual(name.Trim());
+                if (c == null) { Status.Value = "Conveyor '" + name.Trim() + "' not found"; yield break; }
+                dropConvs.Add(c);
+            }
+            if (dropConvs.Count == 0) { Status.Value = "No DropConveyor set"; yield break; }
+            var via = WaypointList();
+            int nextDrop = 0;
 
             float truckY = truck.WorldLocation.Y;
             float reach = Reach(truck, loadPlace);
             float forkTopOffset = loadPlace.WorldLocation.Y - lift.WorldLocation.Y;   // fork top relative to the lift origin
             float pickTop = pickConv.WorldLocation.Y;
-            float dropTop = dropConv.WorldLocation.Y;
+            float dropTop = dropConvs[0].WorldLocation.Y;
 
             while (true) {
                 // --- Wait for a box at the end of the pick conveyor ---
@@ -235,14 +261,25 @@ namespace Demo3D.Components {
                 foreach (var w in Drive(truck, pick.Approach, DockingSpeed.Value)) yield return w;
 
                 // --- Carry and drop ---
+                // Next conveyor in turn; if it is full, the first free one of the others.
+                int di = nextDrop % dropConvs.Count;
+                if (!DropZoneClear(dropConvs[di])) {
+                    for (int k = 1; k < dropConvs.Count; k++) {
+                        int c = (nextDrop + k) % dropConvs.Count;
+                        if (DropZoneClear(dropConvs[c])) { di = c; break; }
+                    }
+                }
+                nextDrop = di + 1;
+                var dropConv = dropConvs[di];
                 var drop = DropStation(dropConv, reach, truckY);
-                Status.Value = "Carrying " + box.Name + " to " + DropConveyor.Value;
+                Status.Value = "Carrying " + box.Name + " to " + dropConv.Name;
+                foreach (var p in via) foreach (var w in GoToPoint(truck, p)) yield return w;
                 foreach (var w in GoTo(truck, drop)) yield return w;
                 while (!DropZoneClear(dropConv)) {
-                    Status.Value = "Waiting for space on " + DropConveyor.Value;
+                    Status.Value = "Waiting for space on " + dropConv.Name;
                     yield return Wait.ForSeconds(0.5);
                 }
-                Status.Value = "Dropping " + box.Name + " on " + DropConveyor.Value;
+                Status.Value = "Dropping " + box.Name + " on " + dropConv.Name;
                 foreach (var w in Drive(truck, drop.Stop, DockingSpeed.Value)) yield return w;
                 box.Reparent(document.Scene);
                 double tBox = box.MoveTo(new Vector3(drop.Load.X, dropTop + BoxHalfHeight, drop.Load.Z), 0.2);
@@ -250,6 +287,7 @@ namespace Demo3D.Components {
                 yield return Wait.ForSeconds(Math.Max(Math.Max(tBox, tLift), 0.01));
                 box.PhysicsEnabled = true;     // the belt takes it from here
                 foreach (var w in Drive(truck, drop.Approach, DockingSpeed.Value)) yield return w;
+                for (int i = via.Count - 1; i >= 0; i--) foreach (var w in GoToPoint(truck, via[i])) yield return w;
                 BoxesMoved.Value = BoxesMoved.Value + 1;
             }
         }
@@ -262,6 +300,14 @@ namespace Demo3D.Components {
                 foreach (var w in Drive(truck, s.Approach, TravelSpeed.Value)) yield return w;
             }
             foreach (var w in TurnTo(truck, YawOf(s.Facing))) yield return w;
+        }
+
+        // Turn towards p and drive there (a way point).
+        IEnumerable GoToPoint(Visual truck, Vector3 p) {
+            var d = Flat(p - truck.WorldLocation);
+            if (Len(d) < 0.01f) yield break;
+            foreach (var w in TurnTo(truck, YawOf(d))) yield return w;
+            foreach (var w in Drive(truck, p, TravelSpeed.Value)) yield return w;
         }
 
         // Straight move (forwards or backwards) to p, keeping the heading.
