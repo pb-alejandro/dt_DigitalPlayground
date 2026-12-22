@@ -1,0 +1,13 @@
+{
+  "Key": {
+    "Key": "027f10e1-8d89-465a-a45a-fcf1d5482b3f",
+    "IsNull": false
+  },
+  "DefaultLicense": null,
+  "NativeSourcePaths": [
+    "TruckController.cs",
+    "TruckController.csproj"
+  ],
+  "Created": "2026-12-22T15:18:28.5006861Z",
+  "Modified": "2026-12-22T15:19:04.3654942Z"
+}

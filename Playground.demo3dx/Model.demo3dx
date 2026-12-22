@@ -6,27 +6,50 @@
   </e3d:Header>
   <Resources>
     <MeshLibrary>
+      <Mesh Key="0d7f0695-d04b-4c5f-bb34-c2221256b024" />
+      <Mesh Key="0e7092d6-06a9-4526-bdf0-b4dd1430fcc4" />
       <Mesh Key="115b429a-2170-4de1-b1ba-33703af288da" />
       <Mesh Key="14203c3f-5b82-4fa6-829b-47c56b0c9b07" />
+      <Mesh Key="19def957-04ed-4e8c-b8f3-cb5df7353409" />
       <Mesh Key="22336290-108e-4ca6-8484-c8c0621b4f56" />
       <Mesh Key="248b7224-571f-4ee8-8e2e-9c6e959a5ffc" />
+      <Mesh Key="2513f418-ed57-4af4-b09f-7936677fc564" />
+      <Mesh Key="30acfb7c-44cc-4a64-adfd-90af0a8cc460" />
+      <Mesh Key="38e9b93a-3b45-4629-a94c-02e83c96d3be" />
       <Mesh Key="39ca63b9-0015-40d4-9ca2-25e05963fea2" />
       <Mesh Key="4c432190-48d2-4308-bed4-5f3bdd510f77" />
       <Mesh Key="529a45ed-fe56-4129-b93e-e6e954474df2" />
       <Mesh Key="5f814fcc-3316-497f-bd16-62a34c153be3" />
+      <Mesh Key="67f5df3a-3079-4d45-b18d-81e93e439755" />
       <Mesh Key="6a523f88-9be6-4b29-ab40-0e369e2ce7be" />
+      <Mesh Key="6b875cc3-6766-435c-8b66-36e1bd43aa03" />
+      <Mesh Key="6b895bb6-e6c6-47c3-9489-369124a79748" />
       <Mesh Key="6c1b393f-a043-46ab-90d2-13c183848098" />
       <Mesh Key="6cfbc989-7093-4277-bb9f-9b74678bfea0" />
       <Mesh Key="6f348812-7292-473f-bc67-208a84ae82f1" />
+      <Mesh Key="747c1dc8-9afd-4548-9e10-d0bd37ecb2cc" />
       <Mesh Key="7de6ca28-4e06-4ca4-a42d-324299b6d81e" />
+      <Mesh Key="80b4dca4-d211-46d3-b94f-b8eb93c42c39" />
+      <Mesh Key="85665a83-f7be-4853-a038-02d37706163c" />
       <Mesh Key="94304c81-81ad-4d1b-a585-346c68f8e5fb" />
+      <Mesh Key="966bccdb-ec1b-4760-8379-69cf5ab2d47d" />
+      <Mesh Key="9ef73da2-0edd-494c-bc2b-36248756b078" />
+      <Mesh Key="a457086e-eb20-44c6-8be1-c0e3db9c0855" />
+      <Mesh Key="a68a68c8-21c7-495b-8122-22c4a9d7ca8a" />
+      <Mesh Key="ab480a87-3337-408e-b2cb-aef141d922db" />
       <Mesh Key="b7b357f2-3890-461e-912c-3413d49cce38" />
       <Mesh Key="bb53ae10-b116-4bf1-9707-426c7e121400" />
+      <Mesh Key="ce7872e3-5551-4924-8524-ad98c58b17ef" />
       <Mesh Key="d3c1c05b-7736-4a01-b2bb-769c98483cf0" />
+      <Mesh Key="d5de7948-f843-417f-9fb9-61004b4f0193" />
+      <Mesh Key="d7406db6-18af-40fd-a0df-818d2193e478" />
       <Mesh Key="e5be064a-4894-4322-80e2-fc2ad4fbdf66" />
       <Mesh Key="e6d2d7be-5cdc-42a7-9508-80e4dca47ac7" />
       <Mesh Key="ecf401f1-c4dd-4b84-974e-6522299b9227" />
       <Mesh Key="ed15a842-1bdb-40ef-88f6-0ce3716888cb" />
+      <Mesh Key="f7e5490f-a0a5-446c-9ff0-b8ce1737ab90" />
+      <Mesh Key="fa271706-73e6-46b1-92b6-56e94b2ce514" />
+      <Mesh Key="ff15856f-14b8-47bd-b112-76ff3363d00e" />
     </MeshLibrary>
     <TextureLibrary>
       <Texture Key="0eb3200b-c018-4c8f-b198-b208618a19c7" Name="tmpc3x2x4" />
@@ -55,6 +78,7 @@
         <Script Key="b3109e41-12b4-457b-9c1e-d3d24439eaa4" PackageConfig="scripts\ProtocolFramework.e3dpackageconfig" Info="scripts\ProtocolFramework\ProtocolFramework.info" />
         <Script Key="b39f4ec3-db6c-4151-9a95-334f69930f6d" PackageConfig="scripts\RobotFramework.e3dpackageconfig" Info="scripts\RobotFramework\RobotFramework.info" />
         <Script Key="0ce3668e-107e-4773-b18a-514baae87ecf" PackageConfig="scripts\ShowGuiAspect.e3dpackageconfig" Info="scripts\ShowGuiAspect\ShowGuiAspect.info" />
+        <Script Key="027f10e1-8d89-465a-a45a-fcf1d5482b3f" Info="scripts\TruckController\TruckController.info" />
         <Script Key="5e32eb00-a6b6-4adb-a77e-949ceaa98d47" PackageConfig="scripts\VehicleFramework.e3dpackageconfig" Info="scripts\VehicleFramework\VehicleFramework.info" />
         <Script Key="8b7e910a-2ffb-470e-8bee-b51bc3fee6a7" PackageConfig="scripts\XamlAnimatedGif.e3dpackageconfig" Info="scripts\XamlAnimatedGif\XamlAnimatedGif.info" />
       </Scripts>
@@ -71,6 +95,7 @@
         <E>9383de78-49f7-41de-90c3-d297f8f3358e</E>
       </AS>
       <P xsi:type="e3d:SceneProperties">
+        <AutoSize>0</AutoSize>
         <BottomColor>-6241025</BottomColor>
         <DefaultFloor>
           <Type>e3d:FloorVisual</Type>
@@ -893,7 +918,7 @@
       </P>
     </V>
     <V Name="Wall_WhDock_1" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
-      <LR>4.5|0.6|-3|||</LR>
+      <LR>7.5|0.6|-3|||</LR>
       <ILR>3.5|0.6|-2.1999998|||</ILR>
       <Id>23ee1a27-3f50-4efc-bc35-d287a2a278fc</Id>
       <P xsi:type="e3d:BoxProperties">
@@ -923,7 +948,7 @@
         </NewNameExpr>
         <PhysicsEnabled>0</PhysicsEnabled>
         <Type>Box</Type>
-        <Width>3</Width>
+        <Width>9</Width>
       </P>
     </V>
     <V Name="Crane" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
@@ -1582,8 +1607,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       <CN>
         <e>
           <Name>Start</Name>
-          <Start>|3.2605653|-0.6499134</Start>
-          <End>|3.2605653|-0.6499134</End>
+          <Start>|3.2605653|-0.5</Start>
+          <End>|3.2605653|-0.5</End>
           <Normal>||-1</Normal>
           <Parent>2569be2f-dcb0-49e3-a5bf-f2300218160d</Parent>
           <STE>1</STE>
@@ -1592,8 +1617,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         </e>
         <e>
           <Name>End</Name>
-          <Start>|3.2605653|0.6500873</Start>
-          <End>|3.2605653|0.6500873</End>
+          <Start>|3.2605653|0.9049231</Start>
+          <End>|3.2605653|0.9049231</End>
           <Normal>||1</Normal>
           <Parent>2569be2f-dcb0-49e3-a5bf-f2300218160d</Parent>
           <STE>1</STE>
@@ -2751,12 +2776,12 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       </P>
     </V>
     <V Name="Floor_Yard" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
-      <LR>-7|0.001|-15|||</LR>
+      <LR>-19|0.001|-7|||</LR>
       <ILR>18|0.001|2|||</ILR>
       <Id>34072536-975e-413f-b689-d77390ae5edc</Id>
       <P xsi:type="e3d:BoxProperties">
         <CastsShadow>0</CastsShadow>
-        <Depth>24</Depth>
+        <Depth>8</Depth>
         <ExtraMaterials>
           <MeshMaterials>
             <e xsi:type="e3d:MeshMaterial">
@@ -2782,7 +2807,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         </NewNameExpr>
         <PhysicsEnabled>0</PhysicsEnabled>
         <Type>Box</Type>
-        <Width>4</Width>
+        <Width>28</Width>
       </P>
     </V>
     <V Name="OutQueue" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:StraightBeltConveyor">
@@ -3937,7 +3962,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       </P>
     </V>
     <V Name="Wall_Back" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
-      <LR>0.5|0.6|-11|||</LR>
+      <LR>3.5|0.6|-17|||</LR>
       <ILR>-1|0.6|8|||</ILR>
       <Id>35f67665-9c65-4cfe-9372-ebfa7d6257b9</Id>
       <P xsi:type="e3d:BoxProperties">
@@ -3967,7 +3992,390 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         </NewNameExpr>
         <PhysicsEnabled>0</PhysicsEnabled>
         <Type>Box</Type>
-        <Width>11.2</Width>
+        <Width>17.2</Width>
+      </P>
+    </V>
+    <V Name="TruckLogic" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
+      <LR>3.5|0.005|-11.1|||</LR>
+      <ILR>|||||</ILR>
+      <Id>3b372d38-c660-4dca-a954-ada9a38d7e24</Id>
+      <P xsi:type="e3d:BoxProperties">
+        <CastsShadow>0</CastsShadow>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>Acceleration</Name>
+              <Description>Acceleration and braking (m/s2)</Description>
+              <CS>
+                <Id>3b372d38-c660-4dca-a954-ada9a38d7e24</Id>
+              </CS>
+              <Category>Truck</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">1.5</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ArrivalDelay</Name>
+              <Description>Seconds after the run starts before the truck drives in</Description>
+              <CS>
+                <Id>3b372d38-c660-4dca-a954-ada9a38d7e24</Id>
+              </CS>
+              <Category>Truck</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>Parked</Name>
+              <Description>True while the truck is parked at the bay</Description>
+              <CS>
+                <Id>3b372d38-c660-4dca-a954-ada9a38d7e24</Id>
+              </CS>
+              <Category>Truck</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ParkPoint</Name>
+              <Description>Where the truck parks (centre of the tractor), x,z in world metres</Description>
+              <CS>
+                <Id>3b372d38-c660-4dca-a954-ada9a38d7e24</Id>
+              </CS>
+              <Category>Truck</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">-8.5,-7</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>StartPoint</Name>
+              <Description>Where the truck starts, x,z in world metres</Description>
+              <CS>
+                <Id>3b372d38-c660-4dca-a954-ada9a38d7e24</Id>
+              </CS>
+              <Category>Truck</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">-31,-7</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>Status</Name>
+              <Description>What the truck is doing</Description>
+              <CS>
+                <Id>3b372d38-c660-4dca-a954-ada9a38d7e24</Id>
+              </CS>
+              <Category>Truck</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">Reset</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>TravelSpeed</Name>
+              <Description>Driving speed (m/s)</Description>
+              <CS>
+                <Id>3b372d38-c660-4dca-a954-ada9a38d7e24</Id>
+              </CS>
+              <Category>Truck</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">3</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>TruckName</Name>
+              <Description>Name of the truck visual</Description>
+              <CS>
+                <Id>3b372d38-c660-4dca-a954-ada9a38d7e24</Id>
+              </CS>
+              <Category>Truck</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">Truck</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <Depth>0.35</Depth>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-1</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <FrictionMaterial>
+          <Name>Corrugated</Name>
+        </FrictionMaterial>
+        <GravityEnabled>0</GravityEnabled>
+        <Height>0.01</Height>
+        <Layer>_E3D_Scripts</Layer>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-1</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Box"+ID</E>
+        </NewNameExpr>
+        <PhysicsEnabled>0</PhysicsEnabled>
+        <ScriptKey>
+          <Id>027f10e1-8d89-465a-a45a-fcf1d5482b3f</Id>
+        </ScriptKey>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Color</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Material</e>
+                <e xsi:type="xsd:string">Color</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>TruckName</Alias>
+              <Path>
+                <e xsi:type="xsd:string">TruckName</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>StartPoint</Alias>
+              <Path>
+                <e xsi:type="xsd:string">StartPoint</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ParkPoint</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ParkPoint</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>TravelSpeed</Alias>
+              <Path>
+                <e xsi:type="xsd:string">TravelSpeed</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Acceleration</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Acceleration</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ArrivalDelay</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ArrivalDelay</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parked</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parked</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Status</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Status</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Box</Type>
+        <Visible>0</Visible>
+        <Width>1.35</Width>
+      </P>
+    </V>
+    <V Name="Icon" Parent="3b372d38-c660-4dca-a954-ada9a38d7e24" xsi:type="e3d:BoxTubeVisual">
+      <LR>-0.45000005|0.005||||</LR>
+      <Id>5e13d18f-b9cc-41bf-a13f-e4bc554a717d</Id>
+      <P xsi:type="e3d:BoxTubeProperties">
+        <CastsShadow>0</CastsShadow>
+        <CentreX>
+          <Material>
+            <MeshMaterial xsi:type="e3d:MeshMaterial">
+              <Diffuse>-4144960</Diffuse>
+              <Reflectivity>0.05</Reflectivity>
+            </MeshMaterial>
+          </Material>
+        </CentreX>
+        <CentreZ>
+          <Material>
+            <MeshMaterial xsi:type="e3d:MeshMaterial">
+              <Diffuse>-4144960</Diffuse>
+              <Reflectivity>0.05</Reflectivity>
+            </MeshMaterial>
+          </Material>
+        </CentreZ>
+        <CornerXmaxZmax>
+          <Radius>0.04</Radius>
+        </CornerXmaxZmax>
+        <CornerXmaxZmin>
+          <Radius>0.04</Radius>
+        </CornerXmaxZmin>
+        <CornerXminZmax>
+          <Radius>0.04</Radius>
+        </CornerXminZmax>
+        <CornerXminZmin>
+          <Radius>0.04</Radius>
+        </CornerXminZmin>
+        <CurveRadius>1</CurveRadius>
+        <Depth>0.22</Depth>
+        <EndYmax>
+          <Material>
+            <MeshMaterial xsi:type="e3d:MeshMaterial">
+              <Diffuse>-1</Diffuse>
+              <Reflectivity>0.05</Reflectivity>
+            </MeshMaterial>
+          </Material>
+          <Visible>1</Visible>
+        </EndYmax>
+        <EndYmin>
+          <Material>
+            <MeshMaterial xsi:type="e3d:MeshMaterial">
+              <Diffuse>-4144960</Diffuse>
+              <Reflectivity>0.05</Reflectivity>
+            </MeshMaterial>
+          </Material>
+        </EndYmin>
+        <FrictionMaterial>
+          <Name>Corrugated</Name>
+        </FrictionMaterial>
+        <Height>0.006</Height>
+        <Layer>_E3D_Scripts</Layer>
+        <NewNameExpr>
+          <E>"BoxTube"+ID</E>
+        </NewNameExpr>
+        <OuterMaterial>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-12829636</Diffuse>
+            <Reflectivity>0.05</Reflectivity>
+          </MeshMaterial>
+        </OuterMaterial>
+        <PhysicsEnabled>0</PhysicsEnabled>
+        <Selectable>0</Selectable>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <StyleSetName>BoxTubeVisual</StyleSetName>
+        <Thickness>0.012</Thickness>
+        <Type>BoxTubeVisual</Type>
+        <Width>0.22</Width>
+      </P>
+    </V>
+    <V Name="Plate" Parent="3b372d38-c660-4dca-a954-ada9a38d7e24" xsi:type="e3d:BoxTubeVisual">
+      <Id>6b4b4701-3c18-47c7-b899-cf3a682e64d2</Id>
+      <P xsi:type="e3d:BoxTubeProperties">
+        <CastsShadow>0</CastsShadow>
+        <CentreX>
+          <Material>
+            <MeshMaterial xsi:type="e3d:MeshMaterial">
+              <Diffuse>-4144960</Diffuse>
+              <Reflectivity>0.05</Reflectivity>
+            </MeshMaterial>
+          </Material>
+        </CentreX>
+        <CentreZ>
+          <Material>
+            <MeshMaterial xsi:type="e3d:MeshMaterial">
+              <Diffuse>-4144960</Diffuse>
+              <Reflectivity>0.05</Reflectivity>
+            </MeshMaterial>
+          </Material>
+        </CentreZ>
+        <CornerXmaxZmax>
+          <Radius>0.175</Radius>
+        </CornerXmaxZmax>
+        <CornerXmaxZmin>
+          <Radius>0.175</Radius>
+        </CornerXmaxZmin>
+        <CornerXminZmax>
+          <Radius>0.175</Radius>
+        </CornerXminZmax>
+        <CornerXminZmin>
+          <Radius>0.175</Radius>
+        </CornerXminZmin>
+        <CurveRadius>1</CurveRadius>
+        <Depth>0.35</Depth>
+        <EndYmax>
+          <Material>
+            <MeshMaterial xsi:type="e3d:MeshMaterial">
+              <Diffuse>-29696</Diffuse>
+              <Reflectivity>0.05</Reflectivity>
+            </MeshMaterial>
+          </Material>
+          <Visible>1</Visible>
+        </EndYmax>
+        <EndYmin>
+          <Material>
+            <MeshMaterial xsi:type="e3d:MeshMaterial">
+              <Diffuse>-4144960</Diffuse>
+              <Reflectivity>0.05</Reflectivity>
+            </MeshMaterial>
+          </Material>
+        </EndYmin>
+        <FrictionMaterial>
+          <Name>Corrugated</Name>
+        </FrictionMaterial>
+        <Height>0.01</Height>
+        <Layer>_E3D_Scripts</Layer>
+        <NewNameExpr>
+          <E>"BoxTube"+ID</E>
+        </NewNameExpr>
+        <OuterMaterial>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-7586816</Diffuse>
+            <Reflectivity>0.05</Reflectivity>
+          </MeshMaterial>
+        </OuterMaterial>
+        <PhysicsEnabled>0</PhysicsEnabled>
+        <Selectable>0</Selectable>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <StyleSetName>BoxTubeVisual</StyleSetName>
+        <Type>BoxTubeVisual</Type>
+        <Width>1.35</Width>
+      </P>
+    </V>
+    <V Name="Label" Parent="3b372d38-c660-4dca-a954-ada9a38d7e24" xsi:type="e3d:TextVisual">
+      <LR>0.13000011|0.009000001||1.5707963|-3.1415925|-3.1415925</LR>
+      <Id>f45a5838-ac81-4b71-ad53-cae4f3fad2fd</Id>
+      <P xsi:type="e3d:TextProperties">
+        <Bold>1</Bold>
+        <CastsShadow>0</CastsShadow>
+        <Layer>_E3D_Scripts</Layer>
+        <LineHeight>0.11</LineHeight>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-16777216</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Text"+ID</E>
+        </NewNameExpr>
+        <Selectable>0</Selectable>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Text>Truck Arrival</Text>
+        <VerticalAlign xsi:type="e3d:VAlign">Center</VerticalAlign>
       </P>
     </V>
     <V Name="Line_CraneArea" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxTubeVisual">
@@ -4185,12 +4593,12 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       </P>
     </V>
     <V Name="Floor_Warehouse" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
-      <LR>0.5|0.001|-7|||</LR>
+      <LR>3.5|0.001|-10|||</LR>
       <ILR>|||||</ILR>
       <Id>5043e4d6-2ee7-4d5d-a11e-a357376a18ba</Id>
       <P xsi:type="e3d:BoxProperties">
         <CastsShadow>0</CastsShadow>
-        <Depth>8</Depth>
+        <Depth>14</Depth>
         <ExtraMaterials>
           <MeshMaterials>
             <e xsi:type="e3d:MeshMaterial">
@@ -4216,7 +4624,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         </NewNameExpr>
         <PhysicsEnabled>0</PhysicsEnabled>
         <Type>Box</Type>
-        <Width>11</Width>
+        <Width>17</Width>
       </P>
     </V>
     <V Name="Wall_WhDock_2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
@@ -4329,6 +4737,42 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Thickness>0.08</Thickness>
         <Type>BoxTubeVisual</Type>
         <Width>2.8</Width>
+      </P>
+    </V>
+    <V Name="Floor_Ground" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
+      <LR>-8.5|0.0005|-2.5|||</LR>
+      <ILR>|||||</ILR>
+      <Id>5a50040d-9985-4a5f-a811-c28bd66332fb</Id>
+      <P xsi:type="e3d:BoxProperties">
+        <CastsShadow>0</CastsShadow>
+        <Depth>160</Depth>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-1</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <FrictionMaterial>
+          <Name>Corrugated</Name>
+        </FrictionMaterial>
+        <Height>0.001</Height>
+        <Layer>_E3D_Floors</Layer>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-12754314</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Box"+ID</E>
+        </NewNameExpr>
+        <PhysicsEnabled>0</PhysicsEnabled>
+        <Selectable>0</Selectable>
+        <Type>Box</Type>
+        <Width>160</Width>
       </P>
     </V>
     <V Name="PalletizerLogic2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
@@ -4822,12 +5266,12 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Type>Pallet 1.2x0.8</Type>
       </P>
     </V>
-    <V Name="Wall_Front" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
-      <LR>6|0.6|-7|||</LR>
-      <ILR>-1|0.6|-4|||</ILR>
-      <Id>858f735f-749e-456b-949d-a421621d7c66</Id>
+    <V Name="Wall_CorridorGreen_2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
+      <LR>|0.6|21.3|||</LR>
+      <ILR>-1.5|0.6|3|||</ILR>
+      <Id>851f56e6-b706-4235-a4d3-c5a4cb1e44bf</Id>
       <P xsi:type="e3d:BoxProperties">
-        <Depth>8.2</Depth>
+        <Depth>1.6</Depth>
         <ExtraMaterials>
           <MeshMaterials>
             <e xsi:type="e3d:MeshMaterial">
@@ -4854,6 +5298,176 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <PhysicsEnabled>0</PhysicsEnabled>
         <Type>Box</Type>
         <Width>0.2</Width>
+      </P>
+    </V>
+    <V Name="Wall_Front" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
+      <LR>12|0.6|-10|||</LR>
+      <ILR>-1|0.6|-4|||</ILR>
+      <Id>858f735f-749e-456b-949d-a421621d7c66</Id>
+      <P xsi:type="e3d:BoxProperties">
+        <Depth>14.2</Depth>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-1</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <FrictionMaterial>
+          <Name>Corrugated</Name>
+        </FrictionMaterial>
+        <Height>1.2</Height>
+        <Layer>_E3D_Walls</Layer>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-657931</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Box"+ID</E>
+        </NewNameExpr>
+        <PhysicsEnabled>0</PhysicsEnabled>
+        <Type>Box</Type>
+        <Width>0.2</Width>
+      </P>
+    </V>
+    <V Name="Pallet5" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-16.6|0.0721|13.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>8f20f24f-98f8-4261-aa62-64100bc768b0</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
       </P>
     </V>
     <V Name="Line_Staging1" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxTubeVisual">
@@ -4932,6 +5546,40 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Thickness>0.08</Thickness>
         <Type>BoxTubeVisual</Type>
         <Width>3.6</Width>
+      </P>
+    </V>
+    <V Name="Wall_CorridorBlue_2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
+      <LR>-18.475|0.6||||</LR>
+      <ILR>3.5|0.6|7.7|||</ILR>
+      <Id>909095f4-1cf5-4c33-a184-827069999a30</Id>
+      <P xsi:type="e3d:BoxProperties">
+        <Depth>0.2</Depth>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-1</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <FrictionMaterial>
+          <Name>Corrugated</Name>
+        </FrictionMaterial>
+        <Height>1.2</Height>
+        <Layer>_E3D_Walls</Layer>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-657931</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Box"+ID</E>
+        </NewNameExpr>
+        <PhysicsEnabled>0</PhysicsEnabled>
+        <Type>Box</Type>
+        <Width>9.25</Width>
       </P>
     </V>
     <V Name="InQueue" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:StraightBeltConveyor">
@@ -6309,11 +6957,11 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       </P>
     </V>
     <V Name="Wall_Dock_2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
-      <LR>-9|0.6|-7|||</LR>
+      <LR>-7|0.6|-11|||</LR>
       <ILR>10|0.6|2|||</ILR>
       <Id>981175e1-9285-434e-98cd-026ae4fbd891</Id>
       <P xsi:type="e3d:BoxProperties">
-        <Depth>8.2</Depth>
+        <Depth>0.2</Depth>
         <ExtraMaterials>
           <MeshMaterials>
             <e xsi:type="e3d:MeshMaterial">
@@ -6339,7 +6987,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         </NewNameExpr>
         <PhysicsEnabled>0</PhysicsEnabled>
         <Type>Box</Type>
-        <Width>0.2</Width>
+        <Width>4.2</Width>
       </P>
     </V>
     <V Name="Wall_ProdWh_1" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
@@ -6377,11 +7025,11 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       </P>
     </V>
     <V Name="Wall_WhDock_3" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
-      <LR>-5|0.6|-8.7|||</LR>
+      <LR>-5|0.6|-11.75|||</LR>
       <ILR>3.5|0.6|3|||</ILR>
       <Id>a6e8ce5a-4e4c-463c-9e51-17afb643b143</Id>
       <P xsi:type="e3d:BoxProperties">
-        <Depth>4.6</Depth>
+        <Depth>10.7</Depth>
         <ExtraMaterials>
           <MeshMaterials>
             <e xsi:type="e3d:MeshMaterial">
@@ -9357,6 +10005,40 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Width>4.7</Width>
       </P>
     </V>
+    <V Name="Wall_CorridorGreen" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
+      <LR>|0.6|7.25|||</LR>
+      <ILR>-1.5|0.6|-2.1999998|||</ILR>
+      <Id>c769f3b0-2ba4-46be-aabb-ea9077626ace</Id>
+      <P xsi:type="e3d:BoxProperties">
+        <Depth>14.5</Depth>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-1</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <FrictionMaterial>
+          <Name>Corrugated</Name>
+        </FrictionMaterial>
+        <Height>1.2</Height>
+        <Layer>_E3D_Walls</Layer>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-657931</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Box"+ID</E>
+        </NewNameExpr>
+        <PhysicsEnabled>0</PhysicsEnabled>
+        <Type>Box</Type>
+        <Width>0.2</Width>
+      </P>
+    </V>
     <V Name="Wall_ProdWh_3" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
       <LR>-23|0.6|9.5|||</LR>
       <ILR>-1.5|0.6|7.7|||</ILR>
@@ -10035,6 +10717,2130 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Thickness>0.012</Thickness>
         <Type>BoxTubeVisual</Type>
         <Width>0.22</Width>
+      </P>
+    </V>
+    <V Name="Wall_CorridorBlue" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
+      <LR>-3.875|0.6||||</LR>
+      <ILR>3.5|0.6|7.7|||</ILR>
+      <Id>d1c4dc07-ed1f-4f5d-916b-5fdd958d9482</Id>
+      <P xsi:type="e3d:BoxProperties">
+        <Depth>0.2</Depth>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-1</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <FrictionMaterial>
+          <Name>Corrugated</Name>
+        </FrictionMaterial>
+        <Height>1.2</Height>
+        <Layer>_E3D_Walls</Layer>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-657931</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Box"+ID</E>
+        </NewNameExpr>
+        <PhysicsEnabled>0</PhysicsEnabled>
+        <Type>Box</Type>
+        <Width>7.95</Width>
+      </P>
+    </V>
+    <V Name="Truck" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
+      <LR>-31|0.04499846|-7|||</LR>
+      <ILR>5.798996|0.04499846|-5.203417||6.690645E-06|</ILR>
+      <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+      <P xsi:type="e3d:BoxProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <AttachToConveyor>1</AttachToConveyor>
+        <CastsShadow>0</CastsShadow>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>AccumulationDistance</Name>
+              <Description>The minimum spacing to maintain between this vehicle and the next, not including front and rear offsets of the vehicles.</Description>
+              <Hidden>1</Hidden>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Accumulation</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">0.1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>AccumulationReleaseDelay</Name>
+              <Description>The number of seconds to wait before attempting to unblock the vehicle when stationary, after the leading vehicle begins motion.</Description>
+              <Hidden>1</Hidden>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Accumulation</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>AffectsPathWeighting</Name>
+              <Description>If true, when this vehicle is inhibited it increases the weighting of the occupying track segment (effect not visible). Other vehicles will find routes avoiding this vehicle when inhibited, if possible.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Vehicle</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>AutoFillPitch</Name>
+              <Description>The distance between vehicles when using AutoFill. On a loop, excess space will be equally distributed between all vehicles.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>AutoFill</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">2</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>AvoidCollisionsOnTrack</Name>
+              <Description>If true, collision avoidance will be enabled for the vehicle while driving on track.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Accumulation</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>CanBeAssigned</Name>
+              <Description>If true, this vehicle is eligible to be assigned pickup jobs by the default job assignment.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Vehicle</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>CanBeAssignedOnReset</Name>
+              <Description>The value to set CanBeAssigned to, upon resetting the model.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Vehicle</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ChargeWhileParked</Name>
+              <Description>If True and "Park" Visual Reference is set, vehicle will charge whilst at "Park" location, until a job is allocated.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Vehicle</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ClearSensorDelay</Name>
+              <Description>The number of seconds to wait before unblocking the vehicle's front sensor, after the FrontSensorRange has been cleared.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Accumulation</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>DistancePerCharge</Name>
+              <Description>How far this vehicle can travel on a single charge</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Battery</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">100</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>FrontOffset</Name>
+              <Description>Effective front location of vehicle, taken into consideration when accumulating vehicles and triggering Control Point events. The front location is calculated as the track position of the local origin of the vehicle plus this value, without considering the CAD.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Accumulation</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">2.86</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>FrontSensorRange</Name>
+              <Description>Size of front sensor; distance required for vehicle to fully decelerate (i.e. (1/2 * max speed) * (max speed / decel)).</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Accumulation</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">0.5</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>HangVertically</Name>
+              <Description>Can be set to True to allow non-overhead vehicles to hang vertically when traversing vertical track systems. The value can also be set to True for Front and Rear Trackers of a Carrier when modeling inclines. Default: False.</Description>
+              <Category>Vehicle</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsDualPoint</Name>
+              <Category>Vehicle</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsFixed</Name>
+              <Description>If true, overhead vehicles will not wait to be picked up by a dog to begin movement, optimizing performance.</Description>
+              <Category>Vehicle</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>NumCharged</Name>
+              <Description>The total number of times the vehicle has charged either partially or fully.</Description>
+              <ReadOnly>1</ReadOnly>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Sim3D</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>NumCompletedDropoffs</Name>
+              <Description>The sum of loads from all completed delivery jobs, with destination outside the track system.</Description>
+              <ReadOnly>1</ReadOnly>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Sim3D</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>NumCompletedPickups</Name>
+              <Description>The sum of loads from all completed pickup jobs.</Description>
+              <ReadOnly>1</ReadOnly>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Sim3D</Category>
+              <Type>xsd:int</Type>
+              <Value xsi:type="xsd:int">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>OffsetVisualizationEnabled</Name>
+              <Description>When enabled, the vehicle will have a visual overlay displaying the effective length according to the front and rear offsets.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Visualization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>OptimizedAccumulationEnabled</Name>
+              <Description>If true, the vehicle will follow the leading vehicle as close as possible while maintaining the AccumulationDistance. If false, the vehicle will be conservative when maintaining the AccumulationDistance and follow further behind the leading vehicle when in motion.</Description>
+              <Hidden>1</Hidden>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Accumulation</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>Park</Name>
+              <Description>Location for vehicle to drive to when Idle</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Vehicle</Category>
+              <Type>e3d:VisualReference</Type>
+              <Value xsi:type="e3d:VisualReference" />
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>RearOffset</Name>
+              <Description>Effective rear location of vehicle, taken into consideration when accumulating vehicles and triggering Control Point events. Usually a negative value. The rear location is calculated as the track position of the local origin of the vehicle plus this value, without considering the CAD.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Accumulation</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">-2.872</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>RotationEnabled</Name>
+              <Description>If true, the rotation of this vehicle will be updated as it moves around the Track System. If false, the initial rotation of this vehicle will be maintained.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Vehicle</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ShowTargetLabel</Name>
+              <Description>If true, the TargetLabel Visual will display the current target.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Debug</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ShowTaskLabel</Name>
+              <Description>If true, the TaskLabel Visual will display information relating to the current job.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Debug</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>SpeedLimitMode</Name>
+              <Description>The mode of speed limit enforcement to be used by vehicles.
+
+Default: A track section will apply its speed limitto the vehicle once the vehicle's origin enters the track section, and it will not be cleareduntil the vehicle's origin leaves the track section.
+
+Strict: The vehicle will decelerate to obey the speed limit of track segments ahead of time.When the vehicle's front edge reaches the segment it will already be obeying the speed limitand when the rear edge of the vehicle clears the segment it will stop obeying the speed limit.Vehicles will travel at or below track section speed limits when any part of the vehicle iswithin a speed limit segment on the current path.
+
+Manual: Speed limits from track sections will not be applied to vehicles. Speed limits may be setvia scripting without being overriden by internal Vehicle Framework behaviours.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Vehicle</Category>
+              <Type>Demo3D.VehicleFramework.SpeedLimitMode</Type>
+              <Value xsi:type="Demo3D.VehicleFramework.SpeedLimitMode">Default</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>TargetTolerance</Name>
+              <Description>The tolerance for whether the vehicle is considered to be already at the target, when a DriveTo command is issued.</Description>
+              <Hidden>1</Hidden>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>DriveModule</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">0.05</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>UseSensorRange</Name>
+              <Description>If true, the vehicle will use FrontSensorRange to determine when to start/stop to avoid collisions. If false, the vehicle will stop as necessary to maintain the minimum spacing given by AccumulationDistance.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Accumulation</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>VehicleAcceleration</Name>
+              <Category>Vehicle Speed</Category>
+              <Type>e3d:AccelerationProperty</Type>
+              <Value xsi:type="e3d:AccelerationProperty">2</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>VehicleDeceleration</Name>
+              <Category>Vehicle Speed</Category>
+              <Type>e3d:AccelerationProperty</Type>
+              <Value xsi:type="e3d:AccelerationProperty">4</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>VehicleList</Name>
+              <Description>If vehicle is not track-based, bind reference to appropriate Track System Controller. If vehicle is track-based, bind reference to a Control Point for non-global dispatching.</Description>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Vehicle</Category>
+              <Type>e3d:VisualReference</Type>
+              <Value xsi:type="e3d:VisualReference" />
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>VehicleSpeed</Name>
+              <Category>Vehicle Speed</Category>
+              <Type>e3d:SpeedProperty</Type>
+              <Value xsi:type="e3d:SpeedProperty">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>VehicleStatus</Name>
+              <Description>The current status of the vehicle.</Description>
+              <ReadOnly>1</ReadOnly>
+              <CS>
+                <Id>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Id>
+              </CS>
+              <Category>Sim3D</Category>
+              <Type>xsd:string</Type>
+              <Value xsi:type="xsd:string">Idle</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <Depth>0.4</Depth>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-1</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <FrictionMaterial>
+          <Name>Corrugated</Name>
+        </FrictionMaterial>
+        <GravityEnabled>0</GravityEnabled>
+        <Height>0.05</Height>
+        <InitialParentOnReset>
+          <Type>e3d:SceneVisual</Type>
+        </InitialParentOnReset>
+        <InitialPositionOnReset>1</InitialPositionOnReset>
+        <Layer>Vehicles</Layer>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-9868951</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NativeTypeName>Demo3D.VehicleFramework.Vehicle</NativeTypeName>
+        <NewNameExpr>
+          <E>"Truck"+ID</E>
+        </NewNameExpr>
+        <PhysicsEnabled>0</PhysicsEnabled>
+        <ScriptKey>
+          <Id>5e32eb00-a6b6-4adb-a77e-949ceaa98d47</Id>
+        </ScriptKey>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Color</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Material</e>
+                <e xsi:type="xsd:string">Color</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>DistancePerCharge</Alias>
+              <Path>
+                <e xsi:type="xsd:string">DistancePerCharge</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>VehicleSpeed</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VehicleSpeed</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>VehicleAcceleration</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VehicleAcceleration</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>VehicleDeceleration</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VehicleDeceleration</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>FrontOffset</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrontOffset</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>RearOffset</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RearOffset</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Park</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Park</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>VehicleList</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VehicleList</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>IsFixed</Alias>
+              <Path>
+                <e xsi:type="xsd:string">IsFixed</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>FrontSensorRange</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrontSensorRange</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>HangVertically</Alias>
+              <Path>
+                <e xsi:type="xsd:string">HangVertically</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ChargeWhileParked</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ChargeWhileParked</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>AffectsPathWeighting</Alias>
+              <Path>
+                <e xsi:type="xsd:string">AffectsPathWeighting</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>RotationEnabled</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RotationEnabled</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>AvoidCollisionsOnTrack</Alias>
+              <Path>
+                <e xsi:type="xsd:string">AvoidCollisionsOnTrack</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>AccumulationDistance</Alias>
+              <Path>
+                <e xsi:type="xsd:string">AccumulationDistance</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>UseSensorRange</Alias>
+              <Path>
+                <e xsi:type="xsd:string">UseSensorRange</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ClearSensorDelay</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ClearSensorDelay</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>AutoFillPitch</Alias>
+              <Path>
+                <e xsi:type="xsd:string">AutoFillPitch</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>TargetTolerance</Alias>
+              <Path>
+                <e xsi:type="xsd:string">TargetTolerance</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ShowTaskLabel</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ShowTaskLabel</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ShowTargetLabel</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ShowTargetLabel</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>OffsetVisualizationEnabled</Alias>
+              <Path>
+                <e xsi:type="xsd:string">OffsetVisualizationEnabled</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>CanBeAssigned</Alias>
+              <Path>
+                <e xsi:type="xsd:string">CanBeAssigned</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>CanBeAssignedOnReset</Alias>
+              <Path>
+                <e xsi:type="xsd:string">CanBeAssignedOnReset</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>OptimizedAccumulationEnabled</Alias>
+              <Path>
+                <e xsi:type="xsd:string">OptimizedAccumulationEnabled</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>AccumulationReleaseDelay</Alias>
+              <Path>
+                <e xsi:type="xsd:string">AccumulationReleaseDelay</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>SpeedLimitMode</Alias>
+              <Path>
+                <e xsi:type="xsd:string">SpeedLimitMode</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ChargeSystem</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ChargeSystem</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Tracking>
+          <Position>
+            <E>21.8543891906738</E>
+          </Position>
+          <SpeedZ>
+            <MotorEnabled>0</MotorEnabled>
+          </SpeedZ>
+        </Tracking>
+        <TransferState />
+        <Type>Truck</Type>
+        <Visible>0</Visible>
+        <Width>1.85</Width>
+      </P>
+      <CN>
+        <e>
+          <Name>Start</Name>
+          <Start>-0.15067565|1.3941782|-1.498137</Start>
+          <End>-0.15067565|1.3941782|-1.498137</End>
+          <Normal>||-1</Normal>
+          <Parent>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Parent>
+          <STE>0</STE>
+          <AC>0</AC>
+          <Enabled>0</Enabled>
+          <TXD>1</TXD>
+        </e>
+        <e>
+          <Name>End</Name>
+          <Start>-0.15067565|1.3941782|1.4981426</Start>
+          <End>-0.15067565|1.3941782|1.4981426</End>
+          <Normal>||1</Normal>
+          <Parent>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Parent>
+          <STE>1</STE>
+          <Enabled>0</Enabled>
+          <TXD>2</TXD>
+        </e>
+      </CN>
+    </V>
+    <V Name="TowHook" Parent="d55946e1-906f-4f39-8ec1-fd7699e9ba8e" xsi:type="e3d:CylinderVisual">
+      <LR>-1.905967|0.9237451|-1.212347E-05||1.570789|</LR>
+      <Id>17522d6a-0d67-44eb-a739-4a7cfd860a94</Id>
+      <P xsi:type="e3d:CylinderProperties">
+        <CastsShadow>0</CastsShadow>
+        <Draggable>0</Draggable>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2894893</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5658199</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16777216</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <Length>0.3</Length>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-15198184</Diffuse>
+            <Reflectivity>0.15</Reflectivity>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Cylinder"+ID</E>
+        </NewNameExpr>
+        <Radius>0.04</Radius>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+        <Type>Cylinder</Type>
+      </P>
+    </V>
+    <V Name="ZugmaschineCAD" Parent="d55946e1-906f-4f39-8ec1-fd7699e9ba8e" xsi:type="e3d:GroupObject">
+      <LR>|1.663817|||-6.418875E-06|</LR>
+      <Id>a566c934-e1b2-424f-8dc7-5425437ebd10</Id>
+      <P xsi:type="e3d:GroupProperties">
+        <NewNameExpr>
+          <E>"ZugmaschineCAD"</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>ZugmaschineCAD</Type>
+      </P>
+    </V>
+    <V Name="Cube_012" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>2.360197|-1.192981|-1.07777|-1.569761||1.570796</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>0aeec364-3914-4978-9bac-a795d4df8d12</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-11776948</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>a68a68c8-21c7-495b-8122-22c4a9d7ca8a</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Cube_015" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-2.745026|-0.8772013|-0.8925039|-1.569761||1.570796</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>0f1614c0-a222-4c40-b688-3422ded0f956</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15198184</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-8912639</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-6077952</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5526613</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>6b875cc3-6766-435c-8b66-36e1bd43aa03</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Cube_013" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>2.360281|-0.9491129|-1.07777|-1.569761||1.570796</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>1086029a-c485-4533-8379-d68f359cce92</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-11776948</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>fa271706-73e6-46b1-92b6-56e94b2ce514</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Circle_001" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-2.111529|-1.080464|1.233763|1.192092E-06|3.141593|-1.570451</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>269e8619-2f78-4541-bb11-1531cdd0719f</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15198184</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>30acfb7c-44cc-4a64-adfd-90af0a8cc460</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Cube_011" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>2.360197|-1.192981|1.077772|1.569761||1.570796</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>2dd9e129-f8ce-47e8-bb5a-671d88f840e4</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-11776948</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>85665a83-f7be-4853-a038-02d37706163c</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Cube_003" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-2.085417|-0.6300677||1.569761||1.570796</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>2f520519-ed2a-4e77-b668-d2e3f653bf86</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15198184</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>d5de7948-f843-417f-9fb9-61004b4f0193</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="WheelFL" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:GroupObject">
+      <LR>1.456799|-1.169315|1.041672||6.418875E-06|</LR>
+      <Id>348c8b1f-301b-4979-afab-c83fd966f6c9</Id>
+      <P xsi:type="e3d:GroupProperties">
+        <NewNameExpr>
+          <E>"Group"+ID</E>
+        </NewNameExpr>
+        <StrictPicking>1</StrictPicking>
+      </P>
+    </V>
+    <V Name="Follower Wheel3" Parent="348c8b1f-301b-4979-afab-c83fd966f6c9" xsi:type="e3d:CylinderVisual">
+      <LR>||||1.570796|1.570796</LR>
+      <Id>183f9c7b-62f1-40f3-b651-8a8f8e071e00</Id>
+      <P xsi:type="e3d:CylinderProperties">
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ContextVisual</Name>
+              <CS>
+                <Id>183f9c7b-62f1-40f3-b651-8a8f8e071e00</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>e3d:VisualReference</Type>
+              <Value xsi:type="e3d:VisualReference">
+                <Type>e3d:BoxVisual</Type>
+              </Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>DirectionMultiplier</Name>
+              <CS>
+                <Id>183f9c7b-62f1-40f3-b651-8a8f8e071e00</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>Enabled</Name>
+              <CS>
+                <Id>183f9c7b-62f1-40f3-b651-8a8f8e071e00</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>EnabledInSimulationMode</Name>
+              <CS>
+                <Id>183f9c7b-62f1-40f3-b651-8a8f8e071e00</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ShowIndicator</Name>
+              <CS>
+                <Id>183f9c7b-62f1-40f3-b651-8a8f8e071e00</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2894893</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5658199</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16777216</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <Length>0.08</Length>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-1</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Follower Wheel"+ID</E>
+        </NewNameExpr>
+        <Radius>0.15</Radius>
+        <ScriptKey>
+          <Id>982924da-fff0-47a7-800e-647ab4ca5d5a</Id>
+        </ScriptKey>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Radius</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Radius</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Length</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Length</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Color</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Material</e>
+                <e xsi:type="xsd:string">Color</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Enabled</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Enabled</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>EnabledInSimulationMode</Alias>
+              <Path>
+                <e xsi:type="xsd:string">EnabledInSimulationMode</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ShowIndicator</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ShowIndicator</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>DirectionMultiplier</Alias>
+              <Path>
+                <e xsi:type="xsd:string">DirectionMultiplier</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ContextVisual</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ContextVisual</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Follower Wheel</Type>
+        <Visible>0</Visible>
+      </P>
+    </V>
+    <V Name="RotateVisual" Parent="183f9c7b-62f1-40f3-b651-8a8f8e071e00" xsi:type="e3d:CylinderVisual">
+      <Id>39225d1d-8777-4e6b-bcd8-68b7ee0a9768</Id>
+      <P xsi:type="e3d:CylinderProperties">
+        <CastsShadow>0</CastsShadow>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2894893</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5658199</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16777216</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <Length>0.08</Length>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-1</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Cylinder"+ID</E>
+        </NewNameExpr>
+        <Radius>0.15</Radius>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>RotateVisual</Type>
+        <Visible>0</Visible>
+      </P>
+    </V>
+    <V Name="Circle_004" Parent="39225d1d-8777-4e6b-bcd8-68b7ee0a9768" xsi:type="e3d:ImportedMeshVisual">
+      <LR>|-5.111615E-05|-3.827745E-05|1.570791|-0.7617657|-3.086982</LR>
+      <Id>85d9122b-1c41-4f25-859f-3a7aaced1353</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15724528</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-8224126</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>38e9b93a-3b45-4629-a94c-02e83c96d3be</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Cube_014" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-2.745026|-0.8772013|0.8925017|1.569761||1.570796</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>37ca055c-804b-4f62-85d5-a198c8efd0f2</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15198184</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-8912639</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-3397888</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5526613</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>ce7872e3-5551-4924-8524-ad98c58b17ef</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Cylinder_051" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>1.45598|-1.168378|||3.141593|-1.570451</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>59518a5b-2c87-4da7-b7fc-ca99ce2f1b1d</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15198184</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>2513f418-ed57-4af4-b09f-7936677fc564</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Cube_009" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>2.46532|0.8720918||1.569761||1.570796</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>5f61895f-76f7-43e9-8d29-21872dc79401</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15198184</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16709870</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>67f5df3a-3079-4d45-b18d-81e93e439755</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="WheelRR" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:CylinderVisual">
+      <LR>-2.109938|-1.168015|-0.8730786|-1.569214|6.418875E-06|</LR>
+      <Id>67cbea62-920d-4e2f-b165-e5c5c724e905</Id>
+      <P xsi:type="e3d:CylinderProperties">
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2894893</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5658199</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16777216</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <Length>0.08</Length>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-9868951</Diffuse>
+            <Reflectivity>0.07</Reflectivity>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Cylinder"+ID</E>
+        </NewNameExpr>
+        <Radius>0.03</Radius>
+        <Type>Cylinder</Type>
+      </P>
+    </V>
+    <V Name="Follower Wheel" Parent="67cbea62-920d-4e2f-b165-e5c5c724e905" xsi:type="e3d:CylinderVisual">
+      <LR>|1.624754E-05|-1.100007E-05||1.570796|3.140501</LR>
+      <Id>5897a985-475e-4383-a2c0-844b60b33069</Id>
+      <P xsi:type="e3d:CylinderProperties">
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ContextVisual</Name>
+              <CS>
+                <Id>5897a985-475e-4383-a2c0-844b60b33069</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>e3d:VisualReference</Type>
+              <Value xsi:type="e3d:VisualReference">
+                <Type>e3d:BoxVisual</Type>
+              </Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>DirectionMultiplier</Name>
+              <CS>
+                <Id>5897a985-475e-4383-a2c0-844b60b33069</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>Enabled</Name>
+              <CS>
+                <Id>5897a985-475e-4383-a2c0-844b60b33069</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>EnabledInSimulationMode</Name>
+              <CS>
+                <Id>5897a985-475e-4383-a2c0-844b60b33069</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ShowIndicator</Name>
+              <CS>
+                <Id>5897a985-475e-4383-a2c0-844b60b33069</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2894893</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5658199</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16777216</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <Length>0.08</Length>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-1</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Follower Wheel"+ID</E>
+        </NewNameExpr>
+        <Radius>0.15</Radius>
+        <ScriptKey>
+          <Id>982924da-fff0-47a7-800e-647ab4ca5d5a</Id>
+        </ScriptKey>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Radius</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Radius</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Length</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Length</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Color</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Material</e>
+                <e xsi:type="xsd:string">Color</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Enabled</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Enabled</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>EnabledInSimulationMode</Alias>
+              <Path>
+                <e xsi:type="xsd:string">EnabledInSimulationMode</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ShowIndicator</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ShowIndicator</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>DirectionMultiplier</Alias>
+              <Path>
+                <e xsi:type="xsd:string">DirectionMultiplier</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ContextVisual</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ContextVisual</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Follower Wheel</Type>
+        <Visible>0</Visible>
+      </P>
+    </V>
+    <V Name="RotateVisual" Parent="5897a985-475e-4383-a2c0-844b60b33069" xsi:type="e3d:CylinderVisual">
+      <Id>bc5eded9-4c16-4f83-9b97-56068ecc7b1d</Id>
+      <P xsi:type="e3d:CylinderProperties">
+        <CastsShadow>0</CastsShadow>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2894893</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5658199</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16777216</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <Length>0.08</Length>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-1</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Cylinder"+ID</E>
+        </NewNameExpr>
+        <Radius>0.15</Radius>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>RotateVisual</Type>
+        <Visible>0</Visible>
+      </P>
+    </V>
+    <V Name="Group10" Parent="bc5eded9-4c16-4f83-9b97-56068ecc7b1d" xsi:type="e3d:GroupObject">
+      <LR>-9.141439E-06|6.029071E-05|5.017363E-05|6.719112E-06|-1.017601|1.571287</LR>
+      <Id>64cba576-004c-40a1-b8ed-932e0e1e8b2e</Id>
+      <P xsi:type="e3d:GroupProperties">
+        <NewNameExpr>
+          <E>"Group"+ID</E>
+        </NewNameExpr>
+        <StrictPicking>1</StrictPicking>
+      </P>
+    </V>
+    <V Name="Circle_008" Parent="64cba576-004c-40a1-b8ed-932e0e1e8b2e" xsi:type="e3d:ImportedMeshVisual">
+      <LR>0.1686859||-3.814697E-06||-1.570796|-1.570451</LR>
+      <ILR>0.8730316|-0.5420651|-2.169956|1.569705|1.570797|1.570796</ILR>
+      <Id>35daa7c6-6caa-430e-9cf1-4c6ebeb83cf2</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15724528</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-8224126</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>a457086e-eb20-44c6-8be1-c0e3db9c0855</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Circle_006" Parent="64cba576-004c-40a1-b8ed-932e0e1e8b2e" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-0.1686783||-3.814697E-06||-1.570796|-1.570451</LR>
+      <ILR>0.8730316|-0.5420651|-2.169956|1.569705|1.570797|1.570796</ILR>
+      <Id>720cc56c-5ea5-4f21-8d94-2769fb3432f5</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15724528</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-8224126</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>ff15856f-14b8-47bd-b112-76ff3363d00e</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Cylinder_001" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-0.5879456|-1.176141|-0.6787282|-0.0003445742|-1.570796|3.141592</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>70f993fc-8a6c-45b2-88e1-7e138f30b5e8</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-8224126</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>f7e5490f-a0a5-446c-9ff0-b8ce1737ab90</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Circle_002" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-2.111529|-1.080464|-1.233771|-1.311414E-06||-1.571142</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>a7c64029-9274-4d86-9e24-9d136f68f7bb</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15198184</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>966bccdb-ec1b-4760-8379-69cf5ab2d47d</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="WheelRL" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:CylinderVisual">
+      <LR>-2.109939|-1.168015|0.8730189|-1.569252|6.418875E-06|</LR>
+      <Id>a96d679e-bcac-4567-9f59-f1713c2e775e</Id>
+      <P xsi:type="e3d:CylinderProperties">
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2894893</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5658199</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16777216</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <Length>0.08</Length>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-9868951</Diffuse>
+            <Reflectivity>0.07</Reflectivity>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Cylinder"+ID</E>
+        </NewNameExpr>
+        <Radius>0.03</Radius>
+        <Type>Cylinder</Type>
+      </P>
+    </V>
+    <V Name="Follower Wheel" Parent="a96d679e-bcac-4567-9f59-f1713c2e775e" xsi:type="e3d:CylinderVisual">
+      <LR>|1.624754E-05|-1.100007E-05||1.570796|3.140501</LR>
+      <Id>1f751692-a35f-4563-968f-caa1fc4a30fe</Id>
+      <P xsi:type="e3d:CylinderProperties">
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ContextVisual</Name>
+              <CS>
+                <Id>1f751692-a35f-4563-968f-caa1fc4a30fe</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>e3d:VisualReference</Type>
+              <Value xsi:type="e3d:VisualReference">
+                <Type>e3d:BoxVisual</Type>
+              </Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>DirectionMultiplier</Name>
+              <CS>
+                <Id>1f751692-a35f-4563-968f-caa1fc4a30fe</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>Enabled</Name>
+              <CS>
+                <Id>1f751692-a35f-4563-968f-caa1fc4a30fe</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>EnabledInSimulationMode</Name>
+              <CS>
+                <Id>1f751692-a35f-4563-968f-caa1fc4a30fe</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ShowIndicator</Name>
+              <CS>
+                <Id>1f751692-a35f-4563-968f-caa1fc4a30fe</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2894893</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5658199</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16777216</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <Length>0.08</Length>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-1</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Follower Wheel"+ID</E>
+        </NewNameExpr>
+        <Radius>0.15</Radius>
+        <ScriptKey>
+          <Id>982924da-fff0-47a7-800e-647ab4ca5d5a</Id>
+        </ScriptKey>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Radius</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Radius</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Length</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Length</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Color</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Material</e>
+                <e xsi:type="xsd:string">Color</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Enabled</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Enabled</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>EnabledInSimulationMode</Alias>
+              <Path>
+                <e xsi:type="xsd:string">EnabledInSimulationMode</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ShowIndicator</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ShowIndicator</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>DirectionMultiplier</Alias>
+              <Path>
+                <e xsi:type="xsd:string">DirectionMultiplier</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ContextVisual</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ContextVisual</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Follower Wheel</Type>
+        <Visible>0</Visible>
+      </P>
+    </V>
+    <V Name="RotateVisual" Parent="1f751692-a35f-4563-968f-caa1fc4a30fe" xsi:type="e3d:CylinderVisual">
+      <Id>610bd3fb-6535-43df-a4c2-bcfc02769063</Id>
+      <P xsi:type="e3d:CylinderProperties">
+        <CastsShadow>0</CastsShadow>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2894893</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5658199</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16777216</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <Length>0.08</Length>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-1</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Cylinder"+ID</E>
+        </NewNameExpr>
+        <Radius>0.15</Radius>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>RotateVisual</Type>
+        <Visible>0</Visible>
+      </P>
+    </V>
+    <V Name="Group7" Parent="610bd3fb-6535-43df-a4c2-bcfc02769063" xsi:type="e3d:GroupObject">
+      <LR>-1.076286E-05|2.176685E-05|4.940427E-05|6.719103E-06|-1.017649|1.571249</LR>
+      <Id>c54ccedd-27f3-457d-a9f8-c3340de096de</Id>
+      <P xsi:type="e3d:GroupProperties">
+        <NewNameExpr>
+          <E>"Group"+ID</E>
+        </NewNameExpr>
+        <StrictPicking>1</StrictPicking>
+      </P>
+    </V>
+    <V Name="Circle_009" Parent="c54ccedd-27f3-457d-a9f8-c3340de096de" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-0.1686783||-3.814697E-06||-1.570796|-1.570451</LR>
+      <ILR>-0.873024|-0.5420651|-2.169956|1.569705|1.570797|1.570796</ILR>
+      <Id>dc00b531-95e7-4578-9ff9-295e9c4db5e2</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15724528</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-8224126</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>19def957-04ed-4e8c-b8f3-cb5df7353409</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Circle_007" Parent="c54ccedd-27f3-457d-a9f8-c3340de096de" xsi:type="e3d:ImportedMeshVisual">
+      <LR>0.1686859||-3.814697E-06||-1.570796|-1.570451</LR>
+      <ILR>-0.873024|-0.5420651|-2.169956|1.569705|1.570797|1.570796</ILR>
+      <Id>fba661b8-305d-489c-8456-af07d101c4cb</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15724528</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-8224126</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>747c1dc8-9afd-4548-9e10-d0bd37ecb2cc</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Cube_010" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>2.360281|-0.9491129|1.077772|1.569761||1.570796</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>aa3f43ae-531c-4ab8-a89a-c83cce780670</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-11776948</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>d7406db6-18af-40fd-a0df-818d2193e478</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Cylinder_050" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-2.110901|-1.167147|||3.141593|-1.570451</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>adc10c2a-bb17-41d7-bd5d-0d0be6df0be4</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15198184</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>9ef73da2-0edd-494c-bc2b-36248756b078</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Circle" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>0.05998426|-1.710129||1.192092E-06|3.141593|-1.570451</LR>
+      <ILR>0.05998378|-1.710129|1.728149E-06|1.569551||1.570796</ILR>
+      <Id>c3f4e6f5-7d8e-4857-9f4c-ec63f8ee5e2a</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-3397888</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15198184</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16709870</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5526613</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>6b895bb6-e6c6-47c3-9489-369124a79748</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="WheelFR" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:GroupObject">
+      <LR>1.4568|-1.169315|-1.041729||6.418875E-06|</LR>
+      <Id>c45799f2-6c0b-472e-83ac-2c8c296d6123</Id>
+      <P xsi:type="e3d:GroupProperties">
+        <NewNameExpr>
+          <E>"Group"+ID</E>
+        </NewNameExpr>
+        <StrictPicking>1</StrictPicking>
+      </P>
+    </V>
+    <V Name="Follower Wheel3" Parent="c45799f2-6c0b-472e-83ac-2c8c296d6123" xsi:type="e3d:CylinderVisual">
+      <LR>||||1.570796|1.570796</LR>
+      <Id>4a3bb4b1-4f9e-4481-9f3a-5aabc12d582d</Id>
+      <P xsi:type="e3d:CylinderProperties">
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ContextVisual</Name>
+              <CS>
+                <Id>4a3bb4b1-4f9e-4481-9f3a-5aabc12d582d</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>e3d:VisualReference</Type>
+              <Value xsi:type="e3d:VisualReference">
+                <Type>e3d:BoxVisual</Type>
+              </Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>DirectionMultiplier</Name>
+              <CS>
+                <Id>4a3bb4b1-4f9e-4481-9f3a-5aabc12d582d</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:double</Type>
+              <Value xsi:type="xsd:double">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>Enabled</Name>
+              <CS>
+                <Id>4a3bb4b1-4f9e-4481-9f3a-5aabc12d582d</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>EnabledInSimulationMode</Name>
+              <CS>
+                <Id>4a3bb4b1-4f9e-4481-9f3a-5aabc12d582d</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>ShowIndicator</Name>
+              <CS>
+                <Id>4a3bb4b1-4f9e-4481-9f3a-5aabc12d582d</Id>
+              </CS>
+              <Category>Control</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">0</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2894893</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5658199</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16777216</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <Length>0.08</Length>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-1</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Follower Wheel"+ID</E>
+        </NewNameExpr>
+        <Radius>0.15</Radius>
+        <ScriptKey>
+          <Id>982924da-fff0-47a7-800e-647ab4ca5d5a</Id>
+        </ScriptKey>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Radius</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Radius</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Length</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Length</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Color</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Material</e>
+                <e xsi:type="xsd:string">Color</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Enabled</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Enabled</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>EnabledInSimulationMode</Alias>
+              <Path>
+                <e xsi:type="xsd:string">EnabledInSimulationMode</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ShowIndicator</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ShowIndicator</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>DirectionMultiplier</Alias>
+              <Path>
+                <e xsi:type="xsd:string">DirectionMultiplier</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>ContextVisual</Alias>
+              <Path>
+                <e xsi:type="xsd:string">ContextVisual</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Follower Wheel</Type>
+        <Visible>0</Visible>
+      </P>
+    </V>
+    <V Name="RotateVisual" Parent="4a3bb4b1-4f9e-4481-9f3a-5aabc12d582d" xsi:type="e3d:CylinderVisual">
+      <Id>304b3417-2d32-48bd-a727-fc6404b1eb0c</Id>
+      <P xsi:type="e3d:CylinderProperties">
+        <CastsShadow>0</CastsShadow>
+        <ExtraMaterials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2894893</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-5658199</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-9868951</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-16777216</Diffuse>
+            </e>
+          </MeshMaterials>
+        </ExtraMaterials>
+        <Length>0.08</Length>
+        <Material>
+          <MeshMaterial xsi:type="e3d:MeshMaterial">
+            <Diffuse>-1</Diffuse>
+          </MeshMaterial>
+        </Material>
+        <NewNameExpr>
+          <E>"Cylinder"+ID</E>
+        </NewNameExpr>
+        <Radius>0.15</Radius>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <Type>RotateVisual</Type>
+        <Visible>0</Visible>
+      </P>
+    </V>
+    <V Name="Circle_005" Parent="304b3417-2d32-48bd-a727-fc6404b1eb0c" xsi:type="e3d:ImportedMeshVisual">
+      <LR>|-5.111615E-05|-3.637629E-05|1.570791|-0.7616768|-3.086982</LR>
+      <Id>f017b87f-fcbc-4092-bbc1-6a148f9ea57e</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-15724528</Diffuse>
+            </e>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-8224126</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>0e7092d6-06a9-4526-bdf0-b4dd1430fcc4</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Cylinder" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-0.5879456|-1.176141|0.6787261|-0.0003458855|-1.570796|</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>ccd7c337-11d2-478d-964a-ec3a4a51fcf5</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-8224126</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>80b4dca4-d211-46d3-b94f-b8eb93c42c39</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Circle_003" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-0.2222418|-1.710032||1.192092E-06|3.141593|-1.570451</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>dddd2b43-770a-403c-9728-15fc3c5253ad</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-8224126</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>ab480a87-3337-408e-b2cb-aef141d922db</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
+      </P>
+    </V>
+    <V Name="Cube" Parent="a566c934-e1b2-424f-8dc7-5425437ebd10" xsi:type="e3d:ImportedMeshVisual">
+      <LR>0.5402364|-0.848505||1.569761||1.570796</LR>
+      <ILR>0.05998378|-1.710129||1.569705||1.570796</ILR>
+      <Id>e7146802-fc65-426e-9dec-6e9f274a8f27</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-11776948</Diffuse>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>0d7f0695-d04b-4c5f-bb34-c2221256b024</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"ImportedMesh"+ID</E>
+        </NewNameExpr>
+        <SelectParentWhenPicked>1</SelectParentWhenPicked>
+        <ShowControlPoints>0</ShowControlPoints>
       </P>
     </V>
     <V Name="MachineQueue" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:StraightBeltConveyor">
@@ -13953,6 +16759,142 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Type>Start</Type>
       </P>
     </V>
+    <V Name="Pallet6" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-6.3|0.0721|13.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>ee09a108-459e-4d87-a000-ae67bdcfaf76</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
     <V Name="MachineOutfeed2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:StraightBeltConveyor">
       <LR>-16|0.83|8.95||4.712389|</LR>
       <ILR>-6.8458796|0.83000046|9.661467|||</ILR>
@@ -17108,7 +20050,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       </P>
     </V>
     <V Name="Forklift2" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
-      <LR>3.713495|0.005|-5.4||3.1415927|</LR>
+      <LR>3.7134948|0.005|-5.4||3.1415927|</LR>
       <ILR>3.500343|0.005000001|-56.16665||1.570797|</ILR>
       <Id>f7544c02-dcb9-4d6a-9d22-70310254555a</Id>
       <P xsi:type="e3d:BoxProperties">
@@ -17771,8 +20713,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       <CN>
         <e>
           <Name>Start</Name>
-          <Start>0.5707606|1.267136|-0.50526863</Start>
-          <End>0.5707606|1.267136|-0.50526863</End>
+          <Start>0.57076097|1.2866241|-0.5051943</Start>
+          <End>0.57076097|1.2866241|-0.5051943</End>
           <Normal>||-1</Normal>
           <Parent>f7544c02-dcb9-4d6a-9d22-70310254555a</Parent>
           <STE>1</STE>
@@ -17781,8 +20723,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         </e>
         <e>
           <Name>End</Name>
-          <Start>0.5707606|1.267136|0.5052486</Start>
-          <End>0.5707606|1.267136|0.5052486</End>
+          <Start>0.57076097|1.2866241|0.505186</Start>
+          <End>0.57076097|1.2866241|0.505186</End>
           <Normal>||1</Normal>
           <Parent>f7544c02-dcb9-4d6a-9d22-70310254555a</Parent>
           <STE>1</STE>
@@ -23906,7 +26848,7 @@ end
     <e xsi:type="e3d:DictionaryEntry">
       <key xsi:type="xsd:string">Default View</key>
       <val xsi:type="e3d:Camera">
-        <Position>8.96019|52.31588|51.537075</Position>
+        <Position>3.6846979|30.466007|20.600386</Position>
         <Target>-1.5274208|2.6640308|-4.4419446</Target>
       </val>
     </e>

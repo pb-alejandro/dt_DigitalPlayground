@@ -1,17 +1,19 @@
 
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2015
+Project("{027F10E1-8D89-465A-A45A-FCF1D5482B3F}") = "TruckController", "TruckController\TruckController.csproj", "{027F10E1-8D89-465A-A45A-FCF1D5482B3F}"
+EndProject
 Project("{EDD3BCE8-EC70-4CD8-B327-CA3FE347FC92}") = "PalletizerController", "PalletizerController\PalletizerController.csproj", "{EDD3BCE8-EC70-4CD8-B327-CA3FE347FC92}"
 EndProject
 Project("{62C7CE02-990E-4D2D-AD8E-2B6B063E0BF5}") = "LoadCreatorsDeleters", "LoadCreatorsDeleters\LoadCreatorsDeleters.csproj", "{62C7CE02-990E-4D2D-AD8E-2B6B063E0BF5}"
 EndProject
 Project("{9DBC25A4-E8C2-4A9C-BF2D-B02AFDD664BA}") = "CraneController", "CraneController\CraneController.csproj", "{9DBC25A4-E8C2-4A9C-BF2D-B02AFDD664BA}"
 EndProject
+Project("{982924DA-FFF0-47A7-800E-647AB4CA5D5A}") = "FollowerWheel", "FollowerWheel.csproj", "{982924DA-FFF0-47A7-800E-647AB4CA5D5A}"
+EndProject
 Project("{6B3965EA-AC40-40CA-9D61-3ABC34CE7963}") = "ForkliftController", "ForkliftController\ForkliftController.csproj", "{6B3965EA-AC40-40CA-9D61-3ABC34CE7963}"
 EndProject
 Project("{48E29792-DDFC-4B4F-B3E3-CF916B32EBDF}") = "MachineController", "MachineController\MachineController.csproj", "{48E29792-DDFC-4B4F-B3E3-CF916B32EBDF}"
-EndProject
-Project("{982924DA-FFF0-47A7-800E-647AB4CA5D5A}") = "FollowerWheel", "FollowerWheel.csproj", "{982924DA-FFF0-47A7-800E-647AB4CA5D5A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -26,18 +28,20 @@ Global
 		{6FF6F69D-EF3A-4DCC-B6E7-554F43943715}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B3109E41-12B4-457B-9C1E-D3D24439EAA4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{B3109E41-12B4-457B-9C1E-D3D24439EAA4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{027F10E1-8D89-465A-A45A-FCF1D5482B3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{027F10E1-8D89-465A-A45A-FCF1D5482B3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EDD3BCE8-EC70-4CD8-B327-CA3FE347FC92}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{EDD3BCE8-EC70-4CD8-B327-CA3FE347FC92}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{62C7CE02-990E-4D2D-AD8E-2B6B063E0BF5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{62C7CE02-990E-4D2D-AD8E-2B6B063E0BF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9DBC25A4-E8C2-4A9C-BF2D-B02AFDD664BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{9DBC25A4-E8C2-4A9C-BF2D-B02AFDD664BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{982924DA-FFF0-47A7-800E-647AB4CA5D5A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{982924DA-FFF0-47A7-800E-647AB4CA5D5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6B3965EA-AC40-40CA-9D61-3ABC34CE7963}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6B3965EA-AC40-40CA-9D61-3ABC34CE7963}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{48E29792-DDFC-4B4F-B3E3-CF916B32EBDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{48E29792-DDFC-4B4F-B3E3-CF916B32EBDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{982924DA-FFF0-47A7-800E-647AB4CA5D5A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{982924DA-FFF0-47A7-800E-647AB4CA5D5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{636C41BB-B8D1-44ED-9B3F-D0A051CAA72E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{636C41BB-B8D1-44ED-9B3F-D0A051CAA72E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B39F4EC3-DB6C-4151-9A95-334F69930F6D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU

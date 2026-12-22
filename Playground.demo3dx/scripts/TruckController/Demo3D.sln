@@ -1,0 +1,17 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2015
+Project("{027F10E1-8D89-465A-A45A-FCF1D5482B3F}") = "TruckController", "TruckController.csproj", "{027F10E1-8D89-465A-A45A-FCF1D5482B3F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{027F10E1-8D89-465A-A45A-FCF1D5482B3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{027F10E1-8D89-465A-A45A-FCF1D5482B3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
