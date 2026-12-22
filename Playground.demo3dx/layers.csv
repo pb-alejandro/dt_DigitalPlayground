@@ -2,6 +2,7 @@ Name,Visible,Color,Presets
 _E3D_Floors,True,#A50000,{}
 _E3D_Scripts,True,#808080,{}
 _E3D_Walls,True,#FF00FF,{}
+Controllers,True,#A56752,{}
 CraneVisuals,True,#0000FF,{}
 Functional Elements,True,#7F0000,{}
 Load Creators,True,#808080,{}
