@@ -1,0 +1,17 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2015
+Project("{48E29792-DDFC-4B4F-B3E3-CF916B32EBDF}") = "MachineController", "MachineController.csproj", "{48E29792-DDFC-4B4F-B3E3-CF916B32EBDF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{48E29792-DDFC-4B4F-B3E3-CF916B32EBDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{48E29792-DDFC-4B4F-B3E3-CF916B32EBDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

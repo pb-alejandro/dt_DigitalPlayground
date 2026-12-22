@@ -34,7 +34,12 @@ function Test-McpPort {
 if (Test-McpPort) { Write-Host "MCP server already listening on port $Port."; return }
 
 # 1. Start Emulate3D with the model if it is not running.
-$proc = Get-Process Demo3D -ErrorAction SilentlyContinue | Select-Object -First 1
+# Prefer an instance with a main window: a leftover windowless Demo3D process
+# (e.g. from a previous session) would otherwise be picked and never show the switch.
+$proc = Get-Process Demo3D -ErrorAction SilentlyContinue |
+    Sort-Object @{ Expression = { $_.MainWindowHandle -eq 0 }; Ascending = $true },
+                @{ Expression = 'StartTime'; Descending = $true } |
+    Select-Object -First 1
 if (-not $proc) {
     $modelPath = (Resolve-Path $Model).Path
     Write-Host "Starting Emulate3D with $modelPath ..."

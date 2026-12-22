@@ -3,6 +3,8 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2015
 Project("{9DBC25A4-E8C2-4A9C-BF2D-B02AFDD664BA}") = "CraneController", "CraneController\CraneController.csproj", "{9DBC25A4-E8C2-4A9C-BF2D-B02AFDD664BA}"
 EndProject
+Project("{48E29792-DDFC-4B4F-B3E3-CF916B32EBDF}") = "MachineController", "MachineController\MachineController.csproj", "{48E29792-DDFC-4B4F-B3E3-CF916B32EBDF}"
+EndProject
 Project("{62C7CE02-990E-4D2D-AD8E-2B6B063E0BF5}") = "LoadCreatorsDeleters", "LoadCreatorsDeleters\LoadCreatorsDeleters.csproj", "{62C7CE02-990E-4D2D-AD8E-2B6B063E0BF5}"
 EndProject
 Global
@@ -18,6 +20,8 @@ Global
 		{B3109E41-12B4-457B-9C1E-D3D24439EAA4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9DBC25A4-E8C2-4A9C-BF2D-B02AFDD664BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{9DBC25A4-E8C2-4A9C-BF2D-B02AFDD664BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{48E29792-DDFC-4B4F-B3E3-CF916B32EBDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{48E29792-DDFC-4B4F-B3E3-CF916B32EBDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{62C7CE02-990E-4D2D-AD8E-2B6B063E0BF5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{62C7CE02-990E-4D2D-AD8E-2B6B063E0BF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{636C41BB-B8D1-44ED-9B3F-D0A051CAA72E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
