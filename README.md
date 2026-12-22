@@ -4,6 +4,10 @@ A small Emulate3D 2026 playground, built step by step with Claude Code through t
 
 Everything is a standard catalog item except three small C# scripts: `CraneController` (moves the crane), `ForkliftController` (moves the forklifts, one script host per forklift) and `MachineController` (the machine's processing time). The crane and forklifts come from the Vehicles library but are used as 3D models only, moved by our scripts (the library's own vehicle control never worked here).
 
+![The playground in Emulate3D: truck dock with Forklift 1 (front left), crane and rack in the warehouse (middle), Forklift 2 and the black machine in production (right)](docs/images/playground-forklifts.png)
+
+*The model on 2026-12-22. Emulate3D's default view is mirrored, so the truck dock (+X) is on the left.*
+
 **Picking this up?** Start with [HANDOVER.md](HANDOVER.md): current state, what's done, next steps and open decisions.
 
 > **Status (2026-12-22): working with forklifts.** In a 300 s test run at 20× speed Forklift 1 moved 9 boxes, the crane stored and retrieved 8, Forklift 2 moved 7 and the machine processed 7. Every box was accounted for: 7 deleted, 1 on Forklift 2, 1 on the crane, 5 queued on `DockQueue`. No box was lost. The forklifts are now the bottleneck: about 33 s per box, against one new box every 20 s, so `DockQueue` fills and the creator pauses.
