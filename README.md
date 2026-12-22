@@ -36,11 +36,13 @@ BoxCreator ▶ InQueue ▶ Crane ▶ StorageRack (5 bays × 3 levels)
 7. **MachineQueue / MachineQueue2** (4 m) run into the machines; the stop blade holds the box inside the machine.
 8. **Machine / Machine2** (black boxes, `MachineController` on `MachineLogic` / `MachineLogic2`) hold each box for `ProcessTime` seconds (20 s). Then the box is turned **green** ("processed") and set onto the start of the outfeed belt (`OutfeedName`); if that spot is occupied, it waits in the machine.
 9. **MachineOutfeed / MachineOutfeed2** (3 m belts leaving the far side of each machine, flowing +Z) carry the green boxes to their end, where the stop blade holds them for the palletizer.
-10. **Palletizer1 / Palletizer2** (E3D 6-Axis Articulated robots, `PalletizerController` on `PalletizerLogic` / `PalletizerLogic2`) pick the front green box and stack it on `Pallet1` / `Pallet2` (1.2 × 0.8 m): 2 × 2 boxes per layer, 3 layers = 12 boxes. Boxes become children of the pallet. When the pallet is full the palletizer waits (`Status` "Pallet full"); moving the full pallet to the warehouse with an AGV is the next step.
+10. **Palletizer1 / Palletizer2** (E3D 6-Axis Articulated robots, `PalletizerController` on `PalletizerLogic` / `PalletizerLogic2`) pick the front green box and stack it on `Pallet1` / `Pallet2` (1.2 × 0.8 m): 2 × 2 boxes per layer, 3 layers = 12 boxes. Boxes become children of the pallet. When the pallet is full the palletizer raises `PalletReady`; **Forklift 2** (job priority over boxes) carries the full pallet to a free slot in the warehouse pallet area, and the palletizer then puts a fresh empty pallet (`Pallet1_1`, `Pallet1_2`, …) at the same spot and carries on.
 
 **Palletizer script:** [scripts/Playground/PalletizerController.cs](scripts/Playground/PalletizerController.cs). `MoveIKImmediate` does not work on this robot (it expects a physics object), so the script solves the arm itself: yaw `J1`, shoulder `J2`, elbow `J3`, and `J5` keeps the tool pointing down, set as joint `RotationDegrees` (link lengths 1.39 m, 1.76 m, wrist 0.28 m; signs measured on the robot). The carried box is moved with the tool point. Settings on the host: `RobotName`, `PickConveyor`, `PalletName`, `BoxesX`, `BoxesZ`, `Layers`, `ToolSpeed`, `ToolDrop`. Counters: `BoxesOnPallet`, `PalletsDone`. On reset the pallet is emptied (boxes left from the last run are deleted).
 
-**Positions:** robot 1 at (−4.0, 0, 13.6), pallet 1 at (−6.3, 0.072, 13.5); robot 2 at (−14.3, 0, 13.6), pallet 2 at (−16.6, 0.072, 13.5); hosts at (−5.7 / −16, 0.005, 14.6). The pallets have `DeleteOnReset = false`, `Kinematic = true`, and stay where they are on reset. The outfeed end deleters are switched off (`Out*_Deleter`), the stop blades are up.
+**Pallet collection (Forklift 2):** `ForkliftController` has a second job. Settings on `ForkliftProdLogic`, category **Pallets**: `PalletHosts = PalletizerLogic,PalletizerLogic2`; `PalletWaypoints = 1.5,16.4;1.5,-1.2;1.8,-4.3` (palletizers → green corridor → warehouse door; driven in reverse on the way back); `PalletSlots = 2.3,-8.5;3.7,-8.5;2.3,-7.1;3.7,-7.1` (the designated pallet area, filled in this order, 4 pallets, farthest row first); `PalletFacing = 0,-1` (forks point to −Z at pick-up and set-down); counter `PalletsMoved`. The forklift approaches each pallet from the +Z side, slides the forks into the pockets (fork top 0.06 m → 0.09 m), lifts to 0.30 m and carries it. A slot counts as free when no load is in its 1.5 × 1.0 m zone. The palletizer reads/writes `PalletReady`, `CurrentPallet` and `PalletHome` (where the pallet stands, `x,z`); after a collection it clones an empty copy of the first pallet (taken at run start). On reset the original pallet goes back to `PalletHome`, empty; the extra pallets are runtime objects and disappear.
+
+**Positions:** robot 1 at (−4.0, 0, 13.6), pallet 1 at (−6.3, 0.072, 13.5); robot 2 at (−14.3, 0, 13.6), pallet 2 at (−16.6, 0.072, 13.5); hosts at (−5.7 / −16, 0.005, 20.5), out of the forklift's way. The pallets have `DeleteOnReset = false`, `Kinematic = true`, and stay where they are on reset. The outfeed end deleters are switched off (`Out*_Deleter`), the stop blades are up.
 
 ### Layout
 
@@ -210,6 +212,10 @@ Settings on each host (property grid, category **Forklift**):
 ---
 
 ## Ideas / next steps
+
+- [x] Pallet AGV to a designated pallet area in the warehouse (done: extra job of Forklift 2, 4 slots; tested with 4-box pallets).
+- [ ] Forklift 2 now has three kinds of trips; throughput will drop further, a second forklift may be needed.
+- [ ] Pallet area is full after 4 pallets (the forklift then leaves further full pallets at the palletizers): decide what happens next (outbound truck, shelves).
 
 - [x] Retrieval: take boxes back out of the rack to an outfeed conveyor (done: outfeed into the machine).
 - [x] Machine processing time (done: `ProcessTime` on `MachineLogic`, 20 s, with a Controlled Load Deleter).

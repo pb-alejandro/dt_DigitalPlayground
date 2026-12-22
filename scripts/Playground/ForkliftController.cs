@@ -18,6 +18,8 @@ namespace Demo3D.Components {
     /// Drives one AGV E3D Forklift (used only for its 3D model) between two queue conveyors:
     /// it takes the front box off the end of PickConveyor and sets it on the start of
     /// DropConveyor (or, with several names, the next free one of them). One script host per forklift.
+    /// Optional pallet job (PalletHosts): a full pallet at a palletizer is carried to a free slot in the
+    /// warehouse (PalletSlots), through the way points in PalletWaypoints. It has priority over boxes.
     ///
     /// All positions come from the conveyors themselves (location, direction, Length) at the
     /// moment they are needed, so conveyors can be moved without changing this script. Each
@@ -71,6 +73,25 @@ namespace Demo3D.Components {
 
         [DefaultValue(""), Category("Forklift"), Description("What the forklift is doing")]
         [Auto] SimplePropertyValue<string> Status;
+        [DefaultValue(""), Category("Pallets"), Description("Palletizer script hosts whose full pallets this forklift collects, separated by commas. Empty = no pallet job")]
+        [Auto] SimplePropertyValue<string> PalletHosts;
+
+        [DefaultValue(""), Category("Pallets"), Description("Way points 'x,z;x,z' from the palletizers to the warehouse door, in that order (the forklift drives them in reverse on the way back)")]
+        [Auto] SimplePropertyValue<string> PalletWaypoints;
+
+        [DefaultValue(""), Category("Pallets"), Description("Pallet slots in the warehouse 'x,z;x,z' (world centres of the pallet, filled in this order)")]
+        [Auto] SimplePropertyValue<string> PalletSlots;
+
+        [DefaultValue("0,-1"), Category("Pallets"), Description("Direction the forks point when picking up and setting down a pallet 'x,z'")]
+        [Auto] SimplePropertyValue<string> PalletFacing;
+
+        [DefaultValue(0), Category("Pallets"), Description("Pallets moved since reset")]
+        [Auto] SimplePropertyValue<int> PalletsMoved;
+
+        const float PalletSlideTop = 0.06f;   // fork top height when sliding into the pallet pockets
+        const float PalletPocketTop = 0.09f;  // fork top height touching the pallet deck from below
+        const float PalletCarryTop = 0.30f;   // fork top height while carrying a pallet
+
 
         const float BoxRestFromEnd = 0.34f;   // box centre from the belt end when it rests at the stop blade
         const float PickZoneLength = 1.0f;    // how far back from the belt end to look for the front box
@@ -191,6 +212,7 @@ namespace Demo3D.Components {
 
         [Auto] void OnReset(Visual sender) {
             BoxesMoved.Value = 0;
+            PalletsMoved.Value = 0;
             Status.Value = "Reset";
             var truck = Truck();
             if (truck == null) return;
@@ -225,6 +247,10 @@ namespace Demo3D.Components {
             if (dropConvs.Count == 0) { Status.Value = "No DropConveyor set"; yield break; }
             var via = WaypointList();
             int nextDrop = 0;
+            var palletHosts = new List<string>();
+            foreach (var n in (PalletHosts.Value ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) palletHosts.Add(n.Trim());
+            var palletVia = ParsePoints(PalletWaypoints.Value);
+            var palletSlots = ParsePoints(PalletSlots.Value);
 
             float truckY = truck.WorldLocation.Y;
             float reach = Reach(truck, loadPlace);
@@ -233,6 +259,12 @@ namespace Demo3D.Components {
             float dropTop = dropConvs[0].WorldLocation.Y;
 
             while (true) {
+                // --- A full pallet waiting at a palletizer has priority over boxes ---
+                var pj = FindPalletTask(palletHosts, palletSlots);
+                if (pj != null) {
+                    foreach (var w in PalletJob(truck, forkBase, lift, forkTopOffset, reach, truckY, pj, palletVia)) yield return w;
+                    continue;
+                }
                 // --- Wait for a box at the end of the pick conveyor ---
                 Visual box = BoxAtEnd(pickConv);
                 if (box == null) {
@@ -292,6 +324,91 @@ namespace Demo3D.Components {
             }
         }
 
+        // ---- pallet job: full pallet from a palletizer to a free slot in the warehouse ----
+        class PalletTask { public Visual Host; public Visual Pallet; public Vector3 Slot; }
+
+        static List<Vector3> ParsePoints(string text) {
+            var list = new List<Vector3>();
+            if (string.IsNullOrEmpty(text)) return list;
+            var ci = System.Globalization.CultureInfo.InvariantCulture;
+            foreach (var part in text.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)) {
+                var xz = part.Split(',');
+                float x, z;
+                if (xz.Length == 2 &&
+                    float.TryParse(xz[0].Trim(), System.Globalization.NumberStyles.Float, ci, out x) &&
+                    float.TryParse(xz[1].Trim(), System.Globalization.NumberStyles.Float, ci, out z))
+                    list.Add(new Vector3(x, 0f, z));
+            }
+            return list;
+        }
+
+        bool SlotFree(Vector3 c) {
+            var zone = BBox.FromPoints(new[] { new Vector3(c.X - 0.75f, 0.02f, c.Z - 0.5f), new Vector3(c.X + 0.75f, 0.9f, c.Z + 0.5f) });
+            foreach (Visual l in document.FindLoads(zone)) { if (l != null) return false; }
+            return true;
+        }
+
+        PalletTask FindPalletTask(List<string> hosts, List<Vector3> slots) {
+            foreach (var hn in hosts) {
+                var host = document.FindVisual(hn);
+                if (host == null) continue;
+                bool ready = false;
+                try { ready = Convert.ToBoolean(host.GetProperty("PalletReady")); } catch (Exception) { }
+                if (!ready) continue;
+                var pallet = document.FindVisual(Convert.ToString(host.GetProperty("CurrentPallet")));
+                if (pallet == null) continue;
+                foreach (var s in slots) {
+                    if (SlotFree(s)) return new PalletTask { Host = host, Pallet = pallet, Slot = s };
+                }
+            }
+            return null;
+        }
+
+        Station PalletStation(Vector3 load, Vector3 facing, float reach, float truckY) {
+            var s = new Station();
+            s.Load = load;
+            s.Facing = facing;
+            s.Stop = Flat(load) - facing * reach + new Vector3(0f, truckY, 0f);
+            s.Approach = s.Stop - facing * (float)Standoff.Value;
+            return s;
+        }
+
+        IEnumerable PalletJob(Visual truck, Visual forkBase, Visual lift, float forkTopOffset, float reach, float truckY, PalletTask t, List<Vector3> via) {
+            var facingList = ParsePoints(PalletFacing.Value);
+            var facing = facingList.Count > 0 ? Unit(facingList[0]) : new Vector3(0f, 0f, -1f);
+            var pallet = t.Pallet;
+            var loadPlace = LoadPlace(truck);
+            float palletY = pallet.WorldLocation.Y;
+            var pick = PalletStation(pallet.WorldLocation, facing, reach, truckY);
+
+            Status.Value = "Driving to " + pallet.Name;
+            for (int i = via.Count - 1; i >= 0; i--) foreach (var w in GoToPoint(truck, via[i])) yield return w;
+            foreach (var w in GoTo(truck, pick)) yield return w;
+            foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, PalletSlideTop)) yield return w;
+            Status.Value = "Picking " + pallet.Name;
+            foreach (var w in Drive(truck, pick.Stop, DockingSpeed.Value)) yield return w;
+            pallet.PhysicsEnabled = false;
+            foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, PalletPocketTop)) yield return w;
+            pallet.Reparent(loadPlace);
+            foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, PalletCarryTop)) yield return w;
+            foreach (var w in Drive(truck, pick.Approach, DockingSpeed.Value)) yield return w;
+
+            Status.Value = "Carrying " + pallet.Name + " to the warehouse";
+            foreach (var p in via) foreach (var w in GoToPoint(truck, p)) yield return w;
+            var drop = PalletStation(new Vector3(t.Slot.X, palletY, t.Slot.Z), facing, reach, truckY);
+            foreach (var w in GoTo(truck, drop)) yield return w;
+            Status.Value = "Setting down " + pallet.Name;
+            foreach (var w in Drive(truck, drop.Stop, DockingSpeed.Value)) yield return w;
+            pallet.Reparent(document.Scene);
+            pallet.WorldRotationDegrees = new Vector3(0f, 0f, 0f);
+            double tPallet = pallet.MoveTo(new Vector3(t.Slot.X, palletY, t.Slot.Z), 0.2);
+            double tLift = StartForkTop(forkBase, lift, forkTopOffset, PalletSlideTop);
+            yield return Wait.ForSeconds(Math.Max(Math.Max(tPallet, tLift), 0.01));
+            pallet.PhysicsEnabled = true;
+            foreach (var w in Drive(truck, drop.Approach, DockingSpeed.Value)) yield return w;
+            if (via.Count > 0) foreach (var w in GoToPoint(truck, via[via.Count - 1])) yield return w;
+            PalletsMoved.Value = PalletsMoved.Value + 1;
+        }
         // Drive (turning on the spot first) to the station's turning point, then face the station.
         IEnumerable GoTo(Visual truck, Station s) {
             var d = Flat(s.Approach - truck.WorldLocation);

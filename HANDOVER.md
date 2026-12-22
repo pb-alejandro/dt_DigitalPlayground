@@ -28,10 +28,11 @@ Short "where are we, what's next" page. The full description of the model (layou
 | **New layout (2026-12-22)** | Whole factory rebuilt; truck inbound feeds the warehouse directly, one forklift (`Forklift2`) serves two production lines in turn. Crane script now works in a movable frame (`Origin`, `DirX`, `DirZ`); forklift script got `Waypoints` and a comma list of drop conveyors. The unused `Forklift1`, `DockQueue`, `ForkliftDockLogic` and old deleters were deleted (2026-12-22) | Layout, The forklift script |
 | **Processed boxes (2026-12-22)** | Each machine now hands the box (turned green) to a 3 m outfeed belt (`MachineOutfeed`, `MachineOutfeed2`) ending in a plain Load Deleter, instead of deleting it. `MachineController` got the `OutfeedName` property (empty = old delete behaviour). 300 s test: 2 boxes processed and 2 deleted per line; green box seen on the belt | Process flow, Layout |
 | **Palletizers (2026-12-22)** | Robot arm + pallet at the end of each outfeed (`Palletizer1/2`, `Pallet1/2`, hosts `PalletizerLogic/2`). 2×2×3 = 12 boxes per pallet. Own arm solver (the library IK fails on this robot). 700 s test: 5 boxes processed and 5 stacked per line, none lost. Full pallet is not moved yet | Process flow, Palletizer script |
+| **Pallet collection (2026-12-22)** | `ForkliftController` got a pallet job (properties `PalletHosts`, `PalletWaypoints`, `PalletSlots`, `PalletFacing`): Forklift 2 takes a full pallet to a free slot of the warehouse pallet area (x 1.6–4.3, z −8.9 → −6.7, 4 slots), the palletizer then continues on a fresh pallet. Production hall lengthened by 7 m. Test with 4-box pallets: both pallets delivered to slots 1 and 2, new pallets filling | Process flow, The forklift script |
 
 ## Next steps
 
-0. **Pallet AGV to the warehouse** (in progress): a new AGV takes each full pallet to the warehouse, and a fresh empty pallet replaces it. Open: where in the warehouse the pallets go, and whether it is a new forklift or `Forklift2` with a new job.
+0. **Pallet area is limited to 4 slots.** Decide what happens to stored pallets (an outbound truck/collect flow, shelves) and whether a second forklift is needed (see Forklift throughput below).
 
 In rough priority order. Items marked **(decide)** need a decision from you before building.
 

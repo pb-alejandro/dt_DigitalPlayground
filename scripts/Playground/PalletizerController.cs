@@ -59,6 +59,15 @@ namespace Demo3D.Components {
         [DefaultValue(""), Category("Palletizer"), Description("What the palletizer is doing")]
         [Auto] SimplePropertyValue<string> Status;
 
+        [DefaultValue(""), Category("Palletizer"), Description("Where the pallet stands, 'x,z' in world metres. Empty = where the pallet is when the model starts")]
+        [Auto] SimplePropertyValue<string> PalletHome;
+
+        [DefaultValue(false), Category("Palletizer"), Description("True while a full pallet waits to be collected")]
+        [Auto] SimplePropertyValue<bool> PalletReady;
+
+        [DefaultValue(""), Category("Palletizer"), Description("Name of the pallet being filled now (changes after each collection)")]
+        [Auto] SimplePropertyValue<string> CurrentPallet;
+
         const float BoxSize = 0.4f;
         const float BoxGap = 0.02f;
         const float PalletTopOffset = 0.0719f;   // half the pallet height: origin to deck top
@@ -67,15 +76,32 @@ namespace Demo3D.Components {
         const double ForeArm = 1.76;             // J3 -> J5 (m)
         const double WristLen = 0.28;            // J5 -> J6 tool point (m)
 
+        static bool TryHome(string text, out float x, out float z) {
+            x = 0f; z = 0f;
+            if (string.IsNullOrEmpty(text)) return false;
+            var parts = text.Split(',');
+            if (parts.Length != 2) return false;
+            var ci = System.Globalization.CultureInfo.InvariantCulture;
+            return float.TryParse(parts[0].Trim(), System.Globalization.NumberStyles.Float, ci, out x) &&
+                   float.TryParse(parts[1].Trim(), System.Globalization.NumberStyles.Float, ci, out z);
+        }
+
         [Auto] void OnReset(Visual sender) {
             BoxesOnPallet.Value = 0;
             PalletsDone.Value = 0;
+            PalletReady.Value = false;
+            CurrentPallet.Value = PalletName.Value;
             Status.Value = "Reset";
-            // The pallet starts empty: remove boxes left on it by the previous run.
+            // The original pallet comes back to its spot, empty (a collected one is somewhere in the warehouse).
             var pallet = document.FindVisual(PalletName.Value);
             if (pallet != null) {
                 foreach (Visual c in pallet.ChildrenAsList()) {
                     if (c != null && c.IsA(typeof(PhysicsObject)) && c.Name.StartsWith("CardboardBox")) c.Delete();
+                }
+                float hx, hz;
+                if (TryHome(PalletHome.Value, out hx, out hz)) {
+                    pallet.WorldLocation = new Vector3(hx, pallet.WorldLocation.Y, hz);
+                    pallet.WorldRotationDegrees = new Vector3(0f, 0f, 0f);
                 }
             }
         }
@@ -176,9 +202,30 @@ namespace Demo3D.Components {
             if (tcp == null) { Status.Value = "Robot has no J6"; yield break; }
             int capacity = Math.Max(1, BoxesX.Value * BoxesZ.Value * Layers.Value);
             var homePose = tcp.WorldLocation;
+            float homeX, homeZ;
+            var home = TryHome(PalletHome.Value, out homeX, out homeZ) ? new Vector3(homeX, pallet.WorldLocation.Y, homeZ) : pallet.WorldLocation;
+            var template = pallet.Clone();   // an empty pallet to copy when a full one has been collected
+            CurrentPallet.Value = pallet.Name;
 
             while (true) {
                 if (BoxesOnPallet.Value >= capacity) {
+                    PalletReady.Value = true;
+                    var away = pallet.WorldLocation - home;
+                    if (Len(new Vector3(away.X, 0f, away.Z)) > 1.0f) {
+                        // The full pallet has been collected: put a fresh one in its place.
+                        var np = template.Clone();
+                        np.SetProperty("DeleteOnReset", true);
+                        document.AddVisual(np);
+                        np.Name = PalletName.Value + "_" + PalletsDone.Value;
+                        np.WorldRotationDegrees = new Vector3(0f, 0f, 0f);
+                        np.WorldLocation = home;
+                        np.PhysicsEnabled = true;
+                        pallet = np;
+                        CurrentPallet.Value = np.Name;
+                        BoxesOnPallet.Value = 0;
+                        PalletReady.Value = false;
+                        continue;
+                    }
                     Status.Value = "Pallet full: waiting for it to be collected";
                     yield return Wait.ForSeconds(1.0);
                     continue;
@@ -214,6 +261,7 @@ namespace Demo3D.Components {
                 if (BoxesOnPallet.Value >= capacity) {
                     PalletsDone.Value = PalletsDone.Value + 1;
                     Status.Value = "Pallet full";
+                    PalletReady.Value = true;
                     foreach (var w in MoveTool(robot, tcp, homePose, null)) yield return w;
                 }
             }
