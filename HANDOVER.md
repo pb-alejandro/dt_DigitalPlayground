@@ -25,7 +25,7 @@ Short "where are we, what's next" page. The full description of the model (layou
 | **Machine processing time (2026-12-22)** | `ProcessTime` property on `MachineLogic` (default 20 s); Controlled Load Deleter + outfeed stop blade inside the machine | The machine script |
 | **Flow balanced (2026-12-22)** | `BoxCreator` → `ReleaseRate` 20 s | Process flow |
 | **Forklifts (2026-12-22)** | Long infeed/outfeed replaced by short queue conveyors (`DockQueue`, `InQueue`, `OutQueue`, `MachineQueue`) and two **AGV E3D Forklift** models moved by the `ForkliftController` script (one per area). The script reads the conveyors' positions at run start, so moving a conveyor needs no script change. Machine moved to (−9, 0.8, 3). The other 12 vehicle showroom models were deleted | The forklift script, Layout |
-| **New layout (2026-12-22)** | Whole factory rebuilt; truck inbound feeds the warehouse directly, one forklift (`Forklift2`) serves two production lines in turn. Crane script now works in a movable frame (`Origin`, `DirX`, `DirZ`); forklift script got `Waypoints` and a comma list of drop conveyors. `Forklift1`, `DockQueue`, `ForkliftDockLogic` are unused | Layout, The forklift script |
+| **New layout (2026-12-22)** | Whole factory rebuilt; truck inbound feeds the warehouse directly, one forklift (`Forklift2`) serves two production lines in turn. Crane script now works in a movable frame (`Origin`, `DirX`, `DirZ`); forklift script got `Waypoints` and a comma list of drop conveyors. The unused `Forklift1`, `DockQueue`, `ForkliftDockLogic` and old deleters were deleted (2026-12-22) | Layout, The forklift script |
 | **Processed boxes (2026-12-22)** | Each machine now hands the box (turned green) to a 3 m outfeed belt (`MachineOutfeed`, `MachineOutfeed2`) ending in a plain Load Deleter, instead of deleting it. `MachineController` got the `OutfeedName` property (empty = old delete behaviour). 300 s test: 2 boxes processed and 2 deleted per line; green box seen on the belt | Process flow, Layout |
 | **Palletizers (2026-12-22)** | Robot arm + pallet at the end of each outfeed (`Palletizer1/2`, `Pallet1/2`, hosts `PalletizerLogic/2`). 2×2×3 = 12 boxes per pallet. Own arm solver (the library IK fails on this robot). 700 s test: 5 boxes processed and 5 stacked per line, none lost. Full pallet is not moved yet | Process flow, Palletizer script |
 
@@ -36,7 +36,7 @@ Short "where are we, what's next" page. The full description of the model (layou
 In rough priority order. Items marked **(decide)** need a decision from you before building.
 
 1. **Forklift throughput** **(decide)**: about 70 s per box against 20 s from the creator. Options: raise the speed properties on `ForkliftProdLogic`, shorten the route, slow the creator, or add a second forklift (needs a box-claim mechanism).
-2. **Clean up unused items** (ask first): `DockQueue`, `Forklift1`, `ForkliftDockLogic`, `MachineDeleter_Old`, `MachineDeleter_Old2`; old names like `Wall_WhDock_*` / `Line_Staging*` could be renamed.
+2. **Clean-up:** unused old-layout items are deleted; old names like `Wall_WhDock_*` / `Line_Staging*` could be renamed.
 3. **Truck inbound for 1–2 trucks** **(decide: truck model)**
    - Decided: trucks **deliver** boxes first (they replace the box creator in the inbound bay); later they will also **collect** boxes.
    - Still open: a simple truck made of boxes (cab + trailer), or a truck model you supply. No truck exists in the loaded catalogs.
@@ -56,7 +56,7 @@ In rough priority order. Items marked **(decide)** need a decision from you befo
 
 1. Start Emulate3D 2026 and open `Playground.demo3dx\Model.demo3dx` (the file **inside** the folder).
 2. Turn on the **Web Server** switch in the status bar, or run `scripts\Start-Emulate3D-MCP.ps1`, so Claude can reach the model. The script now picks the Emulate3D window that's actually open, even if an old windowless Demo3D process is still running.
-3. Reset, then Run, and check `ForkliftDockLogic` / `ForkliftProdLogic` → `BoxesMoved`, `CraneLogic` → `Status` and `MachineLogic` → `BoxesProcessed`.
+3. Reset, then Run, and check `ForkliftProdLogic` → `BoxesMoved`, `CraneLogic` → `Status` and `MachineLogic` → `BoxesProcessed`.
 4. Working rules for Claude are in [.claude/skills/emulate3d-modelling/SKILL.md](.claude/skills/emulate3d-modelling/SKILL.md). The two most important ones:
    - The MCP can't save: press **Ctrl+S** after every change.
    - Send reset and run on their own, and check the model has finished before the next call.
@@ -69,4 +69,4 @@ In rough priority order. Items marked **(decide)** need a decision from you befo
 
 ## Good to know
 
-- **Copying a script host copies its script.** `copy_visual` of `ForkliftDockLogic` gave `ForkliftProdLogic` with a working `ForkliftController`; only its settings needed changing. Use that for a second instance of the same controller. For a host with a *different* script, add a fresh BoxVisual and copy only `Plate`, `Icon`, `Label` under it.
+- **Copying a script host copies its script.** `copy_visual` of a forklift host once gave `ForkliftProdLogic` with a working `ForkliftController`; only its settings needed changing. Use that for a second instance of the same controller. For a host with a *different* script, add a fresh BoxVisual and copy only `Plate`, `Icon`, `Label` under it.

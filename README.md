@@ -65,9 +65,9 @@ Planned from a sketch (black = truck inbound, red = warehouse, green and blue = 
 |---|---|---|
 | Warehouse | x −5 → 6, z −11 → −3 | crane aisle at x −3.5; rack x −3.0 → −2.4; floor `Floor_Warehouse`; door in the bottom wall at x 0 → 3 for the forklift |
 | Truck inbound | x −9 → −5, z −11 → −3 | open at the top (z −11); asphalt strip `Floor_Yard` (x −9 → −5, z −27 → −3) so trucks can drive up; `Line_Staging1` outlines the bay |
-| Green corridor | x 0 → 3, z −3 → 15 | left of production; `Line_CorridorGreen` |
+| Green corridor | x 0 → 3, z −3 → 22 | left of production; `Line_CorridorGreen` |
 | Blue corridor | x −23 → 0, z −3 → 0 | above production; `Line_CorridorBlue` |
-| Production | x −23 → 3, z −3 → 15 | `Floor_Hall`; line 1 at x −5.7, line 2 at x −16, each in its own yellow zone (`Line_MachineArea`, `Line_Staging2`, 4.7 × 7.5 m, z 3.5 → 11) |
+| Production | x −23 → 3, z −3 → 22 | `Floor_Hall` (lengthened by 7 m so AGVs have room to collect the pallets at z 13 → 22); line 1 at x −5.7, line 2 at x −16, each in its own yellow zone (`Line_MachineArea`, `Line_Staging2`, 4.7 × 7.5 m, z 3.5 → 11) |
 
 All conveyors are at belt height 0.83 m. Each queue conveyor has its own `StopBlade1`, moved to the belt end (end − 0.14 m) with `InitialBladeState = Up` (a resized belt leaves its stop blade where it was, so move it after any length change).
 
@@ -78,16 +78,13 @@ All conveyors are at belt height 0.83 m. Each queue conveyor has its own `StopBl
 | `Crane` | Vehicles / E3D ASRS Crane | home (−3.5, 0.045, −5.4); used as a 3D model only, moved by the script |
 | `StorageRack` | _e3d_Basics / BoxVisual | at (−2.7, 0.01, −8.1), turned 180°: floor plate with `Shelf1`–`Shelf3` and `Post1`–`Post4` as children; physics off |
 | `OutQueue` | SmartConveyors / Transport Belt Conveyor | from (−2.9, 0.83, −5.4), runs in +X, `Length = 4`, ends at x 1.1 |
-| `Forklift1` | Vehicles / AGV E3D Forklift | **not used any more** (old dock forklift; waiting to be deleted) |
 | `Forklift2` | Vehicles / AGV E3D Forklift | used as a 3D model only, moved by `ForkliftController`; `AttachToConveyor = false`, `InitialPositionOnReset = false` (the script parks it at (3.7, 0, −5.4) facing −X). Parts the script uses: `ForkLHD`, `LiftV`, `LoadPlaceV` (1.45 m in front of the truck origin) |
 | `MachineQueue`, `MachineQueue2` | SmartConveyors / Transport Belt Conveyor | from (−5.7, 0.83, 4.2) and (−16, 0.83, 4.2), run in +Z (yaw 270), `Length = 4` |
 | `Machine`, `Machine2` | _e3d_Basics / BoxVisual | black boxes 1.5 × 1.6 × 1.5 m at (−5.7, 0.8, 8.2) and (−16, 0.8, 8.2), physics off |
 | `MachineDeleter`, `MachineDeleter2` | Loads / Controlled Load Deleter | children of the machine queues, at the belt end (z 8.05); used as the "box is inside the machine" sensor (`IsBlocked`); if no outfeed is set they delete the box when `DeleteLoads` goes true |
 | `MachineOutfeed`, `MachineOutfeed2` | SmartConveyors / Transport Belt Conveyor | from (−5.7, 0.83, 8.95) and (−16, 0.83, 8.95), run in +Z, `Length = 3`, ending at z 11.95. Children renamed `Out1_*` / `Out2_*`: `Out1_Deleter` / `Out2_Deleter` (plain Load Deleter at z 11.8, enabled) remove the boxes; `Out*_StopBlade` is set Down and `Out*_UnusedDeleter` is disabled (leftovers of the copy) |
-| `MachineDeleter_Old`, `MachineDeleter_Old2` | Loads / Load Deleter | old plain deleters, switched off; can be deleted |
 | `CraneLogic` | _e3d_Basics / BoxVisual | (3.5, 0.005, −10.2), script host plate "Crane Controller" |
 | `ForkliftProdLogic` | _e3d_Basics / BoxVisual | (3.5, 0.005, −9.3), script host plate "Forklift Production"; `PickConveyor = OutQueue`, `DropConveyor = MachineQueue,MachineQueue2`, `Waypoints = 1.8,-4.3;1.5,-1.2` |
-| `ForkliftDockLogic` | _e3d_Basics / BoxVisual | **not used any more** (old dock forklift; waiting to be deleted), with the old `DockQueue` conveyor |
 | `MachineLogic`, `MachineLogic2` | _e3d_Basics / BoxVisual | (−5.7, 0.005, 13.5) and (−16, 0.005, 13.5): script host plates "Machine Controller"; `MachineLogic2` has `DeleterName = MachineDeleter2`; `OutfeedName = MachineOutfeed` / `MachineOutfeed2` |
 
 Script host plates are orange rounded plates on layer `_E3D_Scripts` (script host standard, see `.claude/skills/emulate3d-modelling/SKILL.md` § 5b). Click the plate to select the host.
@@ -98,13 +95,13 @@ Built from plain boxes so it is easy to change. Floors and walls have physics of
 
 | Piece | What it is |
 |---|---|
-| `Floor_Warehouse`, `Floor_Hall` | light grey concrete: warehouse (x −5 → 6, z −11 → −3) and production + corridors (x −23 → 3, z −3 → 15) |
+| `Floor_Warehouse`, `Floor_Hall` | light grey concrete: warehouse (x −5 → 6, z −11 → −3) and production + corridors (x −23 → 3, z −3 → 22) |
 | `Floor_Yard` | dark asphalt strip for the trucks (x −9 → −5, z −27 → −3) |
 | `Wall_Back`, `Wall_Front`, `Wall_WhDock_1` | warehouse top, left and bottom-left walls; the bottom wall stops at x 3 and restarts at x 0 so the door is x 0 → 3 |
 | `Wall_WhDock_2` | long wall at z −3 from x 0 to −23: warehouse bottom, truck bay bottom and the top of the blue corridor |
 | `Wall_WhDock_3`, `Wall_Dock_1` | the wall between warehouse and truck bay, with a 2 m opening (z −6.4 → −4.4) for `InQueue` |
 | `Wall_Dock_2` | truck bay far wall (x −9) |
-| `Wall_ProdWh_1`, `_2`, `_3` | production hall left (x 3), bottom (z 15) and right (x −23) walls |
+| `Wall_ProdWh_1`, `_2`, `_3` | production hall left (x 3), bottom (z 22) and right (x −23) walls |
 | `Line_*` | yellow zone outlines (0.08 m wide BoxTube): `Line_CraneArea`, `Line_Staging1` (truck bay), `Line_MachineArea` / `Line_Staging2` (production lines 1 and 2), `Line_CorridorBlue`, `Line_CorridorGreen` |
 
 Layers: `Floor_*` and `Line_*` on `_E3D_Floors`; `Wall_*` on `_E3D_Walls` (hide this layer when walls block the view). Some pieces keep their old names from the previous layout.
@@ -162,7 +159,7 @@ Settings on `MachineLogic` (property grid, category **Machine**):
 
 ---
 
-## The forklift script: `ForkliftController` (on `ForkliftDockLogic` and `ForkliftProdLogic`)
+## The forklift script: `ForkliftController` (on `ForkliftProdLogic`)
 
 Copy for reference and version control: [scripts/Playground/ForkliftController.cs](scripts/Playground/ForkliftController.cs). The same script runs twice, once on each host plate; only the settings differ.
 
@@ -196,7 +193,7 @@ Settings on each host (property grid, category **Forklift**):
 
 1. Open `Playground.demo3dx\Model.demo3dx` in Emulate3D 2026.
 2. Press **Reset**, then **Run**.
-3. Watch `ForkliftDockLogic` / `ForkliftProdLogic` → `Status`, `BoxesMoved`; `CraneLogic` → `Status`, `LoadsStored`, `LoadsRetrieved`, `InStock`; `MachineLogic` → `Status`, `BoxesProcessed`.
+3. Watch `ForkliftProdLogic` → `Status`, `BoxesMoved`; `CraneLogic` → `Status`, `LoadsStored`, `LoadsRetrieved`, `InStock`; `MachineLogic` → `Status`, `BoxesProcessed`.
 
 ---
 
