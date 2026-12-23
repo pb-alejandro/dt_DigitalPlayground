@@ -51,6 +51,10 @@ Pick items by number. Current state: [HANDOVER.md](HANDOVER.md), [README.md](REA
 27. Shipping pallets: orders, outbound schedule, forklift loads the trailer.
 28. Warehouse layout rework: tidy west-to-east flow (dock, pallet line, robot, belt, crane, racks), closed hall with a dock door, aisles and floor markings. Chosen 2026-12-23, postponed by the user.
 
+## Script host icons
+
+30. Distinct coloured icons and role-coloured plates for all script hosts (robot, gear, conveyor, camera, analytics, forklift, truck). Added 2026-12-23. Plan, sources, catalogue and SVG files live outside the repo in `C:\Users\acirugeda\Documents\E3D-Icons\` (`icons plan.md`, `icon catalogue.md`, `gallery.html`, `svg/`).
+
 ## Suggested order
 
 1. Long test (`Speed` 20, about 2000 s) to find the real bottleneck.
