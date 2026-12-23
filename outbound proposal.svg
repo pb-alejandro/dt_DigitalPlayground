@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 640" width="1010" height="640" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="ab" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6feb"/></marker>
+<marker id="ap" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+<marker id="ag" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+<marker id="ao" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#d6d3cc" stroke-width="2"/></pattern></defs>
+<rect width="1010" height="640" fill="#fafaf8"/>
+<text x="10" y="24" font-size="20" font-weight="700" fill="#222">Revised proposal: receiving room and storage (top view, not built)</text>
+<text x="10" y="44" font-size="12" fill="#555">West to the left, grid square = 5 m. Schematic. Blue = forklift routes, purple = finished pallets, green = boxes in, amber = boxes out.</text>
+<path d="M68.0 70.0V526.0" stroke="#ececE6"/>
+<path d="M188.0 70.0V526.0" stroke="#ececE6"/>
+<path d="M308.0 70.0V526.0" stroke="#ececE6"/>
+<path d="M428.0 70.0V526.0" stroke="#ececE6"/>
+<path d="M548.0 70.0V526.0" stroke="#ececE6"/>
+<path d="M20.0 70.0H644.0" stroke="#ececE6"/>
+<path d="M20.0 190.0H644.0" stroke="#ececE6"/>
+<path d="M20.0 310.0H644.0" stroke="#ececE6"/>
+<path d="M20.0 430.0H644.0" stroke="#ececE6"/>
+<rect x="20.0" y="166.0" width="76.8" height="192.0" fill="url(#hatch)" stroke="none" stroke-width="1" />
+<text x="58.4" y="194.8" font-size="11" fill="#777" text-anchor="middle" font-weight="400">Yard</text>
+<rect x="96.8" y="94.0" width="345.6" height="264.0" fill="#f4f3ee" stroke="none" stroke-width="1" />
+<rect x="442.4" y="94.0" width="177.6" height="264.0" fill="#ecebe5" stroke="none" stroke-width="1" />
+<rect x="96.8" y="358.0" width="345.6" height="168.0" fill="#f7f6f1" stroke="none" stroke-width="1" />
+<rect x="308.0" y="358.0" width="72.0" height="168.0" fill="#e4f3e4" stroke="none" stroke-width="1" />
+<text x="346.4" y="84.4" font-size="12" fill="#555" text-anchor="middle" font-weight="600">RECEIVING ROOM</text>
+<text x="531.2" y="84.4" font-size="12" fill="#555" text-anchor="middle" font-weight="600">STORAGE ROOM</text>
+<text x="344.0" y="506.8" font-size="10" fill="#2f7d32" text-anchor="middle" font-weight="400">green corridor</text>
+<text x="176.0" y="492.4" font-size="11" fill="#888" text-anchor="middle" font-weight="400">production hall (below)</text>
+<path d="M96.8 259.6 L96.8 94.0 L620.0 94.0 L620.0 358.0 L380.0 358.0" fill="none" stroke="#444" stroke-width="6" />
+<path d="M96.8 341.2 L96.8 526.0" fill="none" stroke="#444" stroke-width="6" />
+<path d="M308.0 358.0 L96.8 358.0" fill="none" stroke="#444" stroke-width="6" />
+<path d="M442.4 94.0 L442.4 108.4" fill="none" stroke="#444" stroke-width="6" />
+<path d="M442.4 161.2 L442.4 281.2" fill="none" stroke="#444" stroke-width="6" />
+<path d="M442.4 343.6 L442.4 358.0" fill="none" stroke="#444" stroke-width="6" />
+<rect x="92.0" y="259.6" width="9.6" height="81.6" fill="#f59e0b" stroke="none" stroke-width="1" />
+<text x="106.4" y="252.4" font-size="10" fill="#b45309" text-anchor="start" font-weight="400">dock door</text>
+<rect x="20.0" y="271.6" width="67.2" height="57.6" fill="#fff" stroke="#8b0000" stroke-width="2" />
+<text x="53.6" y="341.2" font-size="10" fill="#8b0000" text-anchor="middle" font-weight="400">trailer</text>
+<rect x="252.8" y="222.4" width="129.6" height="21.6" fill="#8f979e" stroke="#555" stroke-width="1" />
+<rect x="255.2" y="223.6" width="28.8" height="19.2" fill="#d2985e" stroke="#8a5a2b" stroke-width="1" />
+<rect x="287.6" y="223.6" width="28.8" height="19.2" fill="#d2985e" stroke="#8a5a2b" stroke-width="1" />
+<rect x="320.0" y="223.6" width="28.8" height="19.2" fill="#d2985e" stroke="#8a5a2b" stroke-width="1" />
+<rect x="352.4" y="223.6" width="28.8" height="19.2" fill="#fff" stroke="#8a5a2b" stroke-width="1" />
+<text x="317.6" y="209.2" font-size="10" fill="#333" text-anchor="middle" font-weight="400">pallet line (4 places)</text>
+<rect x="351.2" y="168.4" width="28.8" height="19.2" fill="#d2985e" stroke="#8a5a2b" stroke-width="1" />
+<text x="365.6" y="161.2" font-size="9" fill="#333" text-anchor="middle" font-weight="400">empties</text>
+<circle cx="418.4" cy="257.2" r="16.8" fill="#1f6feb"/>
+<text x="404.0" y="286.0" font-size="10" fill="#1f6feb" text-anchor="middle" font-weight="600">depalletizer</text>
+<text x="404.0" y="300.4" font-size="10" fill="#1f6feb" text-anchor="middle" font-weight="400">(moved east 3 m)</text>
+<path d="M420.8 204.4 L420.8 134.8 L536.0 134.8" fill="none" stroke="#9aa0a6" stroke-width="12" />
+<path d="M420.8 199.6 L420.8 134.8 L533.6 134.8" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ag)"/>
+<text x="473.6" y="122.8" font-size="10" fill="#15803d" text-anchor="middle" font-weight="600">infeed runs north, then east</text>
+<rect x="504.8" y="161.2" width="21.6" height="144.0" fill="#f97316" stroke="#9a3412" stroke-width="1" />
+<rect x="545.6" y="161.2" width="21.6" height="144.0" fill="#f97316" stroke="#9a3412" stroke-width="1" />
+<rect x="526.4" y="161.2" width="19.2" height="144.0" fill="#fde68a" stroke="#b45309" stroke-width="1" />
+<text x="536.0" y="314.8" font-size="10" fill="#b45309" text-anchor="middle" font-weight="400">crane and racks</text>
+<path d="M536.0 324.4 L432.8 324.4" fill="none" stroke="#9aa0a6" stroke-width="12" />
+<path d="M533.6 324.4 L437.6 324.4" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ao)"/>
+<text x="485.6" y="341.2" font-size="10" fill="#b45309" text-anchor="middle" font-weight="400">outfeed</text>
+<rect x="108.8" y="118.0" width="199.2" height="24.0" fill="#8f979e" stroke="#555" stroke-width="1" />
+<rect x="111.2" y="120.4" width="28.8" height="19.2" fill="#f3e6d4" stroke="#8a5a2b" stroke-width="1" />
+<rect x="143.6" y="120.4" width="28.8" height="19.2" fill="#f3e6d4" stroke="#8a5a2b" stroke-width="1" />
+<rect x="176.0" y="120.4" width="28.8" height="19.2" fill="#f3e6d4" stroke="#8a5a2b" stroke-width="1" />
+<rect x="208.4" y="120.4" width="28.8" height="19.2" fill="#d2985e" stroke="#8a5a2b" stroke-width="1" />
+<rect x="240.8" y="120.4" width="28.8" height="19.2" fill="#d2985e" stroke="#8a5a2b" stroke-width="1" />
+<rect x="273.2" y="120.4" width="28.8" height="19.2" fill="#d2985e" stroke="#8a5a2b" stroke-width="1" />
+<text x="207.2" y="106.0" font-size="11" fill="#6d28d9" text-anchor="middle" font-weight="700">NEW shipping conveyor, 6 places</text>
+<path d="M303.2 149.2H116.0" stroke="#7c3aed" stroke-width="2" marker-end="url(#ap)"/>
+<path d="M344.0 360.4 L344.0 343.6 L216.8 343.6 L216.8 170.8 L288.8 170.8" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ap)"/>
+<text x="221.6" y="286.0" font-size="10" fill="#6d28d9" text-anchor="start" font-weight="400">full pallets in</text>
+<path d="M125.6 166.0 L125.6 300.4 L39.2 300.4" fill="none" stroke="#1f6feb" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ab)"/>
+<text x="130.4" y="214.0" font-size="10" fill="#1f6feb" text-anchor="start" font-weight="400">loads trailer</text>
+<path d="M92.0 314.8 L168.8 314.8 L168.8 233.2 L231.2 233.2" fill="none" stroke="#1f6feb" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ab)"/>
+<text x="173.6" y="281.2" font-size="9" fill="#1f6feb" text-anchor="start" font-weight="400">inbound pallets</text>
+<path d="M344.0 521.2 L344.0 377.2" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ap)"/>
+<text x="356.0" y="434.8" font-size="9" fill="#6d28d9" text-anchor="start" font-weight="400">from palletizers</text>
+<text x="690" y="90" font-size="12" fill="#333" font-weight="700" xml:space="preserve">What changed against my last drawing</text>
+<text x="690" y="108" font-size="12" fill="#333" font-weight="400" xml:space="preserve"></text>
+<text x="690" y="126" font-size="12" fill="#333" font-weight="400" xml:space="preserve">1. The robot I moved is the depalletizer: it stood right at</text>
+<text x="690" y="144" font-size="12" fill="#333" font-weight="400" xml:space="preserve">    the mouth of the green corridor. Now 3 m east, the wall</text>
+<text x="690" y="162" font-size="12" fill="#333" font-weight="400" xml:space="preserve">    moves with it (storage room is 3 m narrower).</text>
+<text x="690" y="180" font-size="12" fill="#333" font-weight="400" xml:space="preserve">2. Infeed belt runs north along the wall, then east into</text>
+<text x="690" y="198" font-size="12" fill="#333" font-weight="400" xml:space="preserve">    the storage room, to the north end of the crane aisle.</text>
+<text x="690" y="216" font-size="12" fill="#333" font-weight="400" xml:space="preserve">3. Shipping conveyor in the north strip of the receiving</text>
+<text x="690" y="234" font-size="12" fill="#333" font-weight="400" xml:space="preserve">    room. Fed at its east end, picked at its west end, 8 m</text>
+<text x="690" y="252" font-size="12" fill="#333" font-weight="400" xml:space="preserve">    from the dock door.</text>
+<text x="690" y="270" font-size="12" fill="#333" font-weight="400" xml:space="preserve"></text>
+<text x="690" y="288" font-size="12" fill="#333" font-weight="400" xml:space="preserve">To check:</text>
+<text x="690" y="306" font-size="12" fill="#333" font-weight="400" xml:space="preserve">- Did you mean the depalletizer for point 1? The</text>
+<text x="690" y="324" font-size="12" fill="#333" font-weight="400" xml:space="preserve">  palletizers stay where they are now.</text>
+<text x="690" y="342" font-size="12" fill="#333" font-weight="400" xml:space="preserve">- Crane picks at the north end of its aisle: needs a script</text>
+<text x="690" y="360" font-size="12" fill="#333" font-weight="400" xml:space="preserve">  change (CraneController).</text>
+<text x="690" y="378" font-size="12" fill="#333" font-weight="400" xml:space="preserve">- Pallet forklifts cross the room: full pallets in along</text>
+<text x="690" y="396" font-size="12" fill="#333" font-weight="400" xml:space="preserve">  z -3.6, inbound pallets along x -5.8.</text>
+<text x="690" y="414" font-size="12" fill="#333" font-weight="400" xml:space="preserve">- Racks shortened to 6 m so the infeed fits at the north.</text>
+</svg>

@@ -98,6 +98,28 @@ namespace Demo3D.Components {
         [DefaultValue(0), Category("Pallets"), Description("Pallets still on the trailer")]
         [Auto] SimplePropertyValue<int> PalletsLeft;
 
+        [DefaultValue(6), Category("Outbound"), Description("Pallets the trailer is loaded with before the truck leaves")]
+        [Auto] SimplePropertyValue<int> OutboundCount;
+
+        [DefaultValue(900.0), Category("Outbound"), Description("Seconds the truck waits for its outbound pallets (counted from the moment the inbound pallets are all off) before it leaves with what it has")]
+        [Auto] SimplePropertyValue<double> LoadTimeout;
+
+        [DefaultValue("-47,-5.4"), Category("Outbound"), Description("Where the tractor drives to when it leaves, x,z in world metres")]
+        [Auto] SimplePropertyValue<string> LeavePoint;
+
+        [DefaultValue(false), Category("Outbound"), Description("True while the trailer is empty of inbound pallets and waiting to be loaded; the dock forklift loads only then")]
+        [Auto] SimplePropertyValue<bool> Loading;
+
+        [DefaultValue(""), Category("Outbound"), Description("World position 'x,y,z' where the next outbound pallet goes on the trailer; empty = none")]
+        [Auto] SimplePropertyValue<string> OutboundNext;
+
+        [DefaultValue(0), Category("Outbound"), Description("Outbound pallets on the trailer")]
+        [Auto] SimplePropertyValue<int> OutboundLoaded;
+
+        [DefaultValue(false), Category("Outbound"), Description("True after the truck has left with its outbound pallets")]
+        [Auto] SimplePropertyValue<bool> Departed;
+
+
         const float PalletHalfHeight = 0.0719f;
         const float BoxSize = 0.4f;
         const float BoxGap = 0.02f;
@@ -156,6 +178,7 @@ namespace Demo3D.Components {
         // They are children of the trailer, so they ride with it. Everything is deleted on reset.
         bool SpawnPallets(Visual trailer, float tx, float tz) {
             pallets.Clear();
+            slotOf = null;
             var pt = document.FindVisual(PalletTemplate.Value);
             var bt = document.FindVisual(BoxTemplate.Value);
             if (pt == null || bt == null) { Status.Value = "Template '" + PalletTemplate.Value + "' or '" + BoxTemplate.Value + "' not found"; return false; }
@@ -222,6 +245,17 @@ namespace Demo3D.Components {
             }
         }
 
+        // Outbound pallets on the trailer: children that are not the inbound pallets (those are called InPallet..).
+        int CountOutbound(Visual trailer) {
+            int n = 0;
+            foreach (Visual c in trailer.ChildrenAsList())
+                if (c != null && c.Name != null && c.Name.StartsWith("Pallet")) n++;
+            return n;
+        }
+
+        // Outbound pallets are loaded from the front of the trailer to the rear (rows 2, 1, 0).
+        static readonly int[] OutboundOrder = { 4, 5, 2, 3, 0, 1 };
+
         // Put the rig at the start of the road with its heading.
         bool PlaceAtStart(Visual truck) {
             float x, z;
@@ -240,8 +274,18 @@ namespace Demo3D.Components {
 
         [Auto] void OnReset(Visual sender) {
             Parked.Value = false;
+            Loading.Value = false;
+            Departed.Value = false;
+            OutboundNext.Value = "";
+            OutboundLoaded.Value = 0;
             Status.Value = "Reset";
             SetCreator(false);
+            var tr = Trailer();
+            if (tr != null) {
+                // Shipped pallets (the palletizers' own) go back to the scene before the trailer is moved.
+                foreach (Visual c in tr.ChildrenAsList())
+                    if (c != null && c.Name != null && c.Name.StartsWith("Pallet")) c.Reparent(document.Scene);
+            }
             var truck = document.FindVisual(TruckName.Value);
             if (truck != null) PlaceAtStart(truck);
         }
@@ -285,8 +329,71 @@ namespace Demo3D.Components {
             Status.Value = "Parked at the bay";
             SetCreator(true);
             if (PalletMode.Value && trailer != null && pallets.Count > 0) {
-                foreach (var w in AdvancePallets(trailer, px, pz)) yield return w;
+                foreach (var w in RunBay(truck, trailer, px, pz)) yield return w;
             }
         }
+
+        // While parked: keep the rear row full, then (all inbound pallets off) load the outbound pallets and leave.
+        IEnumerable RunBay(Visual truck, Visual trailer, float px, float pz) {
+            double waited = 0;
+            bool inboundDone = false;
+            int tick = 0;
+            while (true) {
+                if (tick % 8 == 0) AdvanceOnce(trailer, px, pz);
+                tick++;
+                int left = 0;
+                for (int i = 0; i < pallets.Count; i++) if (OnTrailer(pallets[i], trailer)) left++;
+                PalletsLeft.Value = left;
+                int loaded = CountOutbound(trailer);
+                OutboundLoaded.Value = loaded;
+                if (left == 0 && !inboundDone) { inboundDone = true; Status.Value = "Unloaded, waiting for outbound pallets"; }
+                if (inboundDone) {
+                    Loading.Value = loaded < OutboundCount.Value;
+                    OutboundNext.Value = "";
+                    if (loaded < OutboundCount.Value && loaded < OutboundOrder.Length) {
+                        var sp = SlotPos(px, pz, OutboundOrder[loaded]);
+                        OutboundNext.Value = sp.X.ToString("0.###", CultureInfo.InvariantCulture) + "," + sp.Y.ToString("0.###", CultureInfo.InvariantCulture) + "," + sp.Z.ToString("0.###", CultureInfo.InvariantCulture);
+                    }
+                    waited += 0.25;
+                    if (loaded >= OutboundCount.Value || waited >= LoadTimeout.Value) break;
+                }
+                yield return Wait.ForSeconds(0.25);
+            }
+            // Leave: the pallets on the trailer ride along.
+            Loading.Value = false;
+            OutboundNext.Value = "";
+            Status.Value = "Leaving with " + OutboundLoaded.Value + " pallets";
+            float lx, lz;
+            if (!TryPoint(LeavePoint.Value, out lx, out lz)) yield break;
+            double speed = Math.Max(TravelSpeed.Value, 0.1);
+            double acc = Math.Max(Acceleration.Value, 0.1);
+            double t = truck.MoveTo(new Vector3(lx, truck.WorldLocation.Y, lz), speed, acc, acc);
+            double t2 = trailer.MoveTo(TrailerSpot(lx, lz, trailer.WorldLocation.Y), speed, acc, acc);
+            if (t2 > t) t = t2;
+            Parked.Value = false;
+            yield return Wait.ForSeconds(Math.Max(t, 0.01));
+            Departed.Value = true;
+            Status.Value = "Departed";
+        }
+
+        // One pass of the old rear-row advance.
+        void AdvanceOnce(Visual trailer, float px, float pz) {
+            int n = pallets.Count;
+            if (slotOf == null || slotOf.Length != n) { slotOf = new int[n]; for (int i = 0; i < n; i++) slotOf[i] = i; }
+            var occupied = new bool[n];
+            for (int i = 0; i < n; i++) if (OnTrailer(pallets[i], trailer)) occupied[slotOf[i]] = true;
+            for (int s = 0; s < n; s++) {
+                if (occupied[s]) continue;
+                int best = -1;
+                for (int i = 0; i < n; i++)
+                    if (OnTrailer(pallets[i], trailer) && slotOf[i] > s && (best < 0 || slotOf[i] < slotOf[best])) best = i;
+                if (best < 0) break;
+                occupied[slotOf[best]] = false;
+                slotOf[best] = s;
+                occupied[s] = true;
+                pallets[best].MoveTo(SlotPos(px, pz, s), 0.5);
+            }
+        }
+        int[] slotOf;
     }
 }

@@ -84,9 +84,9 @@ namespace Demo3D.Components {
         // frame the crane was first built in). Origin and DirX/DirZ place that frame in the
         // world: world = Origin + (DirX * localX, y, DirZ * localZ). Moving or turning the
         // whole warehouse only needs these three lines changed. ----
-        static readonly Vector3 Origin = new Vector3(7.5f, 0f, -5.4f);
+        static readonly Vector3 Origin = new Vector3(7.5f, 0f, -11.9f);   // infeed row at the north end of the aisle
         const float DirX = 1f;                 // +1 = warehouse on the east side, infeed from +X (boxes brought by the AGV)
-        const float DirZ = -1f;
+        const float DirZ = 1f;                 // racks run south (+Z) from the infeed at the north end
         static float WX(float lx) { return Origin.X + DirX * lx; }
         static float WZ(float lz) { return Origin.Z + DirZ * lz; }
         static Vector3 P(float lx, float y, float lz) { return new Vector3(WX(lx), y, WZ(lz)); }
@@ -110,7 +110,7 @@ namespace Demo3D.Components {
         const float PickupMinCentreX = 0.95f;  // local x: front box centre must be above this (it rests at about 1.05)
 
         // Outfeed (local frame): starts at x 1.4 on the production side of the aisle and runs in -X.
-        const float DropLz = -1f;                       // local z of the outfeed belt (south of the infeed)
+        const float DropLz = 7.5f;                      // local z of the outfeed belt (world z -4.4, south end of the aisle)
         static readonly float OutfeedZ = WZ(DropLz);    // outfeed centre line; the crane drives here to drop
         static readonly float DropX = WX(1.05f);        // where a retrieved box is set on the outfeed
         static readonly Vector3 DropZoneMin = Lo(P(0.55f, 0.85f, DropLz - 0.35f), P(1.50f, 1.60f, DropLz + 0.35f));

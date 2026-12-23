@@ -46,3 +46,12 @@ Picture: [warehouse layout design.svg](warehouse%20layout%20design.svg) (open it
 2. Move the robot east, shorten its belt, extend the infeed through the opening.
 3. Build the long infeed and outfeed, then move the production forklift pick point.
 4. Floor markings, fence, bollards, lighting (items 17 to 24).
+
+## Outbound and moved robot (approved 2026-12-23, see `outbound proposal.svg`)
+
+- Depalletizer robot moves 3 m east (x 1.6 to 4.6) so it no longer stands at the mouth of the green corridor. The dividing wall moves from x 2.6 to 5.6; the storage room is 3 m narrower.
+- Pallet line shifts east with the robot (spot x 2.4, line x -2.3 to 3.1, z -8.2).
+- Infeed belt runs north along the wall (x 4.7, z -9.4 to -12.3), then east through an opening in the north of the wall to the north end of the crane aisle. Racks shortened to 6 m (z -11.2 to -5.2). CraneController must pick at the aisle's north end.
+- Outfeed stays at z -4.4, now ending at x 5.2.
+- New shipping conveyor: 6 places, x -8.3 to 0, z -12.5. Production forklift drops finished pallets at the east end, the dock forklift picks at the west end and loads the trailer after the truck has unloaded; then the truck leaves.
+- To check: forklift routes cross the room; crane script change; truck loading phase.

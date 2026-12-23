@@ -149,6 +149,19 @@ namespace Demo3D.Components {
         [DefaultValue(0), Category("Inbound"), Description("Empty pallets in the stack")]
         [Auto] SimplePropertyValue<int> EmptiesStacked;
 
+        [DefaultValue(""), Category("Outbound"), Description("Shipping slots 'x,z;x,z' (world centres of the pallets waiting to go on the truck, first one is used first). Empty = no outbound job")]
+        [Auto] SimplePropertyValue<string> ShipSlots;
+
+        [DefaultValue("0,-1"), Category("Outbound"), Description("Direction the forks point when taking a pallet from a shipping slot 'x,z'")]
+        [Auto] SimplePropertyValue<string> ShipFacing;
+
+        [DefaultValue("-1,0"), Category("Outbound"), Description("Direction the forks point when loading a pallet on the trailer 'x,z'")]
+        [Auto] SimplePropertyValue<string> OutboundFacing;
+
+        [DefaultValue(0), Category("Outbound"), Description("Pallets loaded on the trailer since reset")]
+        [Auto] SimplePropertyValue<int> OutboundMoved;
+
+
         const float PalletHalf = 0.0721f;     // pallet origin to its bottom
 
         const float PalletSlideTop = 0.06f;   // fork top height when sliding into the pallet pockets
@@ -278,6 +291,7 @@ namespace Demo3D.Components {
             PalletsMoved.Value = 0;
             InboundMoved.Value = 0;
             EmptiesStacked.Value = 0;
+            OutboundMoved.Value = 0;
             Status.Value = "Reset";
             var truck = Truck();
             if (truck == null) return;
@@ -348,6 +362,14 @@ namespace Demo3D.Components {
                     foreach (var w in InboundJob(truck, forkBase, lift, forkTopOffset, reach, truckY, ij)) yield return w;
                     continue;
                 }
+                // --- Outbound pallets: shipping slot -> trailer, when the truck is waiting to be loaded ---
+                var oj = FindOutboundTask();
+                if (oj != null) {
+                    idleTime = 0;
+                    foreach (var w in OutboundJob(truck, forkBase, lift, forkTopOffset, reach, truckY, oj)) yield return w;
+                    continue;
+                }
+
                 // --- Wait for a box at the end of the pick conveyor ---
                 Visual box = pickConv != null ? BoxAtEnd(pickConv) : null;
                 if (box == null) {
@@ -627,6 +649,77 @@ namespace Demo3D.Components {
             foreach (var w in Drive(truck, drop.Approach, DockingSpeed.Value)) yield return w;
             if (fromTrailer) InboundMoved.Value = InboundMoved.Value + 1; else EmptiesStacked.Value = EmptiesStacked.Value + 1;
         }
+
+        // ---- outbound pallets: from a shipping slot onto the trailer ----
+        class OutboundTask { public Visual Pallet; public Visual Trailer; public Vector3 Drop; }
+
+        OutboundTask FindOutboundTask() {
+            if (string.IsNullOrEmpty(InboundTrailer.Value)) return null;
+            var slots = ParsePoints(ShipSlots.Value);
+            if (slots.Count == 0) return null;
+            var trailer = document.FindVisual(InboundTrailer.Value);
+            var truckHost = document.FindVisual(InboundTruckHost.Value);
+            if (trailer == null || truckHost == null) return null;
+            bool loading = false;
+            string next = "";
+            try {
+                loading = Convert.ToBoolean(truckHost.GetProperty("Loading"));
+                next = Convert.ToString(truckHost.GetProperty("OutboundNext"));
+            } catch (Exception) { return null; }
+            if (!loading || string.IsNullOrEmpty(next)) return null;
+            var xyz = next.Split(',');
+            float dx, dy, dz;
+            var ci = System.Globalization.CultureInfo.InvariantCulture;
+            var ns = System.Globalization.NumberStyles.Float;
+            if (xyz.Length != 3 || !float.TryParse(xyz[0], ns, ci, out dx) || !float.TryParse(xyz[1], ns, ci, out dy) || !float.TryParse(xyz[2], ns, ci, out dz)) return null;
+            foreach (var s in slots) {
+                var zone = BBox.FromPoints(new[] { new Vector3(s.X - 0.75f, 0.02f, s.Z - 0.6f), new Vector3(s.X + 0.75f, 0.5f, s.Z + 0.6f) });
+                foreach (Visual l in document.FindLoads(zone)) {
+                    if (l == null || l.Name == null || !l.Name.StartsWith("Pallet")) continue;
+                    if (l.Parent != null && l.Parent.Name == trailer.Name) continue;
+                    return new OutboundTask { Pallet = l, Trailer = trailer, Drop = new Vector3(dx, dy, dz) };
+                }
+            }
+            return null;
+        }
+
+        IEnumerable OutboundJob(Visual truck, Visual forkBase, Visual lift, float forkTopOffset, float reach, float truckY, OutboundTask t) {
+            var pallet = t.Pallet;
+            var loadPlace = LoadPlace(truck);
+            var pickFacing = FacingOf(ShipFacing.Value, new Vector3(0f, 0f, -1f));
+            var dropFacing = FacingOf(OutboundFacing.Value, new Vector3(-1f, 0f, 0f));
+            float pickBottom = pallet.WorldLocation.Y - PalletHalf;
+            float dropBottom = t.Drop.Y - PalletHalf;
+            var pick = PalletStation(pallet.WorldLocation, pickFacing, reach, truckY);
+
+            Status.Value = "Driving to " + pallet.Name + " (shipping)";
+            foreach (var w in GoTo(truck, pick)) yield return w;
+            foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, pickBottom + PalletSlideTop)) yield return w;
+            Status.Value = "Picking " + pallet.Name;
+            foreach (var w in Drive(truck, pick.Stop, DockingSpeed.Value)) yield return w;
+            pallet.PhysicsEnabled = false;
+            foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, pickBottom + PalletPocketTop)) yield return w;
+            pallet.Reparent(loadPlace);
+            foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, pickBottom + PalletCarryTop)) yield return w;
+            foreach (var w in Drive(truck, pick.Approach, DockingSpeed.Value)) yield return w;
+            foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, dropBottom + PalletCarryTop)) yield return w;
+
+            Status.Value = "Carrying " + pallet.Name + " to the trailer";
+            var drop = PalletStation(t.Drop, dropFacing, reach, truckY);
+            foreach (var w in GoTo(truck, drop)) yield return w;
+            Status.Value = "Loading " + pallet.Name;
+            foreach (var w in Drive(truck, drop.Stop, DockingSpeed.Value)) yield return w;
+            pallet.Reparent(document.Scene);
+            float yaw = Math.Abs(dropFacing.X) > Math.Abs(dropFacing.Z) ? 90f : 0f;
+            pallet.WorldRotationDegrees = new Vector3(0f, yaw, 0f);
+            double tPallet = pallet.MoveTo(t.Drop, 0.2);
+            double tLift = StartForkTop(forkBase, lift, forkTopOffset, dropBottom + PalletSlideTop);
+            yield return Wait.ForSeconds(Math.Max(Math.Max(tPallet, tLift), 0.01));
+            pallet.Reparent(t.Trailer);          // rides with the trailer from now on (physics stays off)
+            foreach (var w in Drive(truck, drop.Approach, DockingSpeed.Value)) yield return w;
+            OutboundMoved.Value = OutboundMoved.Value + 1;
+        }
+
 
         // Drive (turning on the spot first) to the station's turning point, then face the station.
         IEnumerable GoTo(Visual truck, Station s) {

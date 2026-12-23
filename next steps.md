@@ -68,3 +68,4 @@ Pick items by number. Current state: [HANDOVER.md](HANDOVER.md), [README.md](REA
 - Which forklift unloads trucks and loads shipments.
 - Depalletizer: own script or mode of `PalletizerController`.
 - Where empty pallets go.
+29. Outbound (shipping) rework, approved 2026-12-23 (see `outbound proposal.svg`): depalletizer 3 m east with the dividing wall, infeed belt runs north then east to the north end of the crane aisle, new 6-place shipping conveyor in the north strip of the receiving room; production forklift drops finished pallets there, dock forklift loads the trailer after unloading. Needs: CraneController pick at the aisle's north end, outbound job in ForkliftController, loading phase in TruckController. Item 27 is covered by this. **Built 2026-12-23** (shipping lane, dock forklift loads, truck leaves); open: moving conveyor mechanics for the lane, real palletizer pallets not yet seen on the lane, next truck after departure, Line_CraneArea outline, decorations.

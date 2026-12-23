@@ -109,3 +109,19 @@ Details for all of this are in the README (Process flow, Layout tables, script s
 - **Patching a live script cheaply:** `modify_script_lines` with the *original* line numbers (all edits of one call refer to the same numbering), then replay the same edits on the repo file. `modify_source_within_project` needs the complete file, `Type` "Project", `Name` = project name, source name with `.cs`.
 - **Orientation:** Emulate3D's default view is mirrored (+X on the left of the screen, +Z down). Yaw 90 makes local +X point to −Z.
 - After a reset, E3D keeps animating for a moment, so read properties twice a few seconds apart before trusting them.
+
+## 2026-12-23: layout stage 3 (robot east, infeed north), built, not saved
+- Dividing wall moved to x 5.6 (`Wall_Divide_N`, new `Wall_Divide_N1`, `Wall_Divide_S`), opening for the infeed at z -12.45 to -11.35. Depalletizer at (4.6, 0, -7.2), `PalletLine` shifted to x -2.3 to 3.1, `PalletSpot 2.4,-8.2`, `DropOffset 0.4`.
+- `InQueue` now runs north at x 4.7 (yaw 90, z -9.5 to -12.0), turns onto `CraneInfeed` (x 2.9 to 8.9 at z -11.9, 0.8 m wide, raised to y 0.85 so boxes step up onto it). Guide rails (physics deflectors): `InQueueRail_W/E`, `InfeedRail_N/S`. Without the rails and the 2 cm step, boxes fell off at the turn.
+- `CraneController`: `Origin (7.5, 0, -11.9)`, `DirZ = 1`, `DropLz = 7.5`: pick-up at the north end of the aisle, outfeed at z -4.4 at the south end. Racks moved to z -9.2 and -6.2.
+- Test (500 s, speed 10): 27 boxes unloaded, 2 pallets, crane stored 14 / retrieved 14, production forklift 6, no boxes on the floor.
+- Still to build: 6-place shipping conveyor (north strip), outbound job in `ForkliftController`, loading phase in `TruckController`; `Line_CraneArea` outline and decorations not adjusted.
+
+## 2026-12-23: outbound (shipping) built, not saved
+- `ShipLine` (floor plate, x -8.3 to 0, z -12.5) and `ShipLine_Rail` mark the 6 shipping slots. It is a staging lane, not a moving conveyor: pallets stand where the production forklift sets them.
+- `ForkliftProdLogic`: `PalletSlots` = the 6 slots (east end first), `PalletWaypoints = 1.5,16.4;1.5,-1.2;0.8,-3.4;-3.8,-4.2;-3.8,-9.6`.
+- `ForkliftController`: new outbound job (`ShipSlots`, `ShipFacing`, `OutboundFacing`, `OutboundMoved`): when `TruckLogic.Loading` is true the dock forklift takes the first pallet from the shipping slots (west end first) and sets it on the trailer at `TruckLogic.OutboundNext`, then reparents it to the trailer.
+- `TruckController`: new `RunBay` loop. After the inbound pallets are all off it sets `Loading` and `OutboundNext` (rows loaded front to rear), and leaves for `LeavePoint` when `OutboundCount` pallets are on the trailer or after `LoadTimeout` seconds (900). On reset the shipped pallets are put back in the scene.
+- `ForkliftDockLogic`: `StackSpot 0.6,-6.0`, `StackFacing 1,0` (empties stack south of the pallet line).
+- Test with 2 inbound pallets, 1 outbound test pallet: truck unloaded, forklift loaded it, truck departed. NOT tested yet: a real palletizer pallet carried by Forklift Production to the shipping lane (production is slow: 6 boxes per 500 s), and the new `PalletWaypoints` route.
+- Repo copies `TruckController.cs`, `ForkliftController.cs`, `CraneController.cs` match the live model; `DepalletizerController.cs` is still the old copy.
