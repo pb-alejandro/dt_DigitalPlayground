@@ -10,20 +10,44 @@ The factory flow, end to end (all scripted; library vehicle controllers don't wo
 
 ```
 BoxCreator → InQueue → Crane (CraneController) → StorageRack → Crane → OutQueue
-  → Forklift2 (ForkliftController, box job) → MachineQueue / MachineQueue2 (alternating)
+  → ForkliftProduction (ForkliftController, box job) → MachineQueue / MachineQueue2 (alternating)
   → Machine / Machine2 (MachineController, 20 s, box turns green)
   → MachineOutfeed / MachineOutfeed2 → Palletizer1 / Palletizer2 (robot, PalletizerController)
-  → Pallet1 / Pallet2 (2 × 2 × 3 = 12 boxes) → Forklift2 (pallet job) → warehouse pallet area (4 slots)
+  → Pallet1 / Pallet2 (2 × 2 × 3 = 12 boxes) → ForkliftProduction (pallet job) → warehouse pallet area (4 slots)
 ```
 
 - **Last tests (all passed, no log errors):** 300 s: crane stored 15, retrieved 12; 700 s: 5 boxes processed and stacked per line; 1000 s with 4-box pallets: both pallets delivered to warehouse slots 1 and 2, fresh pallets filling.
-- **Not tested yet:** a full 12-box pallet (about 1700 s model time per line at the current rate); all 4 slots full; Forklift 2 under long runs with all three trip types.
+- **Not tested yet:** a full 12-box pallet (about 1700 s model time per line at the current rate); all 4 slots full; Forklift Production under long runs with all three trip types.
 - **Save the model.** Everything was changed over the MCP, which can't save: press **Ctrl+S** in Emulate3D, then commit (the user does git by hand). The model was left **reset**, pallets at their palletizer spots, `Layers = 3`.
 - The repo copies of the scripts in [scripts/Playground/](scripts/Playground/) (`CraneController.cs`, `ForkliftController.cs`, `MachineController.cs`, `PalletizerController.cs`) are the versions sent to the model.
 
+## Inbound pallets and depalletizer (added 2026-12-23)
+
+The truck now brings **6 full pallets** (2 x 2 x 3 boxes each) instead of loose boxes; `BoxCreator` stays off.
+
+```
+Truck (TruckController, PalletMode) -> pallets on the trailer, slide to the rear row
+  -> ForkliftDock (ForkliftDockLogic, pallet job "Inbound") -> pallet spot (-3.6, -8.2) **inside the warehouse** (moved 2026-12-23: robot (-1.6, -7.2) yaw 90, empty stack (-3.6, -9.9), `InQueue` now at z -4.7 so the wall opening stays free; forklift enters via waypoints (-6.5,-5.7);(-4.2,-5.7))
+  -> Depalletizer robot (DepalletizerController, top layer first) -> start of InQueue
+  -> ForkliftWarehouse -> CraneInfeed -> crane (unchanged)
+  -> ForkliftDock: empty pallet -> stack at (-3.6, -9.9), up to 8 high
+```
+
+- **Wall removed (2026-12-23):** `Wall_WhDock_3` and `Wall_Dock_1` (the x -5 wall between the dock yard and the warehouse) are deleted. `OutQueue` shortened to 1.4 m (x 4.9 → 3.5) so the corridor mouth (x 0.1..3, z -3) is free; its end parts were moved by hand. It is still straight: a real bend needs a second belt and a change in the pick logic.
+- **Pallet line + belt (2026-12-23):** `PalletLine` (4 places, x -7.65..-3.6 at z -8.2, 0.15 m high) holds the pallets from the truck; the dock forklift fills it from the back, the depalletizer slides the nearest pallet to the spot (`Line*` properties on `DepalletizerLogic`, read by `ForkliftController`). `InQueue` is now a straight belt (-2.2 → 2.9, z -5.4) feeding `CraneInfeed` directly; its stop blade is off. `ForkliftWarehouse` and `ForkliftWhLogic` were deleted on 2026-12-23 (no longer needed).
+- **Layout rework, stage 1 (2026-12-23, see `warehouse layout design.md`):** new west wall with a 3.4 m dock door (`Wall_Recv_West_N/S`, x -8.8) and a dividing wall at x 2.6 (`Wall_Divide_N/S`) with a 2.6 m opening (z -6.2..-3.6) for both belts and the production forklift. Receiving room = x -8.8..2.6, storage room = x 2.6..9. `Wall_Dock_2` moved to z -14; floors resized. Robot now at (1.6, -7.2), pallet spot (-0.6, -8.2), pallet line x -5.3..0, stack (-0.6, -9.9), `InQueue` x 0.6..2.9. 500 s test: 33 boxes unloaded, crane stored 25, no problems. **Not done yet:** long infeed/outfeed buffers, south opening moved east, dock door frame, floor markings.
+- **Layout rework, stage 2 (2026-12-23):** storage room widened by 4 m (east wall `Wall_Front` x 13, back/south walls and `Floor_Warehouse` extended). Crane, `StorageRack`..`StorageRack4`, `Line_CraneArea` and `DecoRack5/6` moved +4 m in x; `CraneController` `Origin` changed from x 3.5 to 7.5 (it puts the crane at `Origin + 2` on every reset; `Crane.InitialPositionOnReset` is now false). `CraneInfeed` is 6 m long (x 2.9 → 8.9), `OutQueue` 5.4 m (x 8.9 → 3.5). Pallet line is now a working conveyor: the forklift drops only on the far end (next to the trucks), `DepalletizerController` moves every pallet one place forward when the place in front is free (`LineTick`). 500 s test: 36 boxes unloaded, 3 pallets done, crane stored 18 and retrieved 18.
+- **Moved (older):** `InQueue` now starts at x -5.0 (was -8.6) so the bay is free; the whole belt moved with its parts.
+- **New visuals:** `Depalletizer` (robot copy, yaw 90 like the palletizers), `DepalletizerLogic`, `ForkliftDock`, `ForkliftDockLogic`, hidden templates `InboundBoxTemplate` and `InboundPalletTemplate`.
+- **Scripts:** `TruckController` (pallet mode), `ForkliftController` (inbound job, `BoxJob` switch), new `DepalletizerController`. Repo copies in `scripts/Playground/`.
+- **Test (500 s, speed 10):** 2 pallets taken to the depalletizer, first one emptied and stacked, 20 boxes moved, crane stored and retrieved 10, no errors from these scripts.
+- **Bottleneck:** `ForkliftWarehouse` moves about one box per 38 s, the depalletizer could do more ("Waiting for space on InQueue"). Item 16 (more forklifts) would fix it.
+- **Pitfalls:** a robot copy must keep yaw 90 (the arm solver assumes it); `modify_script_lines` line numbers must come from the live source, not the repo copy (the two differ); NuGet restore can time out, retry once.
+- **Not done:** save with Ctrl+S; `Depalletizer` / `DepalletizerLogic` / `ForkliftDockLogic` label text and layers not checked; the trailer is closed, so pallets inside are not visible.
+
 ## Known problems / open questions
 
-1. **Forklift 2 is the bottleneck** **(decide)**: about 70 s per box over the long route, against one new box every 20 s, and it now also does pallet trips. Options: raise the speed properties on `ForkliftProdLogic`, shorten the route, slow `BoxCreator` (`ReleaseRate`), or add a second forklift (needs a box-claim so two forklifts don't take the same box from `OutQueue`).
+1. **Forklift Production is the bottleneck** (a second forklift, `ForkliftWarehouse` on `ForkliftWhLogic`, now moves boxes `InQueue` → `CraneInfeed`; whether production still lags needs a new test) **(decide)**: about 70 s per box over the long route, against one new box every 20 s, and it now also does pallet trips. Options: raise the speed properties on `ForkliftProdLogic`, shorten the route, slow `BoxCreator` (`ReleaseRate`), or add a second forklift (needs a box-claim so two forklifts don't take the same box from `OutQueue`).
 2. **Pallet area is limited to 4 slots** (`PalletSlots` on `ForkliftProdLogic`). When full, further full pallets wait at the palletizers and the robots stop. **(decide)** what happens to stored pallets: an outbound truck/collect flow, shelves, or more slots.
 3. **Truck inbound** **(decide: truck model).** The `BoxCreator` stands in for trucks. Trucks should deliver first and collect later; no truck exists in the loaded catalogs (build one from boxes or supply a model).
 4. **Docs/outputs that are out of date:**

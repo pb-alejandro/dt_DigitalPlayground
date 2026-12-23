@@ -73,7 +73,7 @@ namespace Demo3D.Components {
         // frame the crane was first built in). Origin and DirX/DirZ place that frame in the
         // world: world = Origin + (DirX * localX, y, DirZ * localZ). Moving or turning the
         // whole warehouse only needs these three lines changed. ----
-        static readonly Vector3 Origin = new Vector3(3.5f, 0f, -5.4f);
+        static readonly Vector3 Origin = new Vector3(7.5f, 0f, -5.4f);
         const float DirX = 1f;                 // +1 = warehouse on the east side of the room
         const float DirZ = -1f;
         static float WX(float lx) { return Origin.X + DirX * lx; }

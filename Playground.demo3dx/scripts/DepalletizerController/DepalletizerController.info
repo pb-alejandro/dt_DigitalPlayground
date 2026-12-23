@@ -1,0 +1,13 @@
+{
+  "Key": {
+    "Key": "62ac3994-cba3-4dc7-868e-e04eb6f5bf5a",
+    "IsNull": false
+  },
+  "DefaultLicense": null,
+  "NativeSourcePaths": [
+    "DepalletizerController.cs",
+    "DepalletizerController.csproj"
+  ],
+  "Created": "2026-12-23T12:58:13.8591246Z",
+  "Modified": "2026-12-23T14:21:58.5897156Z"
+}

@@ -1,0 +1,17 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2015
+Project("{62AC3994-CBA3-4DC7-868E-E04EB6F5BF5A}") = "DepalletizerController", "DepalletizerController.csproj", "{62AC3994-CBA3-4DC7-868E-E04EB6F5BF5A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{62AC3994-CBA3-4DC7-868E-E04EB6F5BF5A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{62AC3994-CBA3-4DC7-868E-E04EB6F5BF5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -10,7 +10,7 @@ Everything is a standard catalog item except three small C# scripts: `CraneContr
 
 **Picking this up?** Start with [HANDOVER.md](HANDOVER.md): current state, what's done, next steps and open decisions.
 
-> **Status (2026-12-22): new factory layout, working.** The factory was rebuilt from a sketch (truck inbound, warehouse, two corridors, production hall with two identical lines). In a 300 s test run at 20× speed the crane stored 15 boxes and retrieved 12, Forklift 2 moved 4 and each production line processed 2. No box was lost and the log is clean. **One forklift is the bottleneck:** it needs about 70 s per box now (longer drives), against one new box every 20 s, so boxes queue on `OutQueue`.
+> **Status (2026-12-22): new factory layout, working.** The factory was rebuilt from a sketch (truck inbound, warehouse, two corridors, production hall with two identical lines). In a 300 s test run at 20× speed the crane stored 15 boxes and retrieved 12, Forklift Production moved 4 and each production line processed 2. No box was lost and the log is clean. **One forklift is the bottleneck:** it needs about 70 s per box now (longer drives), against one new box every 20 s, so boxes queue on `OutQueue`.
 
 ---
 
@@ -20,7 +20,7 @@ Everything is a standard catalog item except three small C# scripts: `CraneContr
 Truck inbound            Warehouse                                     Production (2 identical lines)
 BoxCreator ▶ InQueue ▶ Crane ▶ StorageRack (5 bays × 3 levels)
                          │                                         ┌▶ MachineQueue  ▶ Machine
-                         └▶ OutQueue ─ Forklift 2 (via the door) ──┤
+                         └▶ OutQueue ─ Forklift Production (via the door) ──┤
                                                                    └▶ MachineQueue2 ▶ Machine2
 ```
 
@@ -31,16 +31,16 @@ BoxCreator ▶ InQueue ▶ Crane ▶ StorageRack (5 bays × 3 levels)
    - **Retrieve:** takes the oldest box out of the rack (first in, first out) and sets it on `OutQueue`, when its start is clear.
    - When both are possible it alternates. If the rack is full it only retrieves; if the rack is empty it only stores.
 4. **StorageRack** holds up to 15 boxes. It stays in the warehouse (production is the clean, controlled area).
-5. **OutQueue** (4 m) takes the boxes to the warehouse side where Forklift 2 waits; boxes queue at its stop blade.
-6. **Forklift 2** (`ForkliftController` on `ForkliftProdLogic`) takes the front box, drives through the warehouse door into the corridor and on to the two production lines, serving them in turn (`MachineQueue`, `MachineQueue2`), and skips a line whose belt start is full.
+5. **OutQueue** (4 m) takes the boxes to the warehouse side where Forklift Production waits; boxes queue at its stop blade.
+6. **Forklift Production** (`ForkliftController` on `ForkliftProdLogic`) takes the front box, drives through the warehouse door into the corridor and on to the two production lines, serving them in turn (`MachineQueue`, `MachineQueue2`), and skips a line whose belt start is full.
 7. **MachineQueue / MachineQueue2** (4 m) run into the machines; the stop blade holds the box inside the machine.
 8. **Machine / Machine2** (black boxes, `MachineController` on `MachineLogic` / `MachineLogic2`) hold each box for `ProcessTime` seconds (20 s). Then the box is turned **green** ("processed") and set onto the start of the outfeed belt (`OutfeedName`); if that spot is occupied, it waits in the machine.
 9. **MachineOutfeed / MachineOutfeed2** (3 m belts leaving the far side of each machine, flowing +Z) carry the green boxes to their end, where the stop blade holds them for the palletizer.
-10. **Palletizer1 / Palletizer2** (E3D 6-Axis Articulated robots, `PalletizerController` on `PalletizerLogic` / `PalletizerLogic2`) pick the front green box and stack it on `Pallet1` / `Pallet2` (1.2 × 0.8 m): 2 × 2 boxes per layer, 3 layers = 12 boxes. Boxes become children of the pallet. When the pallet is full the palletizer raises `PalletReady`; **Forklift 2** (job priority over boxes) carries the full pallet to a free slot in the warehouse pallet area, and the palletizer then puts a fresh empty pallet (`Pallet1_1`, `Pallet1_2`, …) at the same spot and carries on.
+10. **Palletizer1 / Palletizer2** (E3D 6-Axis Articulated robots, `PalletizerController` on `PalletizerLogic` / `PalletizerLogic2`) pick the front green box and stack it on `Pallet1` / `Pallet2` (1.2 × 0.8 m): 2 × 2 boxes per layer, 3 layers = 12 boxes. Boxes become children of the pallet. When the pallet is full the palletizer raises `PalletReady`; **Forklift Production** (job priority over boxes) carries the full pallet to a free slot in the warehouse pallet area, and the palletizer then puts a fresh empty pallet (`Pallet1_1`, `Pallet1_2`, …) at the same spot and carries on.
 
 **Palletizer script:** [scripts/Playground/PalletizerController.cs](scripts/Playground/PalletizerController.cs). `MoveIKImmediate` does not work on this robot (it expects a physics object), so the script solves the arm itself: yaw `J1`, shoulder `J2`, elbow `J3`, and `J5` keeps the tool pointing down, set as joint `RotationDegrees` (link lengths 1.39 m, 1.76 m, wrist 0.28 m; signs measured on the robot). The carried box is moved with the tool point. Settings on the host: `RobotName`, `PickConveyor`, `PalletName`, `BoxesX`, `BoxesZ`, `Layers`, `ToolSpeed`, `ToolDrop`. Counters: `BoxesOnPallet`, `PalletsDone`. On reset the pallet is emptied (boxes left from the last run are deleted).
 
-**Pallet collection (Forklift 2):** `ForkliftController` has a second job. Settings on `ForkliftProdLogic`, category **Pallets**: `PalletHosts = PalletizerLogic,PalletizerLogic2`; `PalletWaypoints = 1.5,16.4;1.5,-1.2;1.8,-4.3` (palletizers → green corridor → warehouse door; driven in reverse on the way back); `PalletSlots = 2.3,-8.5;3.7,-8.5;2.3,-7.1;3.7,-7.1` (the designated pallet area, filled in this order, 4 pallets, farthest row first); `PalletFacing = 0,-1` (forks point to −Z at pick-up and set-down); counter `PalletsMoved`. The forklift approaches each pallet from the +Z side, slides the forks into the pockets (fork top 0.06 m → 0.09 m), lifts to 0.30 m and carries it. A slot counts as free when no load is in its 1.5 × 1.0 m zone. The palletizer reads/writes `PalletReady`, `CurrentPallet` and `PalletHome` (where the pallet stands, `x,z`); after a collection it clones an empty copy of the first pallet (taken at run start). On reset the original pallet goes back to `PalletHome`, empty; the extra pallets are runtime objects and disappear.
+**Pallet collection (Forklift Production):** `ForkliftController` has a second job. Settings on `ForkliftProdLogic`, category **Pallets**: `PalletHosts = PalletizerLogic,PalletizerLogic2`; `PalletWaypoints = 1.5,16.4;1.5,-1.2;1.8,-4.3` (palletizers → green corridor → warehouse door; driven in reverse on the way back); `PalletSlots = 2.3,-8.5;3.7,-8.5;2.3,-7.1;3.7,-7.1` (the designated pallet area, filled in this order, 4 pallets, farthest row first); `PalletFacing = 0,-1` (forks point to −Z at pick-up and set-down); counter `PalletsMoved`. The forklift approaches each pallet from the +Z side, slides the forks into the pockets (fork top 0.06 m → 0.09 m), lifts to 0.30 m and carries it. A slot counts as free when no load is in its 1.5 × 1.0 m zone. The palletizer reads/writes `PalletReady`, `CurrentPallet` and `PalletHome` (where the pallet stands, `x,z`); after a collection it clones an empty copy of the first pallet (taken at run start). On reset the original pallet goes back to `PalletHome`, empty; the extra pallets are runtime objects and disappear.
 
 **Positions:** robot 1 at (−4.0, 0, 13.6), pallet 1 at (−6.3, 0.072, 13.5); robot 2 at (−14.3, 0, 13.6), pallet 2 at (−16.6, 0.072, 13.5); hosts at (−5.7 / −16, 0.005, 20.5), out of the forklift's way. The pallets have `DeleteOnReset = false`, `Kinematic = true`, and stay where they are on reset. The outfeed end deleters are switched off (`Out*_Deleter`), the stop blades are up.
 
@@ -80,7 +80,7 @@ All conveyors are at belt height 0.83 m. Each queue conveyor has its own `StopBl
 | `Crane` | Vehicles / E3D ASRS Crane | home (−3.5, 0.045, −5.4); used as a 3D model only, moved by the script |
 | `StorageRack` | _e3d_Basics / BoxVisual | at (−2.7, 0.01, −8.1), turned 180°: floor plate with `Shelf1`–`Shelf3` and `Post1`–`Post4` as children; physics off |
 | `OutQueue` | SmartConveyors / Transport Belt Conveyor | from (−2.9, 0.83, −5.4), runs in +X, `Length = 4`, ends at x 1.1 |
-| `Forklift2` | Vehicles / AGV E3D Forklift | used as a 3D model only, moved by `ForkliftController`; `AttachToConveyor = false`, `InitialPositionOnReset = false` (the script parks it at (3.7, 0, −5.4) facing −X). Parts the script uses: `ForkLHD`, `LiftV`, `LoadPlaceV` (1.45 m in front of the truck origin) |
+| `ForkliftProduction` | Vehicles / AGV E3D Forklift | used as a 3D model only, moved by `ForkliftController`; `AttachToConveyor = false`, `InitialPositionOnReset = false` (the script parks it at (3.7, 0, −5.4) facing −X). Parts the script uses: `ForkLHD`, `LiftV`, `LoadPlaceV` (1.45 m in front of the truck origin) |
 | `MachineQueue`, `MachineQueue2` | SmartConveyors / Transport Belt Conveyor | from (−5.7, 0.83, 4.2) and (−16, 0.83, 4.2), run in +Z (yaw 270), `Length = 4` |
 | `Machine`, `Machine2` | _e3d_Basics / BoxVisual | black boxes 1.5 × 1.6 × 1.5 m at (−5.7, 0.8, 8.2) and (−16, 0.8, 8.2), physics off |
 | `MachineDeleter`, `MachineDeleter2` | Loads / Controlled Load Deleter | children of the machine queues, at the belt end (z 8.05); used as the "box is inside the machine" sensor (`IsBlocked`); if no outfeed is set they delete the box when `DeleteLoads` goes true |
@@ -172,9 +172,9 @@ Copy for reference and version control: [scripts/Playground/ForkliftController.c
 
 Settings on each host (property grid, category **Forklift**):
 
-| Property | Value (Forklift 2) | Meaning |
+| Property | Value (Forklift Production) | Meaning |
 |---|---|---|
-| `ForkliftName` | `Forklift2` | Forklift visual to drive |
+| `ForkliftName` | `ForkliftProduction` | Forklift visual to drive |
 | `PickConveyor` | `OutQueue` | Takes the front box from the end of this conveyor |
 | `DropConveyor` | `MachineQueue,MachineQueue2` | Sets the box on the start of this conveyor. A comma list serves several: the next one in turn, or the first free one if that is full |
 | `Waypoints` | `1.8,-4.3;1.5,-1.2` | Optional route as `x,z;x,z` (world metres). Driven in order after the pick, and in reverse after the drop, so the forklift goes through the door and corridor and not through walls |
@@ -213,8 +213,8 @@ Settings on each host (property grid, category **Forklift**):
 
 ## Ideas / next steps
 
-- [x] Pallet AGV to a designated pallet area in the warehouse (done: extra job of Forklift 2, 4 slots; tested with 4-box pallets).
-- [ ] Forklift 2 now has three kinds of trips; throughput will drop further, a second forklift may be needed.
+- [x] Pallet AGV to a designated pallet area in the warehouse (done: extra job of Forklift Production, 4 slots; tested with 4-box pallets).
+- [ ] Forklift Production now has three kinds of trips; throughput will drop further, a second forklift may be needed.
 - [ ] Pallet area is full after 4 pallets (the forklift then leaves further full pallets at the palletizers): decide what happens next (outbound truck, shelves).
 
 - [x] Retrieval: take boxes back out of the rack to an outfeed conveyor (done: outfeed into the machine).

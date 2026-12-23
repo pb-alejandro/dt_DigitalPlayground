@@ -18,10 +18,14 @@ namespace Demo3D.Components {
     /// Drives one AGV E3D Forklift (used only for its 3D model) between two queue conveyors:
     /// it takes the front box off the end of PickConveyor and sets it on the start of
     /// DropConveyor (or, with several names, the next free one of them). One script host per forklift.
+    /// Optional pallet job (PalletHosts): a full pallet at a palletizer is carried to a free slot in the
+    /// warehouse (PalletSlots), through the way points in PalletWaypoints. It has priority over boxes.
+    /// Optional inbound job (InboundTrailer): full pallets from the trailer to the back of the depalletizer's
+    /// pallet line, empty pallets from the depalletizer spot to a stack.
     ///
     /// All positions come from the conveyors themselves (location, direction, Length) at the
     /// moment they are needed, so conveyors can be moved without changing this script. Each
-    /// forklift needs a clear straight path between its two stations (or between its way points).
+    /// forklift needs a clear straight path between its two stations.
     ///
     /// Moves (seen from above):
     ///   pick:  drive to a point Standoff metres in front of the pick conveyor end, turn to face
@@ -71,8 +75,6 @@ namespace Demo3D.Components {
 
         [DefaultValue(""), Category("Forklift"), Description("What the forklift is doing")]
         [Auto] SimplePropertyValue<string> Status;
-        [DefaultValue(""), Category("Pallets"), Description("Palletizer script hosts whose full pallets this forklift collects, separated by commas. Empty = no pallet job")]
-        [Auto] SimplePropertyValue<string> PalletHosts;
         [DefaultValue(""), Category("Forklift"), Description("Optional park point 'x,z,yaw' (world metres, yaw degrees). The forklift starts there and goes back there after IdleParkDelay seconds without a box. Empty = wait at the pick station")]
         [Auto] SimplePropertyValue<string> ParkPoint;
 
@@ -93,6 +95,8 @@ namespace Demo3D.Components {
             return true;
         }
 
+        [DefaultValue(""), Category("Pallets"), Description("Palletizer script hosts whose full pallets this forklift collects, separated by commas. Empty = no pallet job")]
+        [Auto] SimplePropertyValue<string> PalletHosts;
 
         [DefaultValue(""), Category("Pallets"), Description("Way points 'x,z;x,z' from the palletizers to the warehouse door, in that order (the forklift drives them in reverse on the way back)")]
         [Auto] SimplePropertyValue<string> PalletWaypoints;
@@ -105,6 +109,47 @@ namespace Demo3D.Components {
 
         [DefaultValue(0), Category("Pallets"), Description("Pallets moved since reset")]
         [Auto] SimplePropertyValue<int> PalletsMoved;
+
+        [DefaultValue(true), Category("Forklift"), Description("Move boxes between the pick and drop conveyors. Off for a forklift that only carries pallets")]
+        [Auto] SimplePropertyValue<bool> BoxJob;
+
+        [DefaultValue(""), Category("Inbound"), Description("Trailer the forklift unloads full pallets from. Empty = no inbound job")]
+        [Auto] SimplePropertyValue<string> InboundTrailer;
+
+        [DefaultValue("TruckLogic"), Category("Inbound"), Description("Truck script host: pallets are taken only while its Parked is true")]
+        [Auto] SimplePropertyValue<string> InboundTruckHost;
+
+        [DefaultValue("InPallet"), Category("Inbound"), Description("Pallets on the trailer have names starting with this")]
+        [Auto] SimplePropertyValue<string> InboundPrefix;
+
+        [DefaultValue("-1,0"), Category("Inbound"), Description("Direction the forks point when taking a pallet off the trailer 'x,z'")]
+        [Auto] SimplePropertyValue<string> InboundFacing;
+
+        [DefaultValue(""), Category("Inbound"), Description("Way points 'x,z;x,z' between the trailer and the depalletizer (optional)")]
+        [Auto] SimplePropertyValue<string> InboundWaypoints;
+
+        [DefaultValue("DepalletizerLogic"), Category("Inbound"), Description("Depalletizer script host (PalletSpot, PalletEmpty, CurrentPallet and the Line* properties are read from it)")]
+        [Auto] SimplePropertyValue<string> DepalHost;
+
+        [DefaultValue("0,-1"), Category("Inbound"), Description("Direction the forks point at the depalletizer pallet line 'x,z'")]
+        [Auto] SimplePropertyValue<string> DepalFacing;
+
+        [DefaultValue(""), Category("Inbound"), Description("Where empty pallets are stacked 'x,z' (world centre of the bottom pallet). Empty = empties stay at the depalletizer")]
+        [Auto] SimplePropertyValue<string> StackSpot;
+
+        [DefaultValue("1,0"), Category("Inbound"), Description("Direction the forks point when stacking an empty pallet 'x,z'")]
+        [Auto] SimplePropertyValue<string> StackFacing;
+
+        [DefaultValue(8), Category("Inbound"), Description("Most empty pallets in the stack")]
+        [Auto] SimplePropertyValue<int> StackMax;
+
+        [DefaultValue(0), Category("Inbound"), Description("Full pallets taken from the trailer to the depalletizer since reset")]
+        [Auto] SimplePropertyValue<int> InboundMoved;
+
+        [DefaultValue(0), Category("Inbound"), Description("Empty pallets in the stack")]
+        [Auto] SimplePropertyValue<int> EmptiesStacked;
+
+        const float PalletHalf = 0.0721f;     // pallet origin to its bottom
 
         const float PalletSlideTop = 0.06f;   // fork top height when sliding into the pallet pockets
         const float PalletPocketTop = 0.09f;  // fork top height touching the pallet deck from below
@@ -231,6 +276,8 @@ namespace Demo3D.Components {
         [Auto] void OnReset(Visual sender) {
             BoxesMoved.Value = 0;
             PalletsMoved.Value = 0;
+            InboundMoved.Value = 0;
+            EmptiesStacked.Value = 0;
             Status.Value = "Reset";
             var truck = Truck();
             if (truck == null) return;
@@ -239,16 +286,17 @@ namespace Demo3D.Components {
             if (lift != null) lift.CancelAnimators();
             var conv = document.FindVisual(PickConveyor.Value);
             var loadPlace = LoadPlace(truck);
-            if (conv == null || loadPlace == null) return;
-            // Park at the pick station's turning point, facing the pick conveyor.
-            var s = PickStation(conv, Reach(truck, loadPlace), null, truck.WorldLocation.Y);
+            if (loadPlace == null) return;
             Vector3 parkPos; float parkYaw;
             if (ParkSpot(out parkPos, out parkYaw)) {
                 truck.WorldLocation = new Vector3(parkPos.X, truck.WorldLocation.Y, parkPos.Z);
                 truck.WorldRotationDegrees = new Vector3(0f, parkYaw, 0f);
                 return;
             }
+            if (conv == null) return;
             // Park at the pick station's turning point, facing the pick conveyor.
+            var s = PickStation(conv, Reach(truck, loadPlace), null, truck.WorldLocation.Y);
+            truck.WorldLocation = s.Approach;
             truck.WorldRotationDegrees = new Vector3(0f, YawOf(s.Facing), 0f);
         }
 
@@ -260,29 +308,31 @@ namespace Demo3D.Components {
             if (truck == null || forkBase == null || lift == null || loadPlace == null) {
                 Status.Value = "Forklift '" + ForkliftName.Value + "' (with ForkLHD/LiftV/LoadPlaceV) not found"; yield break;
             }
-            var pickConv = document.FindVisual(PickConveyor.Value);
-            if (pickConv == null) { Status.Value = "Conveyor '" + PickConveyor.Value + "' not found"; yield break; }
+            Visual pickConv = null;
             var dropConvs = new List<Visual>();
-            foreach (var name in (DropConveyor.Value ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) {
-                var c = document.FindVisual(name.Trim());
-                if (c == null) { Status.Value = "Conveyor '" + name.Trim() + "' not found"; yield break; }
-                dropConvs.Add(c);
+            if (BoxJob.Value) {
+                pickConv = document.FindVisual(PickConveyor.Value);
+                if (pickConv == null) { Status.Value = "Conveyor '" + PickConveyor.Value + "' not found"; yield break; }
+                foreach (var name in (DropConveyor.Value ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) {
+                    var c = document.FindVisual(name.Trim());
+                    if (c == null) { Status.Value = "Conveyor '" + name.Trim() + "' not found"; yield break; }
+                    dropConvs.Add(c);
+                }
+                if (dropConvs.Count == 0) { Status.Value = "No DropConveyor set"; yield break; }
             }
-            if (dropConvs.Count == 0) { Status.Value = "No DropConveyor set"; yield break; }
             var via = WaypointList();
             int nextDrop = 0;
+            double idleTime = 0;
             var palletHosts = new List<string>();
             foreach (var n in (PalletHosts.Value ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) palletHosts.Add(n.Trim());
-            double idleTime = 0;
             var palletVia = ParsePoints(PalletWaypoints.Value);
             var palletSlots = ParsePoints(PalletSlots.Value);
-
 
             float truckY = truck.WorldLocation.Y;
             float reach = Reach(truck, loadPlace);
             float forkTopOffset = loadPlace.WorldLocation.Y - lift.WorldLocation.Y;   // fork top relative to the lift origin
-            float pickTop = pickConv.WorldLocation.Y;
-            float dropTop = dropConvs[0].WorldLocation.Y;
+            float pickTop = pickConv != null ? pickConv.WorldLocation.Y : 0f;
+            float dropTop = dropConvs.Count > 0 ? dropConvs[0].WorldLocation.Y : 0f;
 
             while (true) {
                 // --- A full pallet waiting at a palletizer has priority over boxes ---
@@ -291,9 +341,15 @@ namespace Demo3D.Components {
                     foreach (var w in PalletJob(truck, forkBase, lift, forkTopOffset, reach, truckY, pj, palletVia)) yield return w;
                     continue;
                 }
-
+                // --- Inbound pallets: trailer -> depalletizer line, empty pallet -> stack ---
+                var ij = FindInboundTask();
+                if (ij != null) {
+                    idleTime = 0;
+                    foreach (var w in InboundJob(truck, forkBase, lift, forkTopOffset, reach, truckY, ij)) yield return w;
+                    continue;
+                }
                 // --- Wait for a box at the end of the pick conveyor ---
-                Visual box = BoxAtEnd(pickConv);
+                Visual box = pickConv != null ? BoxAtEnd(pickConv) : null;
                 if (box == null) {
                     Vector3 parkPos; float parkYaw;
                     if (ParkSpot(out parkPos, out parkYaw)) {
@@ -304,23 +360,25 @@ namespace Demo3D.Components {
                             foreach (var w in TurnTo(truck, parkYaw)) yield return w;
                             continue;
                         }
-                        Status.Value = "Waiting for a box on " + PickConveyor.Value;
+                        Status.Value = BoxJob.Value ? "Waiting for a box on " + PickConveyor.Value : "Waiting for a pallet job";
                         idleTime += 0.5;
                         yield return Wait.ForSeconds(0.5);
                         continue;
                     }
-                    var home = PickStation(pickConv, reach, null, truckY);
-                    if (Len(home.Approach - truck.WorldLocation) > 0.01f) {
-                        Status.Value = "Returning to " + PickConveyor.Value;
-                        foreach (var w in GoTo(truck, home)) yield return w;
-                        continue;
+                    if (pickConv != null) {
+                        var home = PickStation(pickConv, reach, null, truckY);
+                        if (Len(home.Approach - truck.WorldLocation) > 0.01f) {
+                            Status.Value = "Returning to " + PickConveyor.Value;
+                            foreach (var w in GoTo(truck, home)) yield return w;
+                            continue;
+                        }
                     }
-                    Status.Value = "Waiting for a box on " + PickConveyor.Value;
+                    Status.Value = BoxJob.Value ? "Waiting for a box on " + PickConveyor.Value : "Waiting for a pallet job";
                     yield return Wait.ForSeconds(0.5);
                     continue;
                 }
-                idleTime = 0;
 
+                idleTime = 0;
                 // --- Pick ---
                 var pick = PickStation(pickConv, reach, box, truckY);
                 Status.Value = "Driving to " + box.Name + " on " + PickConveyor.Value;
@@ -450,6 +508,124 @@ namespace Demo3D.Components {
             foreach (var w in Drive(truck, drop.Approach, DockingSpeed.Value)) yield return w;
             if (via.Count > 0) foreach (var w in GoToPoint(truck, via[via.Count - 1])) yield return w;
             PalletsMoved.Value = PalletsMoved.Value + 1;
+        }
+        // ---- inbound pallets: full pallet from the trailer to the depalletizer line, empty pallet to the stack ----
+        class InboundTask { public int Kind; public Visual Pallet; public Vector3 Drop; }
+
+        static Vector3 FacingOf(string text, Vector3 fallback) {
+            var l = ParsePoints(text);
+            return l.Count > 0 ? Unit(l[0]) : fallback;
+        }
+
+        InboundTask FindInboundTask() {
+            if (string.IsNullOrEmpty(InboundTrailer.Value)) return null;
+            var host = document.FindVisual(DepalHost.Value);
+            if (host == null) return null;
+            bool empty = false;
+            string cur = "";
+            string spotText = "";
+            try {
+                empty = Convert.ToBoolean(host.GetProperty("PalletEmpty"));
+                cur = Convert.ToString(host.GetProperty("CurrentPallet"));
+                spotText = Convert.ToString(host.GetProperty("PalletSpot"));
+            } catch (Exception) { return null; }
+            var spots = ParsePoints(spotText);
+            if (spots.Count == 0) return null;
+            var spot = spots[0];
+
+            // 1. An empty pallet at the depalletizer goes to the stack.
+            var stack = ParsePoints(StackSpot.Value);
+            if (empty && !string.IsNullOrEmpty(cur) && stack.Count > 0 && EmptiesStacked.Value < StackMax.Value) {
+                var ep = document.FindVisual(cur);
+                if (ep != null) {
+                    float y = PalletHalf + EmptiesStacked.Value * 0.144f;
+                    return new InboundTask { Kind = 2, Pallet = ep, Drop = new Vector3(stack[0].X, y, stack[0].Z) };
+                }
+            }
+            // 2. A place is free at the back of the pallet line: bring the next full pallet from the rear of the trailer.
+            {
+                bool busy = false;
+                string dirText = "-1,0";
+                int slots = 1;
+                float pitch = 1.35f, lineH = 0f;
+                try {
+                    busy = Convert.ToBoolean(host.GetProperty("LineBusy"));
+                    dirText = Convert.ToString(host.GetProperty("LineDirection"));
+                    slots = Convert.ToInt32(host.GetProperty("LineSlots"));
+                    pitch = Convert.ToSingle(host.GetProperty("LinePitch"));
+                    lineH = Convert.ToSingle(host.GetProperty("LineHeight"));
+                } catch (Exception) { }
+                if (busy) return null;
+                var away = FacingOf(dirText, new Vector3(-1f, 0f, 0f));
+                var trailer = document.FindVisual(InboundTrailer.Value);
+                var truckHost = document.FindVisual(InboundTruckHost.Value);
+                if (trailer == null || truckHost == null) return null;
+                bool parked = false;
+                try { parked = Convert.ToBoolean(truckHost.GetProperty("Parked")); } catch (Exception) { }
+                if (!parked) return null;
+                // New pallets go only on the far end of the line (the end next to the trucks); that place must be free.
+                int free = slots - 1;
+                for (int i = 1; i <= 60; i++) {
+                    var q = document.FindVisual(InboundPrefix.Value + i);
+                    if (q == null || (q.Parent != null && q.Parent.Name == trailer.Name)) continue;
+                    float rx = q.WorldLocation.X - spot.X, rz = q.WorldLocation.Z - spot.Z;
+                    float along = rx * away.X + rz * away.Z;
+                    float lat = Math.Abs(rx * away.Z - rz * away.X);
+                    if (lat > 0.8f || Math.Abs(along - pitch * free) > 0.8f) continue;
+                    return null;
+                }
+                var back = Neg(FacingOf(InboundFacing.Value, new Vector3(-1f, 0f, 0f)));
+                Visual best = null;
+                float bestDot = float.MinValue;
+                for (int i = 1; i <= 60; i++) {
+                    var p = document.FindVisual(InboundPrefix.Value + i);
+                    if (p == null || p.Parent == null || p.Parent.Name != trailer.Name) continue;
+                    float d = Dot(p.WorldLocation, back);
+                    if (d > bestDot) { bestDot = d; best = p; }
+                }
+                if (best != null) return new InboundTask { Kind = 1, Pallet = best, Drop = new Vector3(spot.X + away.X * pitch * free, PalletHalf + lineH, spot.Z + away.Z * pitch * free) };
+            }
+            return null;
+        }
+
+        IEnumerable InboundJob(Visual truck, Visual forkBase, Visual lift, float forkTopOffset, float reach, float truckY, InboundTask t) {
+            var pallet = t.Pallet;
+            var loadPlace = LoadPlace(truck);
+            bool fromTrailer = t.Kind == 1;
+            var pickFacing = fromTrailer ? FacingOf(InboundFacing.Value, new Vector3(-1f, 0f, 0f)) : FacingOf(DepalFacing.Value, new Vector3(0f, 0f, -1f));
+            var dropFacing = fromTrailer ? FacingOf(DepalFacing.Value, new Vector3(0f, 0f, -1f)) : FacingOf(StackFacing.Value, new Vector3(1f, 0f, 0f));
+            var via = fromTrailer ? ParsePoints(InboundWaypoints.Value) : new List<Vector3>();
+            float pickBottom = pallet.WorldLocation.Y - PalletHalf;
+            float dropBottom = t.Drop.Y - PalletHalf;
+            var pick = PalletStation(pallet.WorldLocation, pickFacing, reach, truckY);
+
+            Status.Value = "Driving to " + pallet.Name;
+            foreach (var w in GoTo(truck, pick)) yield return w;
+            foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, pickBottom + PalletSlideTop)) yield return w;
+            Status.Value = "Picking " + pallet.Name;
+            foreach (var w in Drive(truck, pick.Stop, DockingSpeed.Value)) yield return w;
+            pallet.PhysicsEnabled = false;
+            foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, pickBottom + PalletPocketTop)) yield return w;
+            pallet.Reparent(loadPlace);
+            foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, pickBottom + PalletCarryTop)) yield return w;
+            foreach (var w in Drive(truck, pick.Approach, DockingSpeed.Value)) yield return w;
+            foreach (var w in ForkTopTo(forkBase, lift, forkTopOffset, dropBottom + PalletCarryTop)) yield return w;
+
+            Status.Value = fromTrailer ? "Carrying " + pallet.Name + " to the pallet line" : "Carrying " + pallet.Name + " to the empty stack";
+            foreach (var p in via) foreach (var w in GoToPoint(truck, p)) yield return w;
+            var drop = PalletStation(t.Drop, dropFacing, reach, truckY);
+            foreach (var w in GoTo(truck, drop)) yield return w;
+            Status.Value = "Setting down " + pallet.Name;
+            foreach (var w in Drive(truck, drop.Stop, DockingSpeed.Value)) yield return w;
+            pallet.Reparent(document.Scene);
+            float yaw = Math.Abs(dropFacing.X) > Math.Abs(dropFacing.Z) ? 90f : 0f;
+            pallet.WorldRotationDegrees = new Vector3(0f, yaw, 0f);
+            double tPallet = pallet.MoveTo(t.Drop, 0.2);
+            double tLift = StartForkTop(forkBase, lift, forkTopOffset, dropBottom + PalletSlideTop);
+            yield return Wait.ForSeconds(Math.Max(Math.Max(tPallet, tLift), 0.01));
+            pallet.PhysicsEnabled = true;
+            foreach (var w in Drive(truck, drop.Approach, DockingSpeed.Value)) yield return w;
+            if (fromTrailer) InboundMoved.Value = InboundMoved.Value + 1; else EmptiesStacked.Value = EmptiesStacked.Value + 1;
         }
 
         // Drive (turning on the spot first) to the station's turning point, then face the station.

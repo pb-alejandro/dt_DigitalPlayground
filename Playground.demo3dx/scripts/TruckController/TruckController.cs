@@ -25,7 +25,8 @@ namespace Demo3D.Components {
     ///
     /// CreatorName is the load creator that stands in for the cargo: it is switched off
     /// (ReleaseEnabled = false) on reset and at the start of the run, and switched on when the
-    /// truck has parked. Empty = the creator is not touched.
+    /// truck has parked. Empty = the creator is not touched. In PalletMode the creator always stays off
+    /// and the trailer carries PalletCount full pallets instead.
     /// </summary>
     [Auto] public class TruckController {
         [Auto] Document document;
@@ -67,6 +68,46 @@ namespace Demo3D.Components {
         [DefaultValue(""), Category("Truck"), Description("What the truck is doing")]
         [Auto] SimplePropertyValue<string> Status;
 
+        [DefaultValue(true), Category("Pallets"), Description("The truck brings full pallets: the load creator stays off and the trailer is loaded with PalletCount pallets of boxes")]
+        [Auto] SimplePropertyValue<bool> PalletMode;
+
+        [DefaultValue(6), Category("Pallets"), Description("Full pallets on the trailer")]
+        [Auto] SimplePropertyValue<int> PalletCount;
+
+        [DefaultValue("InboundPalletTemplate"), Category("Pallets"), Description("Hidden empty pallet that is copied for each pallet on the trailer")]
+        [Auto] SimplePropertyValue<string> PalletTemplate;
+
+        [DefaultValue("InboundBoxTemplate"), Category("Pallets"), Description("Hidden cardboard box that is copied for each box on a pallet")]
+        [Auto] SimplePropertyValue<string> BoxTemplate;
+
+        [DefaultValue(2), Category("Pallets"), Description("Boxes along the pallet's X axis per layer")]
+        [Auto] SimplePropertyValue<int> BoxesX;
+
+        [DefaultValue(2), Category("Pallets"), Description("Boxes along the pallet's Z axis per layer")]
+        [Auto] SimplePropertyValue<int> BoxesZ;
+
+        [DefaultValue(3), Category("Pallets"), Description("Layers per pallet")]
+        [Auto] SimplePropertyValue<int> Layers;
+
+        [DefaultValue(1.254), Category("Pallets"), Description("Height of the trailer deck (m)")]
+        [Auto] SimplePropertyValue<double> DeckHeight;
+
+        [DefaultValue(11.94), Category("Pallets"), Description("Distance from the tractor centre back to the rear edge of the trailer (m)")]
+        [Auto] SimplePropertyValue<double> RearOffset;
+
+        [DefaultValue(0), Category("Pallets"), Description("Pallets still on the trailer")]
+        [Auto] SimplePropertyValue<int> PalletsLeft;
+
+        const float PalletHalfHeight = 0.0719f;
+        const float BoxSize = 0.4f;
+        const float BoxGap = 0.02f;
+        const float RowPitch = 0.85f;      // pallet depth 0.8 + gap
+        const float RearMargin = 0.55f;    // rear edge to the centre of the first pallet row
+        const float ColOffset = 0.62f;     // pallet centre from the trailer centre line (pallet is 1.2 m across)
+
+        readonly List<Visual> pallets = new List<Visual>();
+        int boxSeq = 0;
+
         static bool TryPoint(string text, out float x, out float z) {
             x = 0f; z = 0f;
             var parts = (text ?? "").Split(',');
@@ -94,9 +135,91 @@ namespace Demo3D.Components {
 
         // Switch the load creator on or off (it stands in for the truck's cargo).
         void SetCreator(bool on) {
+            if (PalletMode.Value) on = false;   // pallet mode: no loose boxes, the cargo is on the trailer
             if (string.IsNullOrEmpty(CreatorName.Value)) return;
             var creator = document.FindVisual(CreatorName.Value);
             if (creator != null) creator.SetProperty("ReleaseEnabled", on);
+        }
+
+        // World position of pallet slot 'index' on the deck for a tractor standing at (tx, tz).
+        // Slots fill from the rear edge: two pallets side by side per row, rows going forward.
+        Vector3 SlotPos(float tx, float tz, int index) {
+            var f = Forward(FacingYaw.Value);
+            var lat = new Vector3(-f.Z, 0f, f.X);
+            float back = (float)RearOffset.Value - RearMargin - (index / 2) * RowPitch;
+            float side = (index % 2 == 0 ? -1f : 1f) * ColOffset;
+            float y = (float)DeckHeight.Value + PalletHalfHeight;
+            return new Vector3(tx - f.X * back + lat.X * side, y, tz - f.Z * back + lat.Z * side);
+        }
+
+        // Full pallets on the trailer: PalletCount copies of the template pallet, each with its boxes.
+        // They are children of the trailer, so they ride with it. Everything is deleted on reset.
+        bool SpawnPallets(Visual trailer, float tx, float tz) {
+            pallets.Clear();
+            var pt = document.FindVisual(PalletTemplate.Value);
+            var bt = document.FindVisual(BoxTemplate.Value);
+            if (pt == null || bt == null) { Status.Value = "Template '" + PalletTemplate.Value + "' or '" + BoxTemplate.Value + "' not found"; return false; }
+            int bx = Math.Max(1, BoxesX.Value), bz = Math.Max(1, BoxesZ.Value), layers = Math.Max(1, Layers.Value);
+            float pitch = BoxSize + BoxGap;
+            for (int i = 0; i < PalletCount.Value; i++) {
+                var p = pt.Clone();
+                document.AddVisual(p);
+                p.Name = "InPallet" + (i + 1);
+                p.SetProperty("Visible", true);
+                p.SetProperty("DeleteOnReset", true);
+                p.PhysicsEnabled = false;
+                p.WorldRotationDegrees = new Vector3(0f, (float)FacingYaw.Value + 90f, 0f);
+                var c = SlotPos(tx, tz, i);
+                p.WorldLocation = c;
+                p.Reparent(trailer);
+                for (int k = 0; k < bx * bz * layers; k++) {
+                    int layer = k / (bx * bz), idx = k % (bx * bz);
+                    int ix = idx % bx, iz = idx / bx;
+                    float dx = (ix - (bx - 1) / 2f) * pitch, dz = (iz - (bz - 1) / 2f) * pitch;
+                    var b = bt.Clone();
+                    document.AddVisual(b);
+                    boxSeq++;
+                    b.Name = "CardboardBox_in" + boxSeq;
+                    b.SetProperty("Visible", true);
+                    b.SetProperty("DeleteOnReset", true);
+                    b.PhysicsEnabled = false;
+                    b.WorldRotationDegrees = new Vector3(0f, 0f, 0f);
+                    b.WorldLocation = new Vector3(c.X + dx, c.Y + PalletHalfHeight + BoxSize / 2f + layer * BoxSize + 0.005f, c.Z + dz);
+                    b.Reparent(p);
+                }
+                pallets.Add(p);
+            }
+            PalletsLeft.Value = pallets.Count;
+            return true;
+        }
+
+        bool OnTrailer(Visual p, Visual trailer) {
+            return p != null && p.Parent != null && p.Parent.Name == trailer.Name;
+        }
+
+        // Keep the rear row full: a pallet takes the free slot nearest the rear when one opens up.
+        IEnumerable AdvancePallets(Visual trailer, float px, float pz) {
+            int n = pallets.Count;
+            var slotOf = new int[n];
+            for (int i = 0; i < n; i++) slotOf[i] = i;
+            while (true) {
+                var occupied = new bool[n];
+                int left = 0;
+                for (int i = 0; i < n; i++) if (OnTrailer(pallets[i], trailer)) { occupied[slotOf[i]] = true; left++; }
+                PalletsLeft.Value = left;
+                for (int s = 0; s < n; s++) {
+                    if (occupied[s]) continue;
+                    int best = -1;
+                    for (int i = 0; i < n; i++)
+                        if (OnTrailer(pallets[i], trailer) && slotOf[i] > s && (best < 0 || slotOf[i] < slotOf[best])) best = i;
+                    if (best < 0) break;
+                    occupied[slotOf[best]] = false;
+                    slotOf[best] = s;
+                    occupied[s] = true;
+                    pallets[best].MoveTo(SlotPos(px, pz, s), 0.5);
+                }
+                yield return Wait.ForSeconds(2.0);
+            }
         }
 
         // Put the rig at the start of the road with its heading.
@@ -134,6 +257,12 @@ namespace Demo3D.Components {
             if (!TryPoint(ParkPoint.Value, out px, out pz)) { Status.Value = "ParkPoint must be x,z"; SetCreator(true); yield break; }
             if (!PlaceAtStart(truck)) { SetCreator(true); yield break; }
             Parked.Value = false;
+            PalletsLeft.Value = 0;
+            if (PalletMode.Value && Trailer() != null) {
+                float sx, sz;
+                TryPoint(StartPoint.Value, out sx, out sz);
+                if (!SpawnPallets(Trailer(), sx, sz)) yield break;
+            }
 
             if (ArrivalDelay.Value > 0.0) {
                 Status.Value = "Waiting to arrive";
@@ -155,6 +284,9 @@ namespace Demo3D.Components {
             Parked.Value = true;
             Status.Value = "Parked at the bay";
             SetCreator(true);
+            if (PalletMode.Value && trailer != null && pallets.Count > 0) {
+                foreach (var w in AdvancePallets(trailer, px, pz)) yield return w;
+            }
         }
     }
 }
