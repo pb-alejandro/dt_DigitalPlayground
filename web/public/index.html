@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>Digital Playground: live factory</title>
+    <link rel="stylesheet" href="dashboard.css">
+
+    <!-- Emulate3D's own WebGL viewer, served from the install folder -->
+    <script src="js/three.js"></script>
+    <script src="js/zip/zip.min.js"></script>
+    <script src="js/flatbuffers.js"></script>
+    <script src="js/Raw_generated.js"></script>
+    <script src="js/controls/DeviceOrientationControls.js"></script>
+    <script src="js/controls/OrbitControls.min.js"></script>
+    <script src="js/Collections.js"></script>
+    <script src="js/Raw.js"></script>
+    <script src="js/RawParser.js"></script>
+    <script src="js/FlatRawParser.js"></script>
+    <script src="js/SkyDome.js"></script>
+    <script src="js/Viewer.js"></script>
+    <script src="js/VRButton.js"></script>
+    <script type="module" src="js/SceneUtils.js"></script>
+    <script type="module" src="js/XRControllerModelFactory.js"></script>
+    <script type="module" src="js/GLTFLoader.js"></script>
+    <script type="module" src="js/DDSLoader.js"></script>
+    <script type="module" src="js/DRACOLoader.js"></script>
+    <script type="module" src="js/motion-controllers.module.js"></script>
+
+    <script src="dummy-kpi.js" defer></script>
+    <script src="display.js" defer></script>
+    <script src="dashboard.js" defer></script>
+</head>
+<body>
+    <div id="scene"></div>
+    <div id="waiting" role="status">Connecting to Emulate3D…</div>
+
+    <header id="topbar">
+        <div class="group">
+            <h1>Digital Playground</h1>
+            <span class="badge">DEMO DATA</span>
+        </div>
+        <div class="group" id="simbar" aria-label="Simulation">
+            <button type="button" data-sim="start" disabled>▶ Start</button>
+            <button type="button" data-sim="stop" disabled>❚❚ Pause</button>
+            <button type="button" data-sim="replay" disabled>↻ Replay</button>
+        </div>
+        <div class="group end">
+            <span id="link" class="status" data-state="warning">Connecting</span>
+            <span id="clock"></span>
+        </div>
+    </header>
+
+    <!-- Factory overview: tiles along the bottom -->
+    <section class="panel panel-bottom" data-view="overview" aria-label="Factory overview">
+        <div class="card">
+            <div class="label">Boxes processed</div>
+            <div class="value" data-kpi="overview.processed"></div>
+            <div class="sub"><span data-kpi="overview.perHour"></span> per hour</div>
+        </div>
+        <div class="card">
+            <div class="label">In storage</div>
+            <div class="value"><span data-kpi="warehouse.stock"></span><small> / <span data-kpi="warehouse.capacity"></span></small></div>
+            <div class="meter" data-meter="warehouse.stock/warehouse.capacity"><i></i></div>
+        </div>
+        <div class="card">
+            <div class="label">Pallets finished</div>
+            <div class="value" data-kpi="overview.palletsDone"></div>
+            <div class="sub">both lines</div>
+        </div>
+        <div class="card">
+            <div class="label">Truck</div>
+            <div class="status big" data-status="truck"></div>
+            <div class="sub">next arrival in <span data-kpi="truck.next"></span></div>
+        </div>
+    </section>
+
+    <!-- Production: one card per line -->
+    <aside class="panel panel-side" data-view="production" aria-label="Production">
+        <h2>Production</h2>
+        <div class="card">
+            <div class="card-head"><b>Line 1</b><span class="status" data-status="lines.0"></span></div>
+            <div class="row"><span>Boxes processed</span><b data-kpi="lines.0.processed"></b></div>
+            <div class="row"><span>Machine busy</span><b><span data-kpi="lines.0.busy"></span>%</b></div>
+            <div class="meter" data-meter="lines.0.busy/100"><i></i></div>
+            <div class="row"><span>Pallet</span><b><span data-kpi="lines.0.onPallet"></span> / 12</b></div>
+            <div class="meter" data-meter="lines.0.onPallet/12"><i></i></div>
+        </div>
+        <div class="card">
+            <div class="card-head"><b>Line 2</b><span class="status" data-status="lines.1"></span></div>
+            <div class="row"><span>Boxes processed</span><b data-kpi="lines.1.processed"></b></div>
+            <div class="row"><span>Machine busy</span><b><span data-kpi="lines.1.busy"></span>%</b></div>
+            <div class="meter" data-meter="lines.1.busy/100"><i></i></div>
+            <div class="row"><span>Pallet</span><b><span data-kpi="lines.1.onPallet"></span> / 12</b></div>
+            <div class="meter" data-meter="lines.1.onPallet/12"><i></i></div>
+        </div>
+    </aside>
+
+    <!-- Warehouse: storage and truck -->
+    <aside class="panel panel-side" data-view="warehouse" aria-label="Warehouse">
+        <h2>Warehouse</h2>
+        <div class="card">
+            <div class="card-head"><b>Storage</b><span class="status" data-status="crane"></span></div>
+            <div class="value"><span data-kpi="warehouse.stock"></span><small> / <span data-kpi="warehouse.capacity"></span> boxes</small></div>
+            <div class="meter" data-meter="warehouse.stock/warehouse.capacity"><i></i></div>
+            <div class="row"><span>Stored</span><b data-kpi="warehouse.stored"></b></div>
+            <div class="row"><span>Retrieved</span><b data-kpi="warehouse.retrieved"></b></div>
+        </div>
+        <div class="card">
+            <div class="card-head"><b>Truck</b><span class="status" data-status="truck"></span></div>
+            <div class="row"><span>Pallets on trailer</span><b data-kpi="truck.onTrailer"></b></div>
+            <div class="row"><span>Next arrival</span><b data-kpi="truck.next"></b></div>
+            <div class="row"><span>Shipping slots used</span><b><span data-kpi="warehouse.shipUsed"></span> / 6</b></div>
+            <div class="meter" data-meter="warehouse.shipUsed/6"><i></i></div>
+        </div>
+    </aside>
+
+    <nav id="bar">
+        <div class="group" id="views">
+            <button type="button" data-go="overview">Overview</button>
+            <button type="button" data-go="production">Production</button>
+            <button type="button" data-go="warehouse">Warehouse</button>
+        </div>
+        <div class="group">
+            <button type="button" id="auto" aria-pressed="false">Auto</button>
+            <button type="button" id="edit" aria-pressed="false">Edit views</button>
+            <button type="button" id="display"></button>
+        </div>
+        <div class="group" id="editor" hidden>
+            <button type="button" id="save">Save view</button>
+            <button type="button" id="restore">Default</button>
+            <label>Move time
+                <input type="range" id="duration" min="0.6" max="4" step="0.2" value="1.8">
+                <output id="durationOut">1.8 s</output>
+            </label>
+        </div>
+    </nav>
+    <div id="toast" role="status" hidden></div>
+</body>
+</html>

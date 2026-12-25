@@ -8,13 +8,10 @@
     <MeshLibrary>
       <Mesh Key="03cc0f2a-cfec-4f7e-98c2-df3b5898eeea" />
       <Mesh Key="0d7f0695-d04b-4c5f-bb34-c2221256b024" />
-      <Mesh Key="0e7092d6-06a9-4526-bdf0-b4dd1430fcc4" />
       <Mesh Key="10b293fa-3ced-4cc2-af72-ae7e102cac6a" />
       <Mesh Key="115b429a-2170-4de1-b1ba-33703af288da" />
-      <Mesh Key="127fc7a9-05b7-47c2-9483-22e2eb10278b" />
       <Mesh Key="14203c3f-5b82-4fa6-829b-47c56b0c9b07" />
       <Mesh Key="195a087b-8440-4294-a09b-2c14bca7b734" />
-      <Mesh Key="19def957-04ed-4e8c-b8f3-cb5df7353409" />
       <Mesh Key="1b40882d-fb88-4676-986c-ff2781eadc4d" />
       <Mesh Key="22336290-108e-4ca6-8484-c8c0621b4f56" />
       <Mesh Key="248b7224-571f-4ee8-8e2e-9c6e959a5ffc" />
@@ -23,74 +20,39 @@
       <Mesh Key="2d2d7377-5728-47e6-90a8-ebed1c6cd16d" />
       <Mesh Key="30699851-5dbd-4b3b-97af-a1b84e371581" />
       <Mesh Key="30acfb7c-44cc-4a64-adfd-90af0a8cc460" />
-      <Mesh Key="327766a0-dad9-4d29-a853-db4ca2895796" />
-      <Mesh Key="38e9b93a-3b45-4629-a94c-02e83c96d3be" />
       <Mesh Key="39ca63b9-0015-40d4-9ca2-25e05963fea2" />
-      <Mesh Key="442a112c-3dab-4244-8e05-395413199a2f" />
-      <Mesh Key="4693984a-86ab-48b5-8d91-303a8e37c242" />
       <Mesh Key="4c432190-48d2-4308-bed4-5f3bdd510f77" />
       <Mesh Key="4f75dcf4-cad0-4853-93ad-9162cd158383" />
       <Mesh Key="529a45ed-fe56-4129-b93e-e6e954474df2" />
       <Mesh Key="5f814fcc-3316-497f-bd16-62a34c153be3" />
       <Mesh Key="67f5df3a-3079-4d45-b18d-81e93e439755" />
       <Mesh Key="6a523f88-9be6-4b29-ab40-0e369e2ce7be" />
-      <Mesh Key="6b253cc2-c008-4860-be0d-dc228bae43d6" />
       <Mesh Key="6b875cc3-6766-435c-8b66-36e1bd43aa03" />
       <Mesh Key="6b895bb6-e6c6-47c3-9489-369124a79748" />
       <Mesh Key="6c1b393f-a043-46ab-90d2-13c183848098" />
       <Mesh Key="6cfbc989-7093-4277-bb9f-9b74678bfea0" />
       <Mesh Key="6f348812-7292-473f-bc67-208a84ae82f1" />
-      <Mesh Key="741d3b2f-ee39-44e3-9794-d3f1d627e714" />
-      <Mesh Key="747c1dc8-9afd-4548-9e10-d0bd37ecb2cc" />
-      <Mesh Key="74f4682c-1fef-4136-afab-67f82ebb2b2b" />
-      <Mesh Key="78da726e-e085-49cb-8b8b-2c24e51ebf9a" />
       <Mesh Key="7de6ca28-4e06-4ca4-a42d-324299b6d81e" />
-      <Mesh Key="7f39b560-761e-44e3-8074-70b6241fa2a7" />
-      <Mesh Key="80b4dca4-d211-46d3-b94f-b8eb93c42c39" />
-      <Mesh Key="81b211fd-1d41-4c45-a827-4259a86e3911" />
-      <Mesh Key="85665a83-f7be-4853-a038-02d37706163c" />
-      <Mesh Key="887a68d6-d577-43c1-8a56-4533b0d96bda" />
-      <Mesh Key="8cc56aaa-9379-4607-9ca9-4316be1e6753" />
       <Mesh Key="94304c81-81ad-4d1b-a585-346c68f8e5fb" />
-      <Mesh Key="966bccdb-ec1b-4760-8379-69cf5ab2d47d" />
-      <Mesh Key="9bf1015c-f173-4e88-a452-35529728b4a8" />
-      <Mesh Key="9ef73da2-0edd-494c-bc2b-36248756b078" />
-      <Mesh Key="9f35f84d-d539-401b-b1be-68f5a14cb45e" />
       <Mesh Key="a457086e-eb20-44c6-8be1-c0e3db9c0855" />
-      <Mesh Key="a68a68c8-21c7-495b-8122-22c4a9d7ca8a" />
-      <Mesh Key="a7b32345-8209-42cb-b479-31ca89349b98" />
       <Mesh Key="ab480a87-3337-408e-b2cb-aef141d922db" />
       <Mesh Key="afa9b1b3-3554-4442-8e18-ef0cdad22dce" />
       <Mesh Key="b667df13-8ec1-41bd-9670-1077ff4d5963" />
       <Mesh Key="b7b357f2-3890-461e-912c-3413d49cce38" />
       <Mesh Key="bb53ae10-b116-4bf1-9707-426c7e121400" />
       <Mesh Key="be74b15a-e81a-4852-a1bd-22396c673b31" />
-      <Mesh Key="c65d2c95-ba89-420a-be2e-aa2bd15ac00c" />
-      <Mesh Key="c6a91dda-3317-461b-9387-d073dd652568" />
-      <Mesh Key="cb39ef49-1028-4e8e-9e64-467f8217199a" />
       <Mesh Key="ce7872e3-5551-4924-8524-ad98c58b17ef" />
       <Mesh Key="cfb3034f-b4cc-414c-803d-0d124886b601" />
-      <Mesh Key="d15757bb-b98a-4b6f-8c64-067a484e781b" />
       <Mesh Key="d2fbc430-9c8c-409a-9aad-d1ec890a791d" />
       <Mesh Key="d3c1c05b-7736-4a01-b2bb-769c98483cf0" />
       <Mesh Key="d5de7948-f843-417f-9fb9-61004b4f0193" />
-      <Mesh Key="d7406db6-18af-40fd-a0df-818d2193e478" />
-      <Mesh Key="dded657e-f2d7-4e53-9d69-d1531e867f8a" />
-      <Mesh Key="e39012c6-b0f3-4282-860c-b71a57eccf23" />
       <Mesh Key="e5be064a-4894-4322-80e2-fc2ad4fbdf66" />
       <Mesh Key="e6d2d7be-5cdc-42a7-9508-80e4dca47ac7" />
-      <Mesh Key="e75fced5-f7b2-4f1b-9912-605e626e0cdc" />
       <Mesh Key="ecf401f1-c4dd-4b84-974e-6522299b9227" />
       <Mesh Key="ed15a842-1bdb-40ef-88f6-0ce3716888cb" />
-      <Mesh Key="ed431ef1-71e6-4896-838e-587a5254d30e" />
       <Mesh Key="ee799e92-0140-4afb-a880-7cf8c780047b" />
-      <Mesh Key="effd0fdf-9a5d-476c-b203-669451a5bb76" />
-      <Mesh Key="f449cf36-8626-4522-95e4-3cc5876acfd4" />
       <Mesh Key="f7e5490f-a0a5-446c-9ff0-b8ce1737ab90" />
-      <Mesh Key="f85f5d71-48a0-4031-bdf7-02563951a20c" />
-      <Mesh Key="f8ac1045-0c63-49e7-9c8e-215dca872cef" />
       <Mesh Key="fa271706-73e6-46b1-92b6-56e94b2ce514" />
-      <Mesh Key="ff15856f-14b8-47bd-b112-76ff3363d00e" />
     </MeshLibrary>
     <TextureLibrary>
       <Texture Key="0eb3200b-c018-4c8f-b198-b208618a19c7" Name="tmpc3x2x4" />
@@ -3318,6 +3280,142 @@
         <Type>Pallet 1.2x0.8</Type>
       </P>
     </V>
+    <V Name="Pallet89" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-16.6|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>20d83689-3996-4eae-ac99-88ec8e5cbcb1</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
     <V Name="StorageRack4" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
       <LR>10.4|0.01|-6.2||3.1415927|</LR>
       <ILR>|||||</ILR>
@@ -4666,8 +4764,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       <CN>
         <e>
           <Name>Start</Name>
-          <Start>|3.2605653|-1.3911154</Start>
-          <End>|3.2605653|-1.3911154</End>
+          <Start>|3.2605653|-0.6499143</Start>
+          <End>|3.2605653|-0.6499143</End>
           <Normal>||-1</Normal>
           <Parent>2569be2f-dcb0-49e3-a5bf-f2300218160d</Parent>
           <STE>1</STE>
@@ -4676,8 +4774,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         </e>
         <e>
           <Name>End</Name>
-          <Start>|3.2605653|0.5000002</Start>
-          <End>|3.2605653|0.5000002</End>
+          <Start>|3.2605653|0.65008634</Start>
+          <End>|3.2605653|0.65008634</End>
           <Normal>||1</Normal>
           <Parent>2569be2f-dcb0-49e3-a5bf-f2300218160d</Parent>
           <STE>1</STE>
@@ -6378,6 +6476,142 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Type>Pallet 1.2x0.8</Type>
       </P>
     </V>
+    <V Name="Pallet82" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-6.3|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>2c229e5d-e610-4cb5-b8a1-81c2b4e26a69</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
     <V Name="Pallet71" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
       <LR>-16.6|0.0721|16.5|||</LR>
       <ILR>-1.92523E-06|0.0721||||</ILR>
@@ -7906,6 +8140,142 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Width>18.2</Width>
       </P>
     </V>
+    <V Name="Pallet78" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-6.3|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>3615a93b-9699-45a4-a7aa-99c6c651a7b6</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
     <V Name="DecoRack5" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
       <LR>12.3|0.01|-8|||</LR>
       <ILR>|||||</ILR>
@@ -8431,7 +8801,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
               </CS>
               <Category>Pallets</Category>
               <Type>xsd:int</Type>
-              <Value xsi:type="xsd:int">0</Value>
+              <Value xsi:type="xsd:int">6</Value>
             </e>
             <e xsi:type="e3d:CustomProperty">
               <Name>PalletTemplate</Name>
@@ -10312,6 +10682,142 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Width>3.2</Width>
       </P>
     </V>
+    <V Name="Pallet80" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-6.3|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>48d6e819-ea95-44a1-bcad-de7d0aa83823</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
     <V Name="Pallet16" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
       <LR>-6.3|0.0721|13.5|||</LR>
       <ILR>-1.92523E-06|0.0721||||</ILR>
@@ -11686,6 +12192,278 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Type>Pallet 1.2x0.8</Type>
       </P>
     </V>
+    <V Name="Pallet86" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-6.3|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>585e5cec-26a5-41c0-a3b6-0e1f2431aa34</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
+    <V Name="Pallet79" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-16.6|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>59cf1b0f-55cf-4c63-986d-4c3ec9afad90</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
     <V Name="Floor_Ground" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
       <LR>-8.5|0.0005|-2.5|||</LR>
       <ILR>|||||</ILR>
@@ -12026,6 +12804,142 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Type>Box</Type>
         <Visible>0</Visible>
         <Width>1.35</Width>
+      </P>
+    </V>
+    <V Name="Pallet92" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-6.3|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>5ce22c70-6f03-4c4b-804c-e605c9e182f3</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
       </P>
     </V>
     <V Name="Light1" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:LightVisual">
@@ -13530,6 +14444,142 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Type>Pallet 1.2x0.8</Type>
       </P>
     </V>
+    <V Name="Pallet91" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-16.6|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>79fd889a-cd02-44f6-a029-9bada1d636cb</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
     <V Name="Pallet37" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
       <LR>-16.6|0.0721|16.5|||</LR>
       <ILR>-1.92523E-06|0.0721||||</ILR>
@@ -14330,8 +15380,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       <CN>
         <e>
           <Name>Start</Name>
-          <Start>0.570761|1.2708799|-0.5052597</Start>
-          <End>0.570761|1.2708799|-0.5052597</End>
+          <Start>0.57076097|1.2821033|-0.5052319</Start>
+          <End>0.57076097|1.2821033|-0.5052319</End>
           <Normal>||-1</Normal>
           <Parent>8054fe53-498f-4616-98bc-6d81ac80aeff</Parent>
           <STE>1</STE>
@@ -14340,8 +15390,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         </e>
         <e>
           <Name>End</Name>
-          <Start>0.570761|1.2708799|0.5052203</Start>
-          <End>0.570761|1.2708799|0.5052203</End>
+          <Start>0.57076097|1.2821033|0.5052291</Start>
+          <End>0.57076097|1.2821033|0.5052291</End>
           <Normal>||1</Normal>
           <Parent>8054fe53-498f-4616-98bc-6d81ac80aeff</Parent>
           <STE>1</STE>
@@ -14847,6 +15897,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       </P>
     </V>
     <V Name="RotateVisual" Parent="639fded1-61f6-4be5-9c47-5b124f820d64" xsi:type="e3d:CylinderVisual">
+      <LR>||||0.23628038|</LR>
+      <ILR>|||||</ILR>
       <Id>16760696-d09a-4be8-9cf7-b7f0b9fd5a66</Id>
       <P xsi:type="e3d:CylinderProperties">
         <CastsShadow>0</CastsShadow>
@@ -15740,6 +16792,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       </P>
     </V>
     <V Name="RotateVisual" Parent="9c600b97-58e2-49ba-b5fc-68c180cc7ba5" xsi:type="e3d:CylinderVisual">
+      <LR>||||-0.5035241|</LR>
+      <ILR>|||||</ILR>
       <Id>77378a0a-313f-403a-b092-79128e91f61e</Id>
       <P xsi:type="e3d:CylinderProperties">
         <CastsShadow>0</CastsShadow>
@@ -19141,6 +20195,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       </P>
     </V>
     <V Name="RotateVisual" Parent="f98177a2-8903-4ef4-92b4-45673cf53753" xsi:type="e3d:CylinderVisual">
+      <LR>||||2.0848806|</LR>
+      <ILR>|||||</ILR>
       <Id>4a51db6a-fb3d-4621-a20b-33f3ac4102dd</Id>
       <P xsi:type="e3d:CylinderProperties">
         <CastsShadow>0</CastsShadow>
@@ -20744,6 +21800,142 @@ end
         <Type>Pallet 1.2x0.8</Type>
       </P>
     </V>
+    <V Name="Pallet87" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-16.6|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>8c0084ce-b397-4d20-9971-d6e58377701f</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
     <V Name="DecoBox20" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
       <LR>8.3|2.23|-8.9|||</LR>
       <ILR>|||||</ILR>
@@ -21300,6 +22492,142 @@ end
         <Type>Pallet 1.2x0.8</Type>
       </P>
     </V>
+    <V Name="Pallet85" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-16.6|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>931fe0d2-cb4c-4941-9538-557611a7d8bc</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
     <V Name="DecoBox19" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:BoxVisual">
       <LR>8.3|1.63|-7.1|||</LR>
       <ILR>|||||</ILR>
@@ -21334,6 +22662,142 @@ end
         <Selectable>0</Selectable>
         <Type>Box</Type>
         <Width>0.4</Width>
+      </P>
+    </V>
+    <V Name="Pallet83" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-16.6|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>93d36455-b9dd-4ebb-9289-92ff59360929</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
       </P>
     </V>
     <V Name="InQueue" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" xsi:type="e3d:StraightBeltConveyor">
@@ -23089,6 +24553,142 @@ end
         <Selectable>0</Selectable>
         <Type>Box</Type>
         <Width>0.4</Width>
+      </P>
+    </V>
+    <V Name="Pallet88" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-6.3|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>9bf2e134-af0c-45af-ab85-821ee5152c55</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
       </P>
     </V>
     <V Name="Pallet57" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
@@ -26066,7 +27666,7 @@ end
       </P>
     </V>
     <V Name="Out1_PE1" Parent="b2d76938-aec7-4ffd-8f79-b82e831a2988" xsi:type="e3d:PhotoEye">
-      <LR>2.8499994|||||</LR>
+      <LR>2.8499997|||||</LR>
       <ILR>0.8|||||</ILR>
       <Id>4fdee005-1678-4f48-b305-e5f3d64a5c7d</Id>
       <P xsi:type="e3d:SensorWithScriptProperties">
@@ -26908,7 +28508,7 @@ end
         <Tracking>
           <Offset>|0.1|</Offset>
           <Position>
-            <E>3.8500001430511475</E>
+            <E>2.8500006198883057</E>
           </Position>
           <SpeedZ>
             <MotorEnabled>0</MotorEnabled>
@@ -27177,6 +28777,142 @@ end
       <LR>-16.6|0.0721|13.5|||</LR>
       <ILR>-1.92523E-06|0.0721||||</ILR>
       <Id>b367eb56-5730-4b9a-ac40-0351f0d9e446</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
+    <V Name="Pallet77" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-16.6|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>b719d041-68b2-4602-b539-20f2bf3686c0</Id>
       <P xsi:type="e3d:ImportedMeshProperties">
         <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
         <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
@@ -30999,7 +32735,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>ed431ef1-71e6-4896-838e-587a5254d30e</Id>
+          <Id>a457086e-eb20-44c6-8be1-c0e3db9c0855</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -31247,7 +32983,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>127fc7a9-05b7-47c2-9483-22e2eb10278b</Id>
+          <Id>a457086e-eb20-44c6-8be1-c0e3db9c0855</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -31495,7 +33231,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>9bf1015c-f173-4e88-a452-35529728b4a8</Id>
+          <Id>a457086e-eb20-44c6-8be1-c0e3db9c0855</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -31743,7 +33479,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>81b211fd-1d41-4c45-a827-4259a86e3911</Id>
+          <Id>a457086e-eb20-44c6-8be1-c0e3db9c0855</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -31820,7 +33556,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>74f4682c-1fef-4136-afab-67f82ebb2b2b</Id>
+          <Id>4f75dcf4-cad0-4853-93ad-9162cd158383</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -31842,7 +33578,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>c6a91dda-3317-461b-9387-d073dd652568</Id>
+          <Id>cfb3034f-b4cc-414c-803d-0d124886b601</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -31864,7 +33600,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>78da726e-e085-49cb-8b8b-2c24e51ebf9a</Id>
+          <Id>cfb3034f-b4cc-414c-803d-0d124886b601</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -31886,7 +33622,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>d15757bb-b98a-4b6f-8c64-067a484e781b</Id>
+          <Id>24fef367-7ebe-420a-8bc0-be402b3a0f3e</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -31970,7 +33706,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>e75fced5-f7b2-4f1b-9912-605e626e0cdc</Id>
+          <Id>afa9b1b3-3554-4442-8e18-ef0cdad22dce</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -31992,7 +33728,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>7f39b560-761e-44e3-8074-70b6241fa2a7</Id>
+          <Id>1b40882d-fb88-4676-986c-ff2781eadc4d</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32014,7 +33750,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>327766a0-dad9-4d29-a853-db4ca2895796</Id>
+          <Id>1b40882d-fb88-4676-986c-ff2781eadc4d</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32036,7 +33772,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>effd0fdf-9a5d-476c-b203-669451a5bb76</Id>
+          <Id>afa9b1b3-3554-4442-8e18-ef0cdad22dce</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32058,7 +33794,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>442a112c-3dab-4244-8e05-395413199a2f</Id>
+          <Id>cfb3034f-b4cc-414c-803d-0d124886b601</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32083,7 +33819,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>c65d2c95-ba89-420a-be2e-aa2bd15ac00c</Id>
+          <Id>195a087b-8440-4294-a09b-2c14bca7b734</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32105,7 +33841,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>e39012c6-b0f3-4282-860c-b71a57eccf23</Id>
+          <Id>cfb3034f-b4cc-414c-803d-0d124886b601</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32149,7 +33885,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>741d3b2f-ee39-44e3-9794-d3f1d627e714</Id>
+          <Id>ee799e92-0140-4afb-a880-7cf8c780047b</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32174,7 +33910,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>dded657e-f2d7-4e53-9d69-d1531e867f8a</Id>
+          <Id>30699851-5dbd-4b3b-97af-a1b84e371581</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32218,7 +33954,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>6b253cc2-c008-4860-be0d-dc228bae43d6</Id>
+          <Id>cfb3034f-b4cc-414c-803d-0d124886b601</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32240,7 +33976,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>f8ac1045-0c63-49e7-9c8e-215dca872cef</Id>
+          <Id>4f75dcf4-cad0-4853-93ad-9162cd158383</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32287,7 +34023,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>9f35f84d-d539-401b-b1be-68f5a14cb45e</Id>
+          <Id>b667df13-8ec1-41bd-9670-1077ff4d5963</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32331,7 +34067,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>8cc56aaa-9379-4607-9ca9-4316be1e6753</Id>
+          <Id>1b40882d-fb88-4676-986c-ff2781eadc4d</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32353,7 +34089,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>f85f5d71-48a0-4031-bdf7-02563951a20c</Id>
+          <Id>24fef367-7ebe-420a-8bc0-be402b3a0f3e</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32375,7 +34111,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>cb39ef49-1028-4e8e-9e64-467f8217199a</Id>
+          <Id>24fef367-7ebe-420a-8bc0-be402b3a0f3e</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32491,7 +34227,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>887a68d6-d577-43c1-8a56-4533b0d96bda</Id>
+          <Id>ee799e92-0140-4afb-a880-7cf8c780047b</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32557,7 +34293,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>f449cf36-8626-4522-95e4-3cc5876acfd4</Id>
+          <Id>4f75dcf4-cad0-4853-93ad-9162cd158383</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -32805,7 +34541,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>a7b32345-8209-42cb-b479-31ca89349b98</Id>
+          <Id>a457086e-eb20-44c6-8be1-c0e3db9c0855</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -33053,7 +34789,7 @@ end
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>4693984a-86ab-48b5-8d91-303a8e37c242</Id>
+          <Id>a457086e-eb20-44c6-8be1-c0e3db9c0855</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -33202,6 +34938,142 @@ end
       <LR>-6.3|0.0721|16.5|||</LR>
       <ILR>-1.92523E-06|0.0721||||</ILR>
       <Id>cc72cd8a-2c79-4a10-b1b7-cc4169ec9eea</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
+    <V Name="Pallet90" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-6.3|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>cfcd6a9b-f9b2-4124-8e81-adc516f1f80b</Id>
       <P xsi:type="e3d:ImportedMeshProperties">
         <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
         <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
@@ -34735,8 +36607,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       <CN>
         <e>
           <Name>Start</Name>
-          <Start>-0.092298746|1.4540687|-1.4981363</Start>
-          <End>-0.092298746|1.4540687|-1.4981363</End>
+          <Start>-0.14485133|1.4001601|-1.498137</Start>
+          <End>-0.14485133|1.4001601|-1.498137</End>
           <Normal>||-1</Normal>
           <Parent>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Parent>
           <STE>0</STE>
@@ -34746,8 +36618,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         </e>
         <e>
           <Name>End</Name>
-          <Start>-0.092298746|1.4540687|1.4981426</Start>
-          <End>-0.092298746|1.4540687|1.4981426</End>
+          <Start>-0.14485133|1.4001601|1.4981426</Start>
+          <End>-0.14485133|1.4001601|1.4981426</End>
           <Normal>||1</Normal>
           <Parent>d55946e1-906f-4f39-8ec1-fd7699e9ba8e</Parent>
           <STE>1</STE>
@@ -34818,7 +36690,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>a68a68c8-21c7-495b-8122-22c4a9d7ca8a</Id>
+          <Id>fa271706-73e6-46b1-92b6-56e94b2ce514</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -34915,7 +36787,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>85665a83-f7be-4853-a038-02d37706163c</Id>
+          <Id>fa271706-73e6-46b1-92b6-56e94b2ce514</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -35161,7 +37033,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>38e9b93a-3b45-4629-a94c-02e83c96d3be</Id>
+          <Id>a457086e-eb20-44c6-8be1-c0e3db9c0855</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -35523,7 +37395,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>ff15856f-14b8-47bd-b112-76ff3363d00e</Id>
+          <Id>a457086e-eb20-44c6-8be1-c0e3db9c0855</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -35567,7 +37439,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>966bccdb-ec1b-4760-8379-69cf5ab2d47d</Id>
+          <Id>30acfb7c-44cc-4a64-adfd-90af0a8cc460</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -35826,7 +37698,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>19def957-04ed-4e8c-b8f3-cb5df7353409</Id>
+          <Id>a457086e-eb20-44c6-8be1-c0e3db9c0855</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -35851,7 +37723,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>747c1dc8-9afd-4548-9e10-d0bd37ecb2cc</Id>
+          <Id>a457086e-eb20-44c6-8be1-c0e3db9c0855</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -35873,7 +37745,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>d7406db6-18af-40fd-a0df-818d2193e478</Id>
+          <Id>fa271706-73e6-46b1-92b6-56e94b2ce514</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -35895,7 +37767,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>9ef73da2-0edd-494c-bc2b-36248756b078</Id>
+          <Id>2513f418-ed57-4af4-b09f-7936677fc564</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -36150,7 +38022,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>0e7092d6-06a9-4526-bdf0-b4dd1430fcc4</Id>
+          <Id>a457086e-eb20-44c6-8be1-c0e3db9c0855</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -36172,7 +38044,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
           </MeshMaterials>
         </Materials>
         <Mesh>
-          <Id>80b4dca4-d211-46d3-b94f-b8eb93c42c39</Id>
+          <Id>f7e5490f-a0a5-446c-9ff0-b8ce1737ab90</Id>
         </Mesh>
         <NewNameExpr>
           <E>"ImportedMesh"+ID</E>
@@ -37331,7 +39203,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Tracking>
           <Offset>|0.1|</Offset>
           <Position>
-            <E>7.8499999046325684</E>
+            <E>6.4000000953674316</E>
           </Position>
           <SpeedZ>
             <MotorEnabled>0</MotorEnabled>
@@ -38197,6 +40069,142 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       <LR>-16.6|0.0721|16.5|||</LR>
       <ILR>-1.92523E-06|0.0721||||</ILR>
       <Id>da8a9d54-13e5-49fb-8499-857000a29ceb</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
+    <V Name="Pallet84" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-6.3|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>dd629952-1efa-470d-8cff-c4b082923c93</Id>
       <P xsi:type="e3d:ImportedMeshProperties">
         <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
         <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
@@ -40662,7 +42670,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         <Tracking>
           <Offset>|0.1|</Offset>
           <Position>
-            <E>3.8500001430511475</E>
+            <E>6.4000000953674316</E>
           </Position>
           <SpeedZ>
             <MotorEnabled>0</MotorEnabled>
@@ -40931,6 +42939,142 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       <LR>-16.6|0.0721|16.5|||</LR>
       <ILR>-1.92523E-06|0.0721||||</ILR>
       <Id>e468265f-18f3-44f6-b6b0-71bf20f8e110</Id>
+      <P xsi:type="e3d:ImportedMeshProperties">
+        <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
+        <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
+        <CustomProperties>
+          <CP>
+            <e xsi:type="e3d:CustomProperty">
+              <Name>IsPalletizable</Name>
+              <Description>Load supports palletization</Description>
+              <Hidden>1</Hidden>
+              <Category>Palletization</Category>
+              <Type>xsd:Boolean</Type>
+              <Value xsi:type="xsd:Boolean">1</Value>
+            </e>
+          </CP>
+        </CustomProperties>
+        <DeleteOnReset>0</DeleteOnReset>
+        <FrictionMaterial>
+          <Name>Wood</Name>
+        </FrictionMaterial>
+        <Kinematic>1</Kinematic>
+        <Layer>Loads</Layer>
+        <MaintainAspectRatio>0</MaintainAspectRatio>
+        <Mass>10</Mass>
+        <Materials>
+          <MeshMaterials>
+            <e xsi:type="e3d:MeshMaterial">
+              <Diffuse>-2975650</Diffuse>
+              <Texture>
+                <Id>0eb3200b-c018-4c8f-b198-b208618a19c7</Id>
+              </Texture>
+            </e>
+          </MeshMaterials>
+        </Materials>
+        <Mesh>
+          <Id>bb53ae10-b116-4bf1-9707-426c7e121400</Id>
+        </Mesh>
+        <NewNameExpr>
+          <E>"Pallet"+ID</E>
+        </NewNameExpr>
+        <Scale>0.1|0.1|0.1</Scale>
+        <ShowControlPoints>0</ShowControlPoints>
+        <SimpleProperties>
+          <Aliases>
+            <e xsi:type="e3d:Alias">
+              <Alias>Name</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Name</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Depth</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Depth</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Height</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Height</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Width</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Width</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Materials</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Materials</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Parent</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Parent</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Friction Material</Alias>
+              <Path>
+                <e xsi:type="xsd:string">FrictionMaterial</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Mass</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Mass</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Draggable</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Draggable</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>World Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">VisualRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Rotation</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeRotation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Relative Location</Alias>
+              <Path>
+                <e xsi:type="xsd:string">RelativeLocation</e>
+              </Path>
+            </e>
+            <e xsi:type="e3d:Alias">
+              <Alias>Type</Alias>
+              <Path>
+                <e xsi:type="xsd:string">Type</e>
+              </Path>
+            </e>
+          </Aliases>
+        </SimpleProperties>
+        <Type>Pallet 1.2x0.8</Type>
+      </P>
+    </V>
+    <V Name="Pallet81" Parent="2203e794-9357-459f-a75c-1d82a3ad517c" IsLoad="True" xsi:type="e3d:ImportedMeshVisual">
+      <LR>-16.6|0.0721|16.5|||</LR>
+      <ILR>-1.92523E-06|0.0721||||</ILR>
+      <Id>e4a7617f-0317-471e-bf58-af5d878e4126</Id>
       <P xsi:type="e3d:ImportedMeshProperties">
         <AttachDirection xsi:type="Demo3D.Visuals.AttachDirection">Nearest</AttachDirection>
         <BodyType xsi:type="e3d:PhysicsBodyType">Load</BodyType>
@@ -43108,7 +45252,7 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       </P>
     </V>
     <V Name="Out2_PE1" Parent="ee396cd6-57a8-4555-a608-99b5d63989ff" xsi:type="e3d:PhotoEye">
-      <LR>2.8499997|||||</LR>
+      <LR>2.8499992|||||</LR>
       <ILR>0.8|||||</ILR>
       <Id>62a79b16-a498-425c-b56b-e91564203ce3</Id>
       <P xsi:type="e3d:SensorWithScriptProperties">
@@ -46730,8 +48874,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
       <CN>
         <e>
           <Name>Start</Name>
-          <Start>0.57076156|1.2672223|-0.5052684</Start>
-          <End>0.57076156|1.2672223|-0.5052684</End>
+          <Start>0.57076097|1.2866241|-0.5051943</Start>
+          <End>0.57076097|1.2866241|-0.5051943</End>
           <Normal>||-1</Normal>
           <Parent>f7544c02-dcb9-4d6a-9d22-70310254555a</Parent>
           <STE>1</STE>
@@ -46740,8 +48884,8 @@ Manual: Speed limits from track sections will not be applied to vehicles. Speed 
         </e>
         <e>
           <Name>End</Name>
-          <Start>0.57076156|1.2672223|0.50523394</Start>
-          <End>0.57076156|1.2672223|0.50523394</End>
+          <Start>0.57076097|1.2866241|0.505186</Start>
+          <End>0.57076097|1.2866241|0.505186</End>
           <Normal>||1</Normal>
           <Parent>f7544c02-dcb9-4d6a-9d22-70310254555a</Parent>
           <STE>1</STE>
@@ -53623,7 +55767,8 @@ end
       <IsEnabled>0</IsEnabled>
     </E>
     <E xsi:type="e3d:__WS_Remote_Viewer">
-      <IsEnabled>0</IsEnabled>
+      <EnableWebGL>1</EnableWebGL>
+      <IsEnabled>1</IsEnabled>
     </E>
     <E xsi:type="e3d:__WS_Multi_Model_Sync">
       <IsEnabled>0</IsEnabled>
@@ -53632,8 +55777,13 @@ end
       <IsEnabled>0</IsEnabled>
     </E>
     <E xsi:type="e3d:__WS_MCP">
+      <AllowCatalogModification>1</AllowCatalogModification>
+      <AllowConnectionsWrite>1</AllowConnectionsWrite>
+      <AllowConnectServer>1</AllowConnectServer>
+      <AllowCustomTools>1</AllowCustomTools>
+      <AllowExport>1</AllowExport>
+      <AllowImport>1</AllowImport>
       <AllowScriptWrite>1</AllowScriptWrite>
-      <AllowTestRunning>0</AllowTestRunning>
       <IsEnabled>1</IsEnabled>
     </E>
   </e3d:WebConfigurationServices>
